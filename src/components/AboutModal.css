@@ -1,0 +1,329 @@
+/* ===================================
+   About Modal
+   Clean white background, warm gold accents
+   =================================== */
+
+:root {
+  --gold-deep: #b8860b;
+  --gold-rich: #d4af37;
+  --gold-light: #f0c869;
+  --text-dark: #4a3f35;
+  --text-medium: #8b7355;
+}
+
+/* Overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(74, 63, 53, 0.7);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Modal box - clean white */
+.modal-content {
+  background: #fbf3de;
+  border-radius: 20px;
+  padding: 2.5rem 2rem 2rem;
+  max-width: 580px;
+  width: 100%;
+  max-height: 88vh;
+  overflow-y: auto;
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.25),
+    0 0 0 1px rgba(212, 175, 55, 0.15);
+  position: relative;
+  animation: slideUp 0.3s ease;
+  text-align: center;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Scrollbar */
+.modal-content::-webkit-scrollbar { width: 6px; }
+.modal-content::-webkit-scrollbar-track { background: transparent; }
+.modal-content::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.3);
+  border-radius: 10px;
+}
+
+/* Close button */
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--text-medium);
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+  line-height: 1;
+  padding: 0;
+  opacity: 0.6;
+}
+
+.modal-close:hover {
+  background: rgba(184, 134, 11, 0.08);
+  opacity: 1;
+  color: var(--gold-deep);
+}
+
+/* Logo */
+.modal-logo {
+  margin: 0 auto 0.75rem;
+  width: 90px;
+  height: 90px;
+}
+
+.modal-logo img {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+.logo-placeholder-modal {
+  width: 90px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Philosopher', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--gold-rich);
+  border-radius: 50%;
+  background: rgba(212, 175, 55, 0.1);
+}
+
+/* Branding */
+.modal-devanagari {
+  font-family: 'Philosopher', sans-serif;
+  font-size: 1rem;
+  color: var(--text-medium);
+  margin: 0 0 0.2rem;
+  letter-spacing: 0.04em;
+}
+
+.modal-brand-name {
+  font-family: 'Philosopher', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--gold-deep);
+  margin: 0 0 0.5rem;
+  letter-spacing: 0.05em;
+}
+
+.pratyabhijna-link {
+  display: inline-block;
+  font-family: 'Crimson Pro', serif;
+  font-size: 0.9rem;
+  color: var(--text-medium);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(139, 115, 85, 0.3);
+  padding-bottom: 1px;
+  transition: all 0.2s ease;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.25rem;
+}
+
+.pratyabhijna-link:hover {
+  color: var(--gold-deep);
+  border-bottom-color: var(--gold-deep);
+}
+
+/* Dividers */
+.dedication-text {
+  color: var(--text-dark);
+}
+
+.dedication-divider {
+  color: var(--gold-rich);
+  opacity: 0.4;
+  letter-spacing: 0.4em;
+  margin: 1.25rem 0;
+  font-size: 0.8rem;
+}
+
+/* Dedication */
+.dedication-title {
+  font-family: 'Philosopher', sans-serif;
+  font-size: 1.1rem;
+  margin: 0.75rem 0 0.5rem;
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+.dedication-title strong {
+  font-size: 1.4rem;
+  color: var(--gold-deep);
+  font-weight: 700;
+  display: block;
+  margin-top: 0.15rem;
+}
+
+.dedication-body {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1rem;
+  line-height: 1.8;
+  margin: 0.75rem auto;
+  max-width: 460px;
+  color: var(--text-dark);
+}
+
+.dedication-closing {
+  font-family: 'Crimson Pro', serif;
+  font-size: 0.95rem;
+  font-style: italic;
+  margin: 0.75rem 0;
+  color: var(--text-medium);
+}
+
+.dedication-om {
+  font-family: 'Philosopher', sans-serif;
+  font-size: 1.2rem;
+  margin: 0.75rem 0;
+  color: var(--gold-deep);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+/* About section */
+.about-section {
+  margin: 0.5rem 0;
+}
+
+.about-description {
+  font-family: 'Crimson Pro', serif;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--text-dark);
+  max-width: 440px;
+  margin: 0 auto 0.5rem;
+}
+
+/* With thanks */
+.with-thanks {
+  font-family: 'Crimson Pro', serif;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--text-medium);
+  margin: 1rem 0 0.25rem;
+  letter-spacing: 0.05em;
+}
+
+/* Profiles */
+.profiles-section {
+  text-align: left;
+  margin: 0.5rem 0;
+}
+
+.profile {
+  padding: 1rem 0;
+}
+
+.profile-name {
+  font-family: 'Philosopher', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--gold-deep);
+  margin-bottom: 0.15rem;
+}
+
+.profile-role {
+  font-family: 'Crimson Pro', serif;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--text-medium);
+  margin-bottom: 0.6rem;
+  letter-spacing: 0.03em;
+}
+
+.profile-bio {
+  font-family: 'Crimson Pro', serif;
+  font-size: 0.92rem;
+  line-height: 1.75;
+  color: var(--text-dark);
+}
+
+.profile-gratitude {
+  font-style: italic;
+  color: var(--text-medium);
+  margin-top: 0.6rem;
+}
+
+.profile-divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(212, 175, 55, 0.3), transparent);
+  margin: 0.25rem 0;
+}
+
+/* Links within bios */
+.bio-link {
+  color: var(--gold-deep);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(184, 134, 11, 0.3);
+  padding-bottom: 1px;
+  font-style: italic;
+  transition: all 0.2s ease;
+}
+
+.bio-link:hover {
+  color: var(--gold-rich);
+  border-bottom-color: var(--gold-rich);
+}
+
+/* Version */
+.version-note {
+  font-family: 'Crimson Pro', serif;
+  font-size: 0.8rem;
+  color: var(--text-medium);
+  opacity: 0.5;
+  margin-top: 1rem;
+  letter-spacing: 0.05em;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .modal-content {
+    padding: 2rem 1.25rem 1.5rem;
+    border-radius: 15px;
+    max-height: 92vh;
+  }
+
+  .modal-close { top: 12px; right: 12px; }
+  .modal-logo, .modal-logo img { width: 75px; height: 75px; }
+  .modal-brand-name { font-size: 1.2rem; }
+  .dedication-title strong { font-size: 1.2rem; }
+  .profile-name { font-size: 1rem; }
+  .profile-bio { font-size: 0.88rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-overlay, .modal-content { animation: none; }
+  .modal-close { transition: none; }
+}

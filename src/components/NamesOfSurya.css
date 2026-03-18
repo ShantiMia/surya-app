@@ -1,0 +1,437 @@
+/* ===================================
+   NAMES OF SURYA - Clean rebuild
+   =================================== */
+
+:root {
+  --gold-deep: #b8860b;
+  --gold-rich: #d4af37;
+  --gold-light: #f0c869;
+  --text-dark: #4a3f35;
+  --text-medium: #8b7355;
+  --cream: #faf8f3;
+  --off-white: #f5f5dc;
+}
+
+/* ===================================
+   ROOT CONTAINER
+   =================================== */
+
+.names-of-surya {
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.75rem 1.5rem 0.5rem;
+  box-sizing: border-box;
+  background: linear-gradient(180deg, #faf8f3 0%, #f5f5dc 100%);
+}
+
+/* ===================================
+   HEADER
+   =================================== */
+
+.names-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  flex-shrink: 0;
+  margin-bottom: 0.25rem;
+  position: relative;
+  height: 2.5rem;
+}
+
+.back-button-names {
+  position: fixed;
+  top: 1.25rem;
+  left: 1.25rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 2rem;
+  color: var(--gold-rich);
+  z-index: 100;
+  padding: 0.25rem;
+  transition: color 0.2s ease;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.back-button-names:hover {
+  color: var(--gold-light);
+}
+
+.names-title {
+  font-family: 'Philosopher', serif;
+  font-size: 1.3rem;
+  color: var(--gold-rich);
+  text-align: center;
+  margin: 0;
+  letter-spacing: 0.08em;
+  pointer-events: none;
+}
+
+/* ===================================
+   PROGRESS DOTS
+   =================================== */
+
+.progress-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  margin-bottom: 0.4rem;
+  padding: 0.25rem 0;
+}
+
+.progress-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(212, 175, 55, 0.25);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  padding: 0;
+}
+
+.progress-dot.active {
+  background: linear-gradient(145deg, var(--gold-light), var(--gold-rich));
+  transform: scale(1.3);
+  box-shadow: 0 0 8px rgba(212, 175, 55, 0.6);
+}
+
+.progress-dot:hover:not(.active) {
+  background: rgba(212, 175, 55, 0.5);
+}
+
+/* ===================================
+   CARD CONTAINER
+   =================================== */
+
+.card-container {
+  width: 100%;
+  /* Landscape 4:3 ratio, constrained to viewport */
+  max-width: min(95vw, calc((100vh - 11rem) * 4 / 3));
+  height: calc(100vh - 11rem);
+  max-height: calc(100vh - 11rem);
+  perspective: 1000px;
+  flex-shrink: 1;
+  min-height: 0;
+}
+
+/* ===================================
+   CARD
+   =================================== */
+
+.name-card {
+  width: 100%;
+  height: 100%;
+  background-image: url('../assets/images/card_background_template.png');
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+  position: relative;
+  box-shadow: 0 8px 30px rgba(212, 175, 55, 0.2);
+}
+
+.name-card.flipped {
+  transform: rotateY(180deg);
+}
+
+/* ===================================
+   CARD FACES
+   =================================== */
+
+.card-front,
+.card-back {
+  backface-visibility: hidden;
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* Inset padding to clear the ornate border */
+  padding: 7% 10% 8%;
+  color: var(--text-dark);
+  box-sizing: border-box;
+}
+
+.card-back {
+  transform: rotateY(180deg);
+  justify-content: flex-start;
+  padding-top: 8%;
+  overflow: hidden;
+}
+
+/* ===================================
+   CARD FRONT CONTENT
+   =================================== */
+
+.card-mantra-devanagari {
+  font-size: clamp(1.6rem, 3.5vw, 3rem);
+  color: var(--gold-rich);
+  font-weight: 700;
+  margin: 0 0 0.4rem;
+  text-align: center;
+  text-shadow: 2px 2px 4px rgba(212, 175, 55, 0.3);
+  line-height: 1.3;
+}
+
+.card-transliteration {
+  font-family: 'Noto Serif', serif;
+  font-size: clamp(1.1rem, 2.5vw, 2rem);
+  color: var(--gold-deep);
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+  text-align: center;
+}
+
+.card-meaning {
+  font-family: 'Crimson Pro', serif;
+  font-size: clamp(0.9rem, 1.8vw, 1.3rem);
+  color: var(--text-medium);
+  font-style: italic;
+  margin: 0 0 0.75rem;
+  text-align: center;
+}
+
+.tap-hint {
+  font-family: 'Crimson Pro', serif;
+  font-size: clamp(0.75rem, 1.3vw, 1rem);
+  color: var(--text-medium);
+  opacity: 0.5;
+  font-style: italic;
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
+/* ===================================
+   AUDIO PLAY BUTTON
+   =================================== */
+
+.audio-play-button {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(212, 175, 55, 0.5);
+  background: linear-gradient(145deg, rgba(240, 200, 105, 0.1), rgba(212, 175, 55, 0.08));
+  color: var(--gold-rich);
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 0.5rem;
+  transition: all 0.3s ease;
+  box-shadow: 3px 3px 8px rgba(184, 134, 11, 0.15), -3px -3px 8px rgba(255, 255, 255, 0.5);
+}
+
+.audio-play-button:hover {
+  transform: scale(1.05);
+  border-color: var(--gold-rich);
+}
+
+.audio-play-button.playing {
+  background: linear-gradient(145deg, rgba(212, 175, 55, 0.2), rgba(184, 134, 11, 0.15));
+  border-color: var(--gold-rich);
+  animation: audioGlow 1.5s ease-in-out infinite;
+}
+
+@keyframes audioGlow {
+  0%, 100% { box-shadow: 3px 3px 8px rgba(184, 134, 11, 0.2), -3px -3px 8px rgba(255, 255, 255, 0.5), 0 0 12px rgba(212, 175, 55, 0.3); }
+  50% { box-shadow: 3px 3px 8px rgba(184, 134, 11, 0.3), -3px -3px 8px rgba(255, 255, 255, 0.6), 0 0 20px rgba(212, 175, 55, 0.5); }
+}
+
+/* ===================================
+   CARD BACK CONTENT
+   =================================== */
+
+.card-back-content {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 1rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212, 175, 55, 0.5) transparent;
+}
+
+.card-back-content::-webkit-scrollbar { width: 6px; }
+.card-back-content::-webkit-scrollbar-track { background: transparent; }
+.card-back-content::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.4);
+  border-radius: 10px;
+}
+
+.section-title {
+  font-family: 'Philosopher', serif;
+  font-size: clamp(0.85rem, 1.5vw, 1.1rem);
+  color: var(--gold-rich);
+  font-weight: 700;
+  margin: 1.25rem 0 0.5rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.content-section:first-of-type .section-title { margin-top: 0; }
+
+.section-content, .full-meaning, .contemplation {
+  font-family: 'Crimson Pro', serif;
+  font-size: clamp(0.85rem, 1.5vw, 1.05rem);
+  line-height: 1.75;
+  color: var(--text-dark);
+  margin-bottom: 0.5rem;
+}
+
+.etymology-box {
+  background: rgba(212, 175, 55, 0.07);
+  border-left: 2px solid var(--gold-rich);
+  padding: 0.75rem;
+  margin: 0.5rem 0;
+  border-radius: 0 6px 6px 0;
+  font-family: 'Crimson Pro', serif;
+  font-size: clamp(0.85rem, 1.5vw, 1rem);
+  color: var(--text-dark);
+  line-height: 1.7;
+}
+
+.etymology-box strong { color: var(--gold-deep); }
+.construction { font-style: italic; color: var(--text-medium); }
+
+.references-list {
+  padding-left: 1.25rem;
+  font-family: 'Crimson Pro', serif;
+  font-size: clamp(0.8rem, 1.4vw, 0.95rem);
+  line-height: 1.7;
+  color: var(--text-dark);
+}
+
+.references-list li { margin-bottom: 0.5rem; }
+.references-list strong { color: var(--gold-deep); }
+.quote { font-style: italic; color: var(--text-medium); margin: 0.25rem 0; }
+.translation { color: var(--text-medium); margin: 0; }
+
+/* ===================================
+   NAVIGATION BUTTONS
+   =================================== */
+
+.navigation-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  flex-shrink: 0;
+  padding: 0.4rem 0 0.25rem;
+}
+
+.names-of-surya .nav-button {
+  background: none;
+  border: none;
+  padding: 0.3rem 0.5rem;
+  font-family: 'Philosopher', serif;
+  font-size: 0.85rem;
+  color: var(--gold-deep);
+  cursor: pointer;
+  opacity: 0.55;
+  transition: opacity 0.2s ease;
+  letter-spacing: 0.02em;
+}
+
+.names-of-surya .nav-button:hover { opacity: 1; }
+
+.complete-button {
+  background: none !important;
+  border: 1px solid rgba(184, 134, 11, 0.3) !important;
+  border-radius: 20px !important;
+  font-size: 0.82rem !important;
+  padding: 0.35rem 1rem !important;
+  min-width: 0 !important;
+  color: var(--gold-deep) !important;
+  font-family: 'Philosopher', serif !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  opacity: 0.65;
+  transition: opacity 0.2s ease !important;
+}
+
+.complete-button:hover { opacity: 1 !important; }
+
+/* ===================================
+   MOBILE (max 480px)
+   =================================== */
+
+@media (max-width: 480px) {
+  .names-of-surya {
+    padding: 0.5rem 0.75rem 0.4rem;
+  }
+
+  .card-container {
+    max-width: 95vw;
+    height: auto;
+    max-height: none;
+    flex: 1;
+  }
+
+  .name-card {
+    background-image: url('../assets/images/card_background_mobile.png');
+    min-height: calc(100svh - 13rem);
+  }
+
+  @media (orientation: landscape) {
+    .name-card {
+      background-image: url('../assets/images/card_background_mobile_landscape.png');
+      min-height: calc(100svh - 10rem);
+    }
+  }
+
+  .names-title { font-size: 1.1rem; }
+  .progress-dot { width: 9px; height: 9px; }
+}
+
+/* ===================================
+   TABLET (481px - 1023px)
+   =================================== */
+
+@media (min-width: 481px) and (max-width: 1023px) {
+  .name-card {
+    background-image: url('../assets/images/card_background_mobile.png');
+  }
+
+  @media (orientation: landscape) {
+    .name-card {
+      background-image: url('../assets/images/card_background_tablet_landscape.png');
+    }
+  }
+}
+
+/* ===================================
+   DESKTOP (1024px+)
+   =================================== */
+
+@media (min-width: 1024px) {
+  .names-of-surya {
+    padding: 0.75rem 2rem 0.5rem;
+  }
+
+  .names-title { font-size: 1.5rem; }
+
+  .card-container {
+    max-width: min(92vw, calc((100vh - 11rem) * 4 / 3));
+    height: calc(100vh - 11rem);
+  }
+
+  .card-front, .card-back {
+    padding: 7% 11% 8%;
+  }
+
+  .progress-dot { width: 11px; height: 11px; }
+  .progress-dots { gap: 0.75rem; }
+}

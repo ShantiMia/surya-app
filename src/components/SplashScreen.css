@@ -1,0 +1,580 @@
+/* ===================================
+   Splash Screen - Sun Rising Animation
+   13 Second Sequence
+   =================================== */
+
+/* CSS Variables */
+:root {
+  --splash-bg-dark: #1a1410;
+  --splash-bg-medium: #2d2416;
+  --sun-orange-light: rgba(255, 140, 50, 1);
+  --sun-orange-dark: rgba(200, 80, 20, 1);
+  --glow-orange: rgba(255, 140, 50, 0.8);
+  --gold-rich: #d4af37;
+  --gold-light: #f0c869;
+  --text-medium: #8b7355;
+}
+
+/* ===================================
+   Container
+   =================================== */
+
+.splash-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(180deg, var(--splash-bg-dark) 0%, var(--splash-bg-medium) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  z-index: 9999;
+  animation: backgroundToWhite 1.2s ease-in 7s forwards;
+}
+
+/* ===================================
+   Phase 1-2: Sun + Glow Rising (0-5s)
+   Then Pulsing (5-8s)
+   Then Obliteration (8-10s)
+   =================================== */
+
+.sun-glow-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 200px;
+  height: 200px;
+  z-index: 1;
+  animation: riseUp 4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* Orange/Red Glow - starts at bottom, rises to center */
+.sun-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 200, 100, 0.4) 0%,
+    rgba(255, 140, 50, 0.5) 15%,
+    rgba(255, 140, 50, 0.4) 30%,
+    rgba(200, 80, 20, 0.3) 50%,
+    rgba(200, 80, 20, 0.2) 70%,
+    transparent 100%
+  );
+  border-radius: 50%;
+  box-shadow:
+    0 0 80px var(--glow-orange),
+    0 0 120px rgba(255, 140, 50, 0.7),
+    0 0 160px rgba(255, 140, 50, 0.5);
+  animation:
+    glowPulse 1.5s ease-in-out 4s 2,
+    obliterate 2s cubic-bezier(0.4, 0.0, 0.2, 1) 7s forwards,
+    fadeGlow 0.5s ease-out 8.5s forwards;
+}
+
+/* Sun Logo - perfectly centered inside the glow */
+.sun-logo-wrapper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  animation:
+    glowPulse 1.5s ease-in-out 4s 2,
+    logoFadeOut 0.5s ease-in 7.5s forwards;
+}
+
+.sun-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 12px rgba(255, 140, 50, 0.6));
+}
+
+/* Fallback sun if image doesn't exist */
+.sun-logo-fallback {
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, var(--gold-light) 0%, var(--gold-rich) 50%, #b8860b 100%);
+  border-radius: 50%;
+  box-shadow:
+    0 0 20px rgba(212, 175, 55, 0.8),
+    0 0 40px rgba(212, 175, 55, 0.6),
+    inset 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+/* Animation: Rise from bottom to center (0-5s) */
+@keyframes riseUp {
+  0% {
+    transform: translate(-50%, calc(50vh + 150px));
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%);
+    opacity: 1;
+  }
+}
+
+/* Animation: Pulsing glow (5-8s) */
+@keyframes glowPulse {
+  0%, 100% {
+    filter: drop-shadow(0 4px 12px rgba(255, 140, 50, 0.6));
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    filter: drop-shadow(0 8px 24px rgba(255, 140, 50, 1));
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+}
+
+/* Animation: Obliteration - glow fills entire screen (8-10s) */
+@keyframes obliterate {
+  0% {
+    width: 200px;
+    height: 200px;
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+  100% {
+    width: 300vw;
+    height: 300vh;
+    opacity: 1;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, var(--gold-light) 0%, var(--gold-rich) 30%, var(--splash-bg-medium) 70%);
+  }
+}
+
+/* Animation: Logo fade out before obliteration completes */
+@keyframes logoFadeOut {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* Animation: Fade glow to semi-transparent after obliteration (10-11s) */
+@keyframes fadeGlow {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.15;
+  }
+}
+
+/* ===================================
+   Phase 3: Revelation (10-13s)
+   Logo, Title, Credit
+   =================================== */
+
+/* White overlay - covers dark background cleanly */
+.white-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #fbf3de;
+  z-index: 9;
+  opacity: 0;
+  animation: revealFade 1s ease-in 7s forwards;
+  pointer-events: none;
+}
+
+.reveal-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: max-content;
+  max-width: 90vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  z-index: 10;
+  opacity: 0;
+  animation: revealFade 1s ease-in 5.5s forwards;
+}
+
+/* Title Image */
+.splash-title-img {
+  max-width: 400px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 16px rgba(212, 175, 55, 0.6));
+}
+
+/* Fallback text title if image doesn't exist */
+.splash-title {
+  font-family: 'Philosopher', sans-serif;
+  font-size: 3.5rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  color: #b8860b;
+  text-shadow:
+    2px 2px 4px rgba(255, 255, 255, 0.8),
+    -1px -1px 2px rgba(184, 134, 11, 0.4),
+    0 0 30px rgba(212, 175, 55, 0.6),
+    0 0 50px rgba(212, 175, 55, 0.4);
+  margin: 0;
+  text-align: center;
+}
+
+/* Logo */
+.logo-container {
+  margin: 0.5rem 0;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.logo-container img {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  display: block;
+}
+
+.logo-placeholder {
+  width: 180px;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Philosopher', sans-serif;
+  font-size: 4rem;
+  font-weight: 700;
+  color: var(--gold-rich);
+  text-shadow:
+    2px 2px 4px rgba(255, 255, 255, 0.8),
+    -1px -1px 2px rgba(184, 134, 11, 0.4);
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.2) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+/* Credit */
+.splash-credit {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: var(--text-medium);
+  letter-spacing: 0.08em;
+  margin: 0;
+  text-align: center;
+}
+
+.splash-credit .company-name {
+  font-weight: 600;
+  color: var(--gold-deep);
+}
+
+.splash-tagline {
+  font-family: 'Crimson Pro', serif;
+  font-size: 0.9rem;
+  color: var(--text-medium);
+  font-style: italic;
+  text-align: center;
+  margin: 0;
+  opacity: 0.8;
+  letter-spacing: 0.03em;
+}
+
+.splash-website {
+  font-family: 'Crimson Pro', serif;
+  font-size: 0.85rem;
+  color: var(--gold-deep);
+  text-align: center;
+  margin: 0;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(184, 134, 11, 0.3);
+  padding-bottom: 1px;
+  letter-spacing: 0.04em;
+}
+
+/* Animation: Fade in revelation content */
+@keyframes revealFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Animation: Background transition to white for Phase 3 */
+@keyframes backgroundToWhite {
+  from {
+    background: linear-gradient(180deg, var(--splash-bg-dark) 0%, var(--splash-bg-medium) 100%);
+  }
+  to {
+    background: #fbf3de;
+  }
+}
+
+/* ===================================
+   Skip Button
+   =================================== */
+
+.skip-button {
+  position: absolute;
+  bottom: 40px;
+  right: 40px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid rgba(212, 175, 55, 0.8);
+  color: #8b7355;
+  padding: 0.75rem 1.5rem;
+  border-radius: 25px;
+  font-family: 'Crimson Pro', serif;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  z-index: 100;
+  animation: skipButtonFadeIn 0.5s ease-in 1s forwards;
+  opacity: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.skip-button:hover {
+  background: rgba(255, 255, 255, 1);
+  border-color: var(--gold-rich);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(212, 175, 55, 0.4);
+}
+
+.skip-button:active {
+  transform: translateY(0);
+}
+
+@keyframes skipButtonFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ===================================
+   Responsive Design
+   =================================== */
+
+/* Tablet */
+@media (max-width: 768px) {
+  .splash-title {
+    font-size: 2.5rem;
+    letter-spacing: 0.2em;
+  }
+
+  .splash-title-img {
+    max-width: 300px;
+  }
+
+  .logo-container img,
+  .logo-placeholder {
+    width: 140px;
+    height: 140px;
+    font-size: 3rem;
+  }
+
+  .splash-credit {
+    font-size: 1.1rem;
+  }
+
+  .sun-glow-container {
+    width: 160px;
+    height: 160px;
+  }
+
+  .sun-glow {
+    width: 160px;
+    height: 160px;
+  }
+
+  .sun-logo-wrapper {
+    width: 100px;
+    height: 100px;
+  }
+
+  .sun-logo-fallback {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .reveal-container {
+    width: 85vw;
+    max-width: 85vw;
+    gap: 0.5rem;
+  }
+
+  .splash-title {
+    font-size: 2rem;
+    letter-spacing: 0.15em;
+  }
+
+  .splash-title-img {
+    max-width: 220px;
+  }
+
+  .logo-container {
+    width: 100px;
+    height: 100px;
+  }
+
+  .logo-container img,
+  .logo-placeholder {
+    width: 100px;
+    height: 100px;
+    font-size: 2.5rem;
+  }
+
+  .splash-credit {
+    font-size: 1rem;
+  }
+
+  .sun-glow-container {
+    width: 140px;
+    height: 140px;
+  }
+
+  .sun-glow {
+    width: 140px;
+    height: 140px;
+  }
+
+  .sun-logo-wrapper {
+    width: 85px;
+    height: 85px;
+  }
+
+  .sun-logo-fallback {
+    width: 85px;
+    height: 85px;
+  }
+
+  .skip-button {
+    bottom: 20px;
+    right: 20px;
+    padding: 0.6rem 1.2rem;
+    font-size: 0.9rem;
+  }
+
+  .reveal-container {
+    gap: 0.75rem;
+  }
+}
+
+/* Extra small devices */
+@media (max-width: 360px) {
+  .splash-title {
+    font-size: 1.6rem;
+  }
+
+  .splash-title-img {
+    max-width: 200px;
+  }
+
+  .logo-container img,
+  .logo-placeholder {
+    width: 100px;
+    height: 100px;
+    font-size: 2rem;
+  }
+
+  .splash-credit {
+    font-size: 0.9rem;
+  }
+
+  .sun-glow-container {
+    width: 120px;
+    height: 120px;
+  }
+
+  .sun-glow {
+    width: 120px;
+    height: 120px;
+  }
+
+  .sun-logo-wrapper {
+    width: 70px;
+    height: 70px;
+  }
+
+  .sun-logo-fallback {
+    width: 70px;
+    height: 70px;
+  }
+}
+
+/* Landscape orientation on mobile */
+@media (max-height: 600px) and (orientation: landscape) {
+  .splash-title {
+    font-size: 1.8rem;
+  }
+
+  .splash-title-img {
+    max-width: 220px;
+  }
+
+  .logo-container img,
+  .logo-placeholder {
+    width: 100px;
+    height: 100px;
+  }
+
+  .splash-credit {
+    font-size: 0.9rem;
+  }
+
+  .reveal-container {
+    gap: 0.5rem;
+  }
+
+  .skip-button {
+    bottom: 15px;
+    right: 15px;
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+  }
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .sun-glow-container,
+  .sun-glow,
+  .sun-logo,
+  .sun-logo-fallback,
+  .reveal-container,
+  .skip-button {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .reveal-container {
+    opacity: 1;
+    animation: none;
+  }
+}

@@ -1,0 +1,238 @@
+/* ===================================
+   WELCOME SCREEN - MATCHES YOUR JSX
+   Mobile-first, actually responsive
+   =================================== */
+
+.welcome-screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: linear-gradient(180deg, #faf8f3 0%, #f5f5dc 100%);
+  position: relative;
+}
+
+/* Mandala background - only on larger screens */
+@media (min-width: 1024px) {
+  .welcome-screen::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url('../assets/images/welcome_background_mandala.png');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    opacity: 0.35;
+    z-index: 0;
+    pointer-events: none;
+  }
+  
+  .welcome-screen > * {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+/* Logo - Small by default (mobile) */
+.logo-container {
+  margin-bottom: 0.25rem;
+}
+
+.sun-logo {
+  width: 90px;
+  height: auto;
+  filter: drop-shadow(0 8px 16px rgba(212, 175, 55, 0.3));
+}
+
+/* Title - Small by default */
+.title-container {
+  margin: 0.25rem 0;
+}
+
+.surya-title {
+  width: 200px;
+  height: auto;
+  filter: drop-shadow(0 4px 8px rgba(212, 175, 55, 0.2));
+}
+
+/* Navigation Buttons - Stacked vertically */
+.buttons-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  width: 100%;
+  max-width: 200px;
+  margin-top: 0.75rem;
+  align-items: center;
+}
+
+.buttons-container .nav-button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  width: 100%;
+}
+
+.buttons-container .nav-button img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 6px 12px rgba(184, 134, 11, 0.3));
+  transition: all 0.3s ease;
+}
+
+.buttons-container .nav-button:hover img {
+  filter: drop-shadow(0 10px 20px rgba(184, 134, 11, 0.5));
+  transform: translateY(-2px);
+}
+
+/* Info Button - Small circle with image */
+.info-button-image {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  overflow: hidden;
+}
+
+.info-button-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: drop-shadow(0 4px 8px rgba(184, 134, 11, 0.3));
+  transition: all 0.3s ease;
+}
+
+.info-button-image:hover img {
+  filter: drop-shadow(0 6px 12px rgba(184, 134, 11, 0.5));
+  transform: scale(1.05);
+}
+
+.info-button-image:focus,
+.info-button-image:active {
+  outline: none;
+}
+
+/* ===================================
+   TABLET - Slightly bigger
+   =================================== */
+
+@media (min-width: 600px) {
+  .sun-logo {
+    width: 180px;
+  }
+
+  .surya-title {
+    width: 350px;
+  }
+
+  .buttons-container {
+    max-width: 380px;
+    gap: 1.25rem;
+  }
+
+  .info-button-image {
+    width: 55px;
+    height: 55px;
+  }
+}
+
+/* ===================================
+   LAPTOP - Comfortable size
+   =================================== */
+
+@media (min-width: 1024px) {
+  .welcome-screen {
+    padding: 2.5rem;
+    justify-content: center;
+  }
+
+  /* Title ABOVE logo */
+  .title-container {
+    order: -1;
+    margin-bottom: 0;
+  }
+
+  /* Logo in CENTER (sits in mandala sun) */
+  .logo-container {
+    margin: -1.3rem 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .surya-title {
+    width: 450px;
+  }
+
+
+
+  .sun-logo {
+    width: 200px;
+  }
+
+  /* Buttons BELOW in horizontal row - 4 buttons smaller */
+  .buttons-container {
+    flex-direction: row;
+    max-width: 100%;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+    justify-content: center;
+  }
+
+  .buttons-container .nav-button {
+    width: auto;
+  }
+
+  .buttons-container .nav-button img {
+    width: 220px;
+    height: auto;
+  }
+
+  .info-button-image {
+    width: 60px;
+    height: 60px;
+    bottom: 2rem;
+    left: 2rem;
+  }
+}
+
+/* ===================================
+   LARGE DESKTOP - Max comfortable
+   =================================== */
+
+@media (min-width: 1440px) {
+  .surya-title {
+    width: 500px;
+  }
+
+  .sun-logo {
+    width: 250px;
+  }
+
+  .buttons-container {
+    gap: 1.75rem;
+  }
+
+  .buttons-container .nav-button img {
+    width: 240px;
+  }
+
+  .info-button-image {
+    width: 65px;
+    height: 65px;
+  }
+}

@@ -1,0 +1,152 @@
+/* ===================================
+   PATANJALI YOGA SUTRAS - COMING SOON
+   =================================== */
+
+/* CSS Variables */
+:root {
+  --gold-rich: #d4af37;
+  --gold-light: #f0c869;
+  --text-medium: #8b7355;
+  --off-white: #faf8f3;
+  --cream: #f5f5dc;
+}
+
+.patanjali-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, var(--off-white) 0%, var(--cream) 100%);
+  padding: 2rem;
+  position: relative;
+}
+
+/* Back Arrow */
+.back-arrow-patanjali {
+  position: fixed;
+  top: 1.5rem;
+  left: 1.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 2.5rem;
+  color: var(--gold-rich);
+  z-index: 100;
+  padding: 0.5rem;
+  transition: all 0.3s ease;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+  font-weight: 300;
+  line-height: 1;
+}
+
+.back-arrow-patanjali:hover {
+  transform: translateX(-4px);
+  filter: drop-shadow(0 4px 8px rgba(212, 175, 55, 0.4));
+  color: var(--gold-light);
+}
+
+/* Content */
+.coming-soon-content {
+  text-align: center;
+  max-width: 600px;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.coming-soon-title {
+  font-family: 'Philosopher', sans-serif;
+  font-size: 2.5rem;
+  color: var(--gold-rich);
+  margin-bottom: 2rem;
+  text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+  letter-spacing: 0.02em;
+}
+
+.coming-soon-symbol {
+  font-size: 4rem;
+  margin: 2rem 0;
+  animation: gentlePulse 3s ease-in-out infinite;
+}
+
+.coming-soon-message {
+  font-family: 'Crimson Pro', serif;
+  font-size: 2rem;
+  color: var(--text-medium);
+  font-style: italic;
+  margin-bottom: 2rem;
+  font-weight: 300;
+}
+
+.coming-soon-description {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.2rem;
+  color: #555;
+  line-height: 1.8;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gentlePulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .coming-soon-title {
+    font-size: 2rem;
+  }
+
+  .coming-soon-symbol {
+    font-size: 3rem;
+  }
+
+  .coming-soon-message {
+    font-size: 1.6rem;
+  }
+
+  .coming-soon-description {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .coming-soon-title {
+    font-size: 1.8rem;
+  }
+
+  .coming-soon-symbol {
+    font-size: 2.5rem;
+  }
+
+  .coming-soon-message {
+    font-size: 1.4rem;
+  }
+
+  .coming-soon-description {
+    font-size: 1rem;
+  }
+
+  .back-arrow-patanjali {
+    font-size: 2rem;
+    top: 1rem;
+    left: 1rem;
+  }
+}
