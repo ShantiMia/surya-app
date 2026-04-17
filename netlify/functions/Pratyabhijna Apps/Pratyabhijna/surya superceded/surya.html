@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Surya - Beyond the postures, towards the light</title>
+  <meta name="description" content="A web app that takes your Surya Namaskar practice deeper - into the twelve Sanskrit names of the sun. The transmission, accessible wherever you are." />
+
+  <meta property="og:title" content="Surya - Beyond the postures, towards the light" />
+  <meta property="og:description" content="Deepen your practice of Surya Namaskar with the twelve Sanskrit names of the sun." />
+  <meta property="og:image" content="og_image.png" />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:wght@300;400;500&family=Jost:wght@300;400&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:         #faf4e1;
+      --bg-mid:     #f2e8c8;
+      --gold:       #c9a84c;
+      --gold-deep:  #8b6914;
+      --gold-light: #e8d08a;
+      --gold-pale:  #f5edce;
+      --cream:      #faf4e1;
+      --text-dark:  #5a3e0a;
+      --text-mid:   #8b6914;
+      --text-light: #b08d3a;
+      --text-body:  #6b4f1a;
+      --border:     rgba(180, 140, 60, 0.2);
+      --border2:    rgba(180, 140, 60, 0.4);
+      --serif:      'Cormorant Garamond', Georgia, serif;
+      --display:    'Cinzel', serif;
+      --sans:       'Jost', sans-serif;
+
+      /* alias old variable names so nothing breaks */
+      --void:       #0a0500;
+      --indigo-mid: #1a1000;
+      --amber:      var(--gold);
+      --amber-lt:   var(--gold-light);
+      --amber-glow: #f0c060;
+      --cream2:     #c8a96e;
+      --muted:      var(--text-light);
+      --muted-lt:   var(--text-mid);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text-body);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.75;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    * { font-style: normal !important; }
+    }
+
+    /* ====================================================
+       NAV
+    ==================================================== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1.75rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.45s ease;
+    }
+
+    nav.scrolled {
+      background: rgba(250, 244, 225, 0.96);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      padding: 1.1rem 3rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--display);
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      color: var(--gold-deep);
+      text-decoration: none;
+      opacity: 0;
+      animation: fade-in 1s ease 0.3s forwards;
+    }
+
+    .nav-logo span { opacity: 0.5; margin: 0 0.4rem; }
+
+    .nav-cta {
+      font-family: var(--display);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #0a0500;
+      background: var(--gold);
+      padding: 9px 22px;
+      text-decoration: none;
+      border-radius: 2px;
+      opacity: 0;
+      animation: fade-in 1s ease 0.6s forwards;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--gold-deep); color: var(--cream); }
+
+    .hero {
+      min-height: 100vh;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 5rem 2rem 3rem;
+      text-align: center;
+      background: var(--bg);
+    }
+
+    .hero-title {
+      font-family: var(--display);
+      font-size: clamp(28px, 5vw, 64px);
+      font-weight: 400;
+      letter-spacing: 0.28em;
+      color: var(--gold-deep);
+      opacity: 0;
+      animation: fade-up 1s ease 0.4s forwards;
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-image {
+      width: clamp(160px, 28vw, 320px);
+      opacity: 0;
+      animation: fade-up 1.2s ease 0.8s forwards;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .hero-tagline {
+      position: relative;
+      z-index: 1;
+      opacity: 0;
+      animation: fade-up 1s ease 1.3s forwards;
+    }
+
+    .hero-tagline-main {
+      font-family: var(--serif);
+      font-size: clamp(15px, 2vw, 22px);
+      font-weight: 300;
+      color: var(--text-dark);
+      letter-spacing: 0.06em;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-tagline-sub {
+      font-family: var(--display);
+      font-size: clamp(8px, 1vw, 11px);
+      letter-spacing: 0.36em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.85;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      opacity: 0;
+      animation: fade-in 1s ease 2s forwards;
+    }
+
+    .hero-scroll-line {
+      width: 1px;
+      height: 28px;
+      background: linear-gradient(to bottom, transparent, rgba(180,130,40,0.5));
+      animation: line-flow 2.2s ease-in-out infinite;
+    }
+
+    .hero-scroll span {
+      font-size: 8px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text-light);
+    }
+
+    /* ====================================================
+       SHARED SECTION STYLES
+    ==================================================== */
+    .rule {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+      opacity: 0.6;
+    }
+
+    .section-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.42em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.85;
+      margin-bottom: 2rem;
+      display: block;
+    }
+
+    .section-title {
+      font-family: var(--display);
+      font-size: clamp(20px, 3vw, 30px);
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      color: var(--text-dark);
+      margin-bottom: 2rem;
+    }
+
+    .body-text {
+      font-family: var(--serif);
+      font-size: clamp(17px, 2vw, 20px);
+      font-weight: 300;
+      line-height: 1.9;
+      color: var(--text-body);
+      margin-bottom: 1.4rem;
+    }
+
+    .what-section .body-text:first-of-type {
+      font-size: clamp(19px, 2.2vw, 23px);
+      color: var(--text-dark);
+    }
+
+    .features-section { text-align: center; }
+
+    .feature-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5px;
+      background: var(--gold-light);
+      border: 0.5px solid var(--gold-light);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 2.5rem;
+      text-align: left;
+    }
+
+    .feature-card {
+      background: var(--bg);
+      padding: 1.75rem 2rem;
+      transition: background 0.25s;
+      position: relative;
+    }
+    .feature-card:hover { background: var(--gold-pale); }
+
+    .feature-num {
+      font-size: 10px;
+      font-family: var(--sans);
+      color: var(--gold);
+      letter-spacing: 0.12em;
+      opacity: 0.8;
+      margin-bottom: 0.4rem;
+    }
+
+    .feature-name {
+      font-family: var(--display);
+      font-size: 15px;
+      letter-spacing: 0.1em;
+      color: var(--text-dark);
+      margin-bottom: 0.6rem;
+    }
+
+    .feature-desc {
+      font-family: var(--serif);
+      font-size: clamp(15px, 1.8vw, 18px);
+      font-weight: 300;
+      line-height: 1.8;
+      color: var(--text-body);
+    }
+
+    .taste-section { text-align: center; }
+
+    .sankalpa {
+      font-family: var(--serif);
+      font-size: clamp(17px, 2.2vw, 22px);
+      font-weight: 300;
+      color: var(--text-dark);
+      line-height: 1.8;
+      border-left: 1px solid var(--gold);
+      padding: 1.5rem 2rem;
+      text-align: left;
+      margin-bottom: 1.5rem;
+    }
+
+    .sankalpa-source {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      display: block;
+      margin-top: 0.5rem;
+      text-align: right;
+    }
+
+    .teacher-note {
+      border-left: 2px solid var(--gold);
+      padding: 2rem 2.5rem;
+      background: rgba(200, 160, 60, 0.06);
+      margin-bottom: 1.5rem;
+    }
+
+    .teacher-note:last-child { margin-bottom: 0; }
+
+    .teacher-name {
+      font-family: var(--display);
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      color: var(--gold-deep);
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .teacher-text {
+      font-family: var(--serif);
+      font-size: clamp(15px, 1.8vw, 18px);
+      font-weight: 300;
+      line-height: 1.85;
+      color: var(--text-body);
+    }
+
+    .pricing-section { text-align: center; }
+
+    .price-amount {
+      font-family: var(--display);
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 400;
+      color: var(--text-dark);
+      letter-spacing: 0.06em;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    .price-note {
+      font-size: 13px;
+      color: var(--text-light);
+      letter-spacing: 0.06em;
+    }
+
+    .price-context {
+      font-family: var(--serif);
+      font-size: clamp(15px, 1.8vw, 18px);
+      font-weight: 300;
+      color: var(--text-mid);
+      margin-bottom: 3rem;
+      line-height: 1.7;
+    }
+
+    .btn-purchase {
+      display: block;
+      background: var(--gold);
+      color: #0a0500;
+      font-family: var(--display);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      padding: 18px 52px;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: background 0.2s, transform 0.2s;
+      max-width: 340px;
+      margin: 0 auto 1.5rem;
+    }
+    .btn-purchase:hover { background: var(--gold-deep); color: var(--cream); transform: translateY(-1px); }
+
+    .purchase-note {
+      font-size: 12px;
+      color: var(--text-light);
+      letter-spacing: 0.06em;
+      line-height: 1.7;
+    }
+
+    .install-device {
+      background: var(--bg);
+      padding: 1.5rem 2rem;
+    }
+
+    .install-device-name {
+      font-family: var(--display);
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .install-steps li {
+      font-family: var(--serif);
+      font-size: clamp(14px, 1.6vw, 16px);
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--text-body);
+      padding-left: 1.2rem;
+      position: relative;
+      margin-bottom: 0.3rem;
+    }
+
+    .install-steps li::before {
+      content: '–';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+    }
+
+    .closing-text {
+      font-family: var(--serif);
+      font-size: clamp(19px, 2.5vw, 26px);
+      font-weight: 300;
+      color: var(--text-dark);
+      line-height: 1.7;
+      margin-bottom: 3rem;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .btn-begin {
+      display: inline-block;
+      background: transparent;
+      color: var(--gold-deep);
+      font-family: var(--display);
+      font-size: 12px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      padding: 14px 44px;
+      border: 1px solid var(--gold);
+      text-decoration: none;
+      border-radius: 2px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-begin:hover { background: var(--gold); color: #0a0500; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 2rem;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: var(--display);
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      color: var(--gold-deep);
+      opacity: 0.7;
+      margin-bottom: 0.5rem;
+    }
+
+    footer p { font-size: 12px; color: var(--text-light); letter-spacing: 0.08em; }
+    footer a { color: var(--gold-deep); text-decoration: none; }
+
+    /* ====================================================
+       ANIMATIONS
+    ==================================================== */
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fade-in {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes line-flow {
+      0%   { transform: scaleY(0); transform-origin: top;    opacity: 0; }
+      45%  { transform: scaleY(1); transform-origin: top;    opacity: 1; }
+      55%  { transform: scaleY(1); transform-origin: bottom; opacity: 1; }
+      100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-d1 { transition-delay: 0.1s; }
+    .reveal-d2 { transition-delay: 0.22s; }
+    .reveal-d3 { transition-delay: 0.34s; }
+
+    /* ====================================================
+       RESPONSIVE
+    ==================================================== */
+    @media (max-width: 600px) {
+      nav { padding: 1.25rem 1.5rem; }
+      nav.scrolled { padding: 0.9rem 1.5rem; }
+      .section-inner { padding: 4rem 1.5rem; }
+      .teacher-note { padding: 1.5rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <a href="/" class="nav-logo">The First Light <span>·</span> Surya</a>
+    <a href="https://thefirstlightstudio.gumroad.com/l/surya" class="nav-cta">Get Surya</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1 class="hero-title">Surya</h1>
+    <img src="drji_tadasana.png" alt="DrJi in Urdhva Hastasana" class="hero-image">
+    <div class="hero-tagline">
+      <div class="hero-tagline-main">Beyond the postures, towards the light</div>
+      <div class="hero-tagline-sub">Deepen your practice of Surya Namaskar</div>
+    </div>
+    <div class="hero-scroll">
+      <div class="hero-scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- WHAT IT IS -->
+  <section class="what-section">
+    <div class="section-inner">
+      <span class="section-eyebrow reveal">What it is</span>
+      <p class="body-text reveal reveal-d1">
+        Most people know Surya Namaskar as twelve postures flowing with the breath.
+        A good way to wake up the body. A reliable way to begin the day.
+      </p>
+      <p class="body-text reveal reveal-d2">
+        Did you know that each posture was built around one of twelve Sanskrit names of the sun?
+        Each name carries a quality of light - friendliness, radiance, clarity, warmth - that you can quietly feel into as you move. When you know what you are saluting, the salutation changes. The body opens differently. The breath carries something it did not carry before.
+      </p>
+      <p class="body-text reveal reveal-d3">
+        Surya is a web app that takes your practice into that layer. No download required. It will be there waiting every morning, on any device, wherever you are.
+      </p>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- WHAT YOU'LL FIND -->
+  <section class="features-section">
+    <div class="section-inner">
+      <span class="section-eyebrow reveal">What you will find</span>
+      <h2 class="section-title reveal reveal-d1">A complete practice</h2>
+      <div class="feature-cards">
+        <div class="feature-card reveal reveal-d1">
+          <div class="feature-num">01</div>
+          <div class="feature-name">Illuminating Surya</div>
+          <div class="feature-desc">
+            An orientation before the journey begins. The roots of the practice, the twelve names, what each one points to, and how to bring them from study into movement. Written in plain language by a teacher with forty years on the mat.
+          </div>
+        </div>
+        <div class="feature-card reveal reveal-d2">
+          <div class="feature-num">02</div>
+          <div class="feature-name">The Twelve Names</div>
+          <div class="feature-desc">
+            A card for each of the twelve Sanskrit names - meaning, etymology, and a quiet contemplation to carry onto the mat. Learn them one at a time, in your own time, until they are yours.
+          </div>
+        </div>
+        <div class="feature-card reveal reveal-d3">
+          <div class="feature-num">03</div>
+          <div class="feature-name">Form and Breath</div>
+          <div class="feature-desc">
+            Understand each asana from the inside - how the body moves, how the breath flows, and how the two are never separate. DrJi brings over forty years of practice to each posture in the sequence.
+          </div>
+        </div>
+        <div class="feature-card reveal reveal-d1">
+          <div class="feature-num">04</div>
+          <div class="feature-name">The Practice</div>
+          <div class="feature-desc">
+            Surya Namaskar guided by the names. Move at your own pace, with each name chanted by Swami Prabodh Chaithanya. Opening and closing mantras hold the whole in its proper frame.
+          </div>
+        </div>
+        <div class="feature-card reveal reveal-d2">
+          <div class="feature-num">05</div>
+          <div class="feature-name">Mantras</div>
+          <div class="feature-desc">
+            Sound prepares the ground and completes the circle. The opening and closing mantras of the practice are offered here - with their Sanskrit, meaning, and chanting - so they can be learned, held, and carried into the body.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- A TASTE -->
+  <section class="taste-section">
+    <div class="section-inner">
+      <span class="section-eyebrow reveal">A taste of what is waiting</span>
+      <div class="sankalpa reveal reveal-d1">
+        "May I meet this day as the sun meets the world - openly, warmly, without holding anyone outside my light."
+      </div>
+      <div class="sankalpa reveal reveal-d2">
+        "May I be a maker of light today - not by performing brightness, but by allowing the awareness that I am to shine simply and fully on whatever this day brings."
+      </div>
+      <span class="sankalpa-source reveal reveal-d3">from the Twelve Names of Surya</span>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- THE TEACHERS -->
+  <section class="teachers-section">
+    <div class="section-inner">
+      <span class="section-eyebrow reveal">The tradition in the room with you</span>
+      <h2 class="section-title reveal reveal-d1">Two teachers. One practice.</h2>
+
+      <div class="teacher-note reveal reveal-d1">
+        <span class="teacher-name">Swami Prabodh Chaithanya</span>
+        <p class="teacher-text">
+          The chanting of the twelve names - and the opening and closing mantras - is by Swami Prabodh Chaithanya, a Vedanta teacher of rare depth trained in an unbroken lineage through Swami Chinmayananda and Swami Dayananda Saraswati of Arsha Vidya Gurukulam. His voice brings the tradition into the room with you.
+        </p>
+      </div>
+
+      <div class="teacher-note reveal reveal-d2" style="margin-top: 1.5rem;">
+        <span class="teacher-name">DrJi</span>
+        <p class="teacher-text">
+          DrJi, co-founder of The First Light Studio, has over forty years of experience teaching yoga. The asana images in this practice are in his form. The guidance in Illuminating Surya is drawn from his wisdom. This is not a generic wellness app - it is a transmission from a living teacher, made available to carry with you everywhere.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- PRICING -->
+  <section class="pricing-section">
+    <div class="section-inner">
+      <span class="section-eyebrow reveal">Begin</span>
+      <h2 class="section-title reveal reveal-d1">One practice. One price.</h2>
+      <p class="price-context reveal reveal-d1">
+        The price of a single yoga class - for a practice you can return to every day.
+      </p>
+      <div class="price-block reveal reveal-d2">
+        <span class="price-amount">$18 AUD</span>
+        <span class="price-note">One-time purchase · All devices · No subscription</span>
+      </div>
+      <a href="https://thefirstlightstudio.gumroad.com/l/surya" class="btn-purchase reveal reveal-d3">
+        Get Surya
+      </a>
+      <p class="purchase-note reveal reveal-d3">
+        Surya is a web app - it downloads directly to your device, not from an app store.<br>
+        Full instructions are included after purchase.
+      </p>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- INSTALL -->
+  <section class="install-section">
+    <div class="section-inner">
+      <span class="section-eyebrow reveal">Add to your device</span>
+      <h2 class="section-title reveal reveal-d1">Take it with you</h2>
+      <p class="body-text reveal reveal-d2">
+        Add Surya to your home screen and it will be there waiting every morning - no app store, no updates, no subscription.
+      </p>
+      <div class="install-devices">
+        <div class="install-device reveal reveal-d1">
+          <span class="install-device-name">iPhone / iPad</span>
+          <ul class="install-steps">
+            <li>Open in Safari</li>
+            <li>Tap the Share button</li>
+            <li>Tap Add to Home Screen</li>
+            <li>Tap Add</li>
+          </ul>
+        </div>
+        <div class="install-device reveal reveal-d2">
+          <span class="install-device-name">Android</span>
+          <ul class="install-steps">
+            <li>Open in Chrome</li>
+            <li>Tap the three-dot menu</li>
+            <li>Tap Add to Home Screen</li>
+            <li>Tap Add</li>
+          </ul>
+        </div>
+        <div class="install-device reveal reveal-d3">
+          <span class="install-device-name">Desktop</span>
+          <ul class="install-steps">
+            <li>Open in Chrome</li>
+            <li>Click the install icon in the address bar</li>
+            <li>Click Install</li>
+            <li>Opens in its own window</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- CLOSING -->
+  <section class="closing-section">
+    <div class="section-inner">
+      <p class="closing-text reveal">
+        Wherever you are on your path - this practice walks with you a little further.
+      </p>
+      <a href="https://thefirstlightstudio.gumroad.com/l/surya" class="btn-begin reveal reveal-d1">Begin</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">The First Light</div>
+    <p>Surya &nbsp;·&nbsp; <a href="https://thefirstlight.studio">thefirstlight.studio</a> &nbsp;·&nbsp; &copy; Pratyabhijna</p>
+  </footer>
+
+  <script>
+    // Nav scroll state
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => obs.observe(el));
+  </script>
+
+</body>
+</html>

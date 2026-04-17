@@ -1,6 +1,6 @@
 /* ===================================
    About Modal
-   Clean white background, warm gold accents
+   Clean cream background, warm gold accents
    =================================== */
 
 :root {
@@ -31,10 +31,10 @@
 
 @keyframes fadeIn {
   from { opacity: 0; }
-  to { opacity: 1; }
+  to   { opacity: 1; }
 }
 
-/* Modal box - clean white */
+/* Modal box */
 .modal-content {
   background: #fbf3de;
   border-radius: 20px;
@@ -53,7 +53,7 @@
 
 @keyframes slideUp {
   from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
 /* Scrollbar */
@@ -203,27 +203,47 @@
   color: var(--text-medium);
 }
 
+/* ॐ तत्सत् — large and golden */
+.modal-om-devanagari {
+  font-family: 'Philosopher', sans-serif;
+  font-size: 2.4rem;
+  color: var(--gold-rich);
+  margin: 0.5rem 0 0;
+  letter-spacing: 0.06em;
+  text-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+}
+
+/* Om Tat Sat transliteration — small beneath */
 .dedication-om {
   font-family: 'Philosopher', sans-serif;
-  font-size: 1.2rem;
-  margin: 0.75rem 0;
-  color: var(--gold-deep);
-  font-weight: 600;
-  letter-spacing: 0.2em;
+  font-size: 0.8rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-medium);
+  margin: 0.2rem 0 0.5rem;
+  opacity: 0.65;
 }
 
-/* About section */
-.about-section {
-  margin: 0.5rem 0;
+/* ── First Light Studio intro ── */
+.first-light-intro {
+  text-align: left;
+  max-width: 480px;
+  margin: 0 auto;
 }
 
-.about-description {
+.first-light-body {
   font-family: 'Crimson Pro', serif;
   font-size: 0.95rem;
-  line-height: 1.8;
+  line-height: 1.85;
   color: var(--text-dark);
-  max-width: 440px;
-  margin: 0 auto 0.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.first-light-italic {
+  font-style: italic;
+  color: var(--text-medium);
+  text-align: center;
+  font-size: 1rem;
 }
 
 /* With thanks */
@@ -318,9 +338,11 @@
   .modal-close { top: 12px; right: 12px; }
   .modal-logo, .modal-logo img { width: 75px; height: 75px; }
   .modal-brand-name { font-size: 1.2rem; }
+  .modal-om-devanagari { font-size: 2rem; }
   .dedication-title strong { font-size: 1.2rem; }
   .profile-name { font-size: 1rem; }
   .profile-bio { font-size: 0.88rem; }
+  .first-light-body { font-size: 0.9rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

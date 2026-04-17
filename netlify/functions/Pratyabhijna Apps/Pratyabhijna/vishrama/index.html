@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Viśrāma — A daily sādhana for release and return</title>
+  <meta name="description" content="A gentle daily sādhana for the face, jaw, neck, breath, posture, and inner settling.">
+
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <meta property="og:title" content="Viśrāma">
+  <meta property="og:description" content="A daily sādhana for release and return. Face · jaw · neck · breath · posture · awareness.">
+  <meta property="og:image" content="https://pratyabhijna.com/vishrama/og-image.png">
+  <meta property="og:url" content="https://pratyabhijna.com/vishrama/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Viśrāma">
+  <meta name="twitter:description" content="A daily sādhana for release and return.">
+  <meta name="twitter:image" content="https://pratyabhijna.com/vishrama/og-image.png">
+
+  <meta name="theme-color" content="#13100e">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Viśrāma">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cinzel:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grain"></div>
+  </div>
+
+  <div id="app">
+
+    <!-- HOME SCREEN -->
+    <section id="homeScreen" class="screen active">
+      <div class="shell">
+
+        <header class="home-header">
+          <div class="flame-container">
+            <div class="flame">
+              <div class="flame-inner"></div>
+              <div class="flame-glow"></div>
+            </div>
+          </div>
+          <div class="header-text">
+            <div class="eyebrow">Stillness Practice</div>
+            <h1>A daily sādhana<br><em>for release and return</em></h1>
+            <p class="sub">Face · jaw · neck · breath · posture · awareness</p>
+          </div>
+        </header>
+
+        <div class="ritual-row">
+          <div class="ritual-step"><span class="ritual-num">①</span><span>Light a candle</span></div>
+          <button class="ritual-step ritual-btn" id="openScentBtn"><span class="ritual-num">②</span><span>Choose a scent ↗</span></button>
+        </div>
+
+        <!-- CHANT SECTION -->
+        <div class="chant-panel">
+          <div class="chant-panel-header">
+            <div class="chant-eyebrow">Opening practice</div>
+            <h3 class="chant-title">Mahāmṛtyuñjaya Chant</h3>
+            <p class="chant-desc">Begin here. Light your candle and resin, settle into your seat, and let the sound move through the jaw, throat, and chest. The exercises follow.</p>
+          </div>
+          <div class="chant-controls">
+            <button id="chantPlayBtn" class="chant-play-btn">
+              <span class="chant-play-icon" id="chantPlayIcon">▶</span>
+              <span id="chantPlayLabel">Begin chant</span>
+            </button>
+            <div class="chant-timer-wrap">
+              <div class="chant-timer" id="chantTimer">—</div>
+              <div class="chant-progress-track"><div id="chantProgressBar" class="chant-progress-bar"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="duration-chooser">
+          <div class="duration-label">Then choose your body practice</div>
+          <div class="duration-tabs">
+            <button class="dur-btn" data-minutes="8">
+              <span class="dur-num">8</span>
+              <span class="dur-unit">min</span>
+              <span class="dur-desc">Essential</span>
+            </button>
+            <button class="dur-btn selected" data-minutes="12">
+              <span class="dur-num">12</span>
+              <span class="dur-unit">min</span>
+              <span class="dur-desc">Full</span>
+            </button>
+            <button class="dur-btn" data-minutes="15">
+              <span class="dur-num">15</span>
+              <span class="dur-unit">min</span>
+              <span class="dur-desc">Deep</span>
+            </button>
+          </div>
+          <button id="startPracticeBtn" class="begin-btn">
+            <span class="begin-inner">Begin Body Practice</span>
+          </button>
+        </div>
+
+        <div class="home-grid">
+
+          <!-- Stats -->
+          <div class="panel stats-panel">
+            <div class="panel-header">
+              <h3>Practice rhythm</h3>
+              <p>Consistency without pressure.</p>
+            </div>
+            <div class="stats-row">
+              <div class="stat-block">
+                <strong id="practiceCount">0</strong>
+                <span>Total days</span>
+              </div>
+              <div class="stat-divider"></div>
+              <div class="stat-block">
+                <strong id="streakCount">0</strong>
+                <span>Day streak</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hydration -->
+          <div class="panel hydration-panel">
+            <div class="panel-header">
+              <h3>Hydration</h3>
+              <p>Anchor a glass of water to each practice.</p>
+            </div>
+            <div class="water-row">
+              <div class="water-glasses" id="waterGlasses"></div>
+              <button id="addWaterBtn" class="water-btn">+ glass</button>
+            </div>
+            <div class="hydration-label" id="hydrationText">0 / 6 glasses today</div>
+            <div class="progress-track"><div id="hydrationBar" class="progress-bar"></div></div>
+          </div>
+
+          <!-- Symptoms -->
+          <div class="panel symptoms-panel">
+            <div class="panel-header">
+              <h3>Weekly check-in</h3>
+              <p>Rate each area 1–5. Lower is better.</p>
+            </div>
+            <div class="symptom-sliders">
+              <div class="sym-row">
+                <label>Jaw</label>
+                <div class="sym-dots" data-key="symJaw"></div>
+                <input type="hidden" id="symJaw" value="3">
+              </div>
+              <div class="sym-row">
+                <label>Neck</label>
+                <div class="sym-dots" data-key="symNeck"></div>
+                <input type="hidden" id="symNeck" value="3">
+              </div>
+              <div class="sym-row">
+                <label>Ears</label>
+                <div class="sym-dots" data-key="symEars"></div>
+                <input type="hidden" id="symEars" value="3">
+              </div>
+              <div class="sym-row">
+                <label>Throat</label>
+                <div class="sym-dots" data-key="symThroat"></div>
+                <input type="hidden" id="symThroat" value="3">
+              </div>
+              <div class="sym-row">
+                <label>Posture</label>
+                <div class="sym-dots" data-key="symPosture"></div>
+                <input type="hidden" id="symPosture" value="3">
+              </div>
+            </div>
+            <div class="chart-section">
+              <div id="symptomChart" class="chart"></div>
+            </div>
+            <div class="sym-actions">
+              <button id="saveSymptomsBtn" class="soft-btn">Save check-in</button>
+              <button id="openInfoBtn" class="soft-btn outline">Support page →</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PRACTICE SCREEN -->
+    <section id="practiceScreen" class="screen">
+      <div class="practice-wrap">
+        <div class="practice-top-bar">
+          <button id="homeBtn" class="back-btn">← Home</button>
+          <div id="stepCounter" class="step-counter">1 / 1</div>
+        </div>
+
+        <div class="mandala-ring">
+          <div class="mandala-outer"></div>
+          <div class="mandala-inner"></div>
+          <div class="mandala-dot"></div>
+        </div>
+
+        <div class="eyebrow centered-eyebrow">Stillness Practice</div>
+        <h2 id="stepTitle" class="step-title">Arrival</h2>
+
+        <div class="timer-display" id="timerText">01:00</div>
+
+        <p id="stepCue" class="cue"></p>
+        <p id="stepDetail" class="detail"></p>
+
+        <div class="overall-track">
+          <div id="overallBar" class="overall-bar"></div>
+        </div>
+
+        <div class="controls">
+          <button id="backBtn" class="ctrl-btn ctrl-secondary">
+            <span class="ctrl-arrow">←</span>
+          </button>
+          <button id="playPauseBtn" class="ctrl-btn ctrl-primary">Start</button>
+          <button id="nextBtn" class="ctrl-btn ctrl-secondary">
+            <span class="ctrl-arrow">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- INFO SCREEN -->
+    <section id="infoScreen" class="screen">
+      <div class="shell narrow">
+        <div class="info-top">
+          <button id="infoHomeBtn" class="back-btn">← Home</button>
+        </div>
+        <div class="eyebrow">Support Page</div>
+        <h2 class="info-title">Scents, teas, and small supports</h2>
+
+        <div class="info-block">
+          <div class="info-icon">✦</div>
+          <h3>Resins and essential oils</h3>
+          <p><strong>Frankincense</strong> — steadiness, breath, and contemplative spaciousness. <strong>Sandalwood</strong> — cooling and grounding. <strong>Lavender</strong> — evening release. <strong>Sweet orange</strong> — warmth and welcome. <strong>Eucalyptus</strong> lightly, when sinuses feel heavy.</p>
+        </div>
+
+        <div class="info-block">
+          <div class="info-icon">✦</div>
+          <h3>After-practice nourishment</h3>
+          <p>Choose something warm, cooked, and hydrating: stewed pear with cardamom, oats with cinnamon, or soft basmati congee with a little ghee. Good teas: tulsi, chamomile, rose, and fennel.</p>
+        </div>
+
+        <div class="info-block">
+          <div class="info-icon">✦</div>
+          <h3>Hydration rhythm</h3>
+          <p>Make it part of the ritual. One glass after practice. One before breakfast. One mid-afternoon. Herbal tea counts. The body needs water to release held fascia.</p>
+        </div>
+
+        <div class="info-block last-block">
+          <div class="info-icon">✦</div>
+          <h3>Śaiva closing</h3>
+          <p><em>Rest as the awareness in which body, breath, and sound arise.</em><br><br>Nothing needs to be forced. The unnecessary holding can dissolve.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENT MODAL -->
+    <div id="scentModal" class="modal-overlay" aria-hidden="true">
+      <div class="modal-box">
+        <button class="modal-close" id="closeScentBtn">✕</button>
+        <div class="eyebrow">Before you begin</div>
+        <h2 class="modal-title">Choose your scent</h2>
+        <p class="modal-sub">Each resin or oil creates a distinct quality of attention. Choose what the moment calls for.</p>
+
+        <div class="scent-list">
+          <div class="scent-card">
+            <div class="scent-symbol">𖡼</div>
+            <div class="scent-body">
+              <h3>Frankincense</h3>
+              <p>The classic choice for meditation and contemplative practice. Slows and deepens the breath, quiets the thinking mind, opens contemplative space. Particularly good for morning practice or when the mind is busy. Use as resin on charcoal, or the essential oil in a diffuser.</p>
+              <div class="scent-tag">Steadying · Spacious · Morning</div>
+            </div>
+          </div>
+          <div class="scent-card">
+            <div class="scent-symbol">❧</div>
+            <div class="scent-body">
+              <h3>Sandalwood</h3>
+              <p>Cooling and grounding. Softens heat in the nervous system — good when you're agitated, overtired, or tense through the face and jaw. Indian sandalwood (Mysore) is the finest. Australian sandalwood is a sustainable alternative with a warmer, earthier quality.</p>
+              <div class="scent-tag">Cooling · Grounding · Calming</div>
+            </div>
+          </div>
+          <div class="scent-card">
+            <div class="scent-symbol">✾</div>
+            <div class="scent-body">
+              <h3>Lavender</h3>
+              <p>Best for evening practice or when the body needs to move from tension into softness quickly. Works well on the jaw and neck. A single drop on the pulse points or wrists also works well without a diffuser.</p>
+              <div class="scent-tag">Evening · Releasing · Soft</div>
+            </div>
+          </div>
+          <div class="scent-card">
+            <div class="scent-symbol">◌</div>
+            <div class="scent-body">
+              <h3>Sweet orange</h3>
+              <p>Warm, welcoming, and gently uplifting without being stimulating. Good when practice feels like an effort rather than a gift — it reminds the body that this is nourishment. Cold-pressed from the rind.</p>
+              <div class="scent-tag">Warm · Welcoming · Anytime</div>
+            </div>
+          </div>
+          <div class="scent-card">
+            <div class="scent-symbol">∿</div>
+            <div class="scent-body">
+              <h3>Eucalyptus</h3>
+              <p>Use sparingly and only when the sinuses feel congested or the ear-jaw-sinus area feels pressured. A single drop in a bowl of hot water and a slow steam inhalation before practice can help. Not for everyday use.</p>
+              <div class="scent-tag">Clearing · Sinus support · As needed</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRE-PRACTICE MUSIC SCREEN -->
+    <section id="musicScreen" class="screen">
+      <div class="practice-wrap">
+        <div class="practice-top-bar">
+          <button id="musicHomeBtn" class="back-btn">← Home</button>
+        </div>
+
+        <div class="music-screen-flame">
+          <div class="flame flame-lg">
+            <div class="flame-inner"></div>
+            <div class="flame-glow"></div>
+          </div>
+        </div>
+
+        <div class="eyebrow centered-eyebrow" style="margin-bottom:10px">During the body practice</div>
+        <h2 class="step-title" style="margin-bottom:8px">Choose your sound</h2>
+        <p class="cue" style="font-size:16px;margin-bottom:32px">Your focus will be on the body. Silence works well, or open a playlist in Spotify and return when it's playing.</p>
+
+        <!-- Silence option -->
+        <button id="silenceBtn" class="silence-btn">
+          <span class="silence-icon">◎</span>
+          <span class="silence-label">Continue in silence</span>
+        </button>
+
+        <div class="music-divider"><span>or open a playlist</span></div>
+
+        <div class="music-grid-pre">
+          <a class="music-link-pre" target="_blank" rel="noreferrer" href="https://open.spotify.com/search/Jane%20Winther%20Jai%20Uttal%20Benjy%20Wertheimer">
+            <span class="music-pre-icon">♪</span>
+            <span class="music-pre-label">Sacred chant</span>
+          </a>
+          <a class="music-link-pre" target="_blank" rel="noreferrer" href="https://open.spotify.com/search/tanpura%20drone">
+            <span class="music-pre-icon">𝄞</span>
+            <span class="music-pre-label">Tanpura drone</span>
+          </a>
+          <a class="music-link-pre" target="_blank" rel="noreferrer" href="https://open.spotify.com/search/singing%20bowls%20meditation">
+            <span class="music-pre-icon">◎</span>
+            <span class="music-pre-label">Singing bowls</span>
+          </a>
+          <a class="music-link-pre" target="_blank" rel="noreferrer" href="https://open.spotify.com/search/bansuri%20meditation">
+            <span class="music-pre-icon">𝅘𝅥</span>
+            <span class="music-pre-label">Bansuri</span>
+          </a>
+        </div>
+
+        <button id="musicReadyBtn" class="begin-btn" style="width:100%;max-width:360px;margin-top:28px">
+          <span class="begin-inner">Music is playing — begin</span>
+        </button>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

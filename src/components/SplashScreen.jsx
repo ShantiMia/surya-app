@@ -1,82 +1,48 @@
 import React, { useEffect } from 'react';
 import './SplashScreen.css';
 
-// Import images from assets folder
-import sunLogo from '../assets/images/sun_logo.png';
-import suryaTitle from '../assets/images/surya_title.png';
-import pratyabhijnaLogo from '../assets/images/pratyabhijna-logo.png';
+import drjiImage from '../assets/images/drji_tadasana.png';
+import firstLightLogo from '../assets/images/icon-512-transparent-1.png';
 
 const SplashScreen = ({ onComplete }) => {
-  const handleComplete = () => {
-    if (onComplete) {
-      onComplete();
-    }
-  };
 
-  // Auto-complete after 15 seconds
   useEffect(() => {
     const timer = setTimeout(() => {
-      handleComplete();
-    }, 9000);
-
+      if (onComplete) onComplete();
+    }, 9500);
     return () => clearTimeout(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  const handleSkip = () => {
-    handleComplete();
-  };
+  }, [onComplete]);
 
   return (
     <div className="splash-screen">
-      {/* Phase 1-2: Sun + Glow rising together (0-5s) */}
-      <div className="sun-glow-container">
-        <div className="sun-glow"></div>
-        <div className="sun-logo-wrapper">
-          <img
-            src={sunLogo}
-            alt="Sun"
-            className="sun-logo"
-          />
-        </div>
-      </div>
 
-      {/* Phase 3: Revelation - Title, Credit (12-15s) */}
-      <div className="reveal-container">
-        <img
-          src={suryaTitle}
-          alt="SURYA"
-          className="splash-title-img"
-        />
+      {/* ── Phase 1-2: DrJi + SURYA (0–3s) ── */}
+      <div className="splash-phase-one">
 
-        <div className="logo-container">
-          <img
-            src={pratyabhijnaLogo}
-            alt="Pratyabhijna"
-            onError={(e) => {
-              e.target.style.display = 'none';
-            }}
-          />
+        <div className="drji-wrap">
+          <img src={drjiImage} alt="DrJi in Tadasana" className="drji-image" />
         </div>
 
-        <p className="splash-credit">
-          by <span className="company-name">Pratyabhijna</span>
-        </p>
-        <p className="splash-tagline">tools for the recognition of what was never lost</p>
-        <a
-          href="https://www.pratyabhijna.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="splash-website"
-        >
-          pratyabhijna.com
-        </a>
+        <h1 className="splash-surya-text">SURYA</h1>
+
       </div>
 
-      {/* Skip button */}
-      <button className="skip-button" onClick={handleSkip}>
-        Tap to skip
+      {/* ── Phase 2: Dissolution overlay — logo ignites as DrJi dissolves (3–5s) ── */}
+      <div className="splash-phase-two">
+
+        <div className="first-light-logo-wrap">
+          <img src={firstLightLogo} alt="First Light Studio" className="first-light-logo" />
+        </div>
+
+        <p className="splash-credit">A First Light Studio offering</p>
+
+      </div>
+
+      {/* ── Skip ── */}
+      <button className="skip-button" onClick={() => onComplete && onComplete()}>
+        Tap to begin
       </button>
+
     </div>
   );
 };

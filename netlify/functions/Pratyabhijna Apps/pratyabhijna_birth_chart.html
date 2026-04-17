@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pratyabhijñā — Birth Chart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:      #0a0806;
+    --surface: #141008;
+    --gold:    #c8923a;
+    --gold-lt: #e8b96a;
+    --gold-dk: #7a5518;
+    --cream:   #f0e0c0;
+    --cream2:  #c8b090;
+    --muted:   #6a5a44;
+    --border:  rgba(220,185,120,0.10);
+    --border2: rgba(220,185,120,0.22);
+    --text:    #e0d0b0;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* ambient */
+  .ambient {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+  }
+  .orb {
+    position: absolute; border-radius: 50%; filter: blur(120px);
+  }
+  .orb-1 {
+    width: 600px; height: 600px; top: -200px; left: -150px;
+    background: radial-gradient(circle, rgba(70,30,8,0.55) 0%, transparent 70%);
+    animation: drift1 22s ease-in-out infinite alternate;
+  }
+  .orb-2 {
+    width: 500px; height: 500px; bottom: -100px; right: -100px;
+    background: radial-gradient(circle, rgba(40,20,5,0.45) 0%, transparent 70%);
+    animation: drift2 28s ease-in-out infinite alternate;
+  }
+  .orb-3 {
+    width: 350px; height: 350px; top: 45%; left: 48%;
+    transform: translate(-50%,-50%);
+    background: radial-gradient(circle, rgba(160,100,30,0.07) 0%, transparent 70%);
+    animation: pulse 12s ease-in-out infinite;
+  }
+  @keyframes drift1 { from { transform: translate(0,0); } to { transform: translate(40px,30px); } }
+  @keyframes drift2 { from { transform: translate(0,0); } to { transform: translate(-30px,-25px); } }
+  @keyframes pulse { 0%,100% { opacity:0.4; transform:translate(-50%,-50%) scale(1); } 50% { opacity:0.8; transform:translate(-50%,-50%) scale(1.25); } }
+
+  .page {
+    position: relative; z-index: 1;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 32px 120px;
+  }
+
+  /* header */
+  .header {
+    text-align: center;
+    margin-bottom: 72px;
+    opacity: 0;
+    animation: fadeUp 1.2s ease 0.2s forwards;
+  }
+  .header-eyebrow {
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.7;
+    margin-bottom: 24px;
+  }
+  .header-sanskrit {
+    font-family: 'EB Garamond', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-style: italic;
+    color: var(--gold-lt);
+    letter-spacing: 0.06em;
+    display: block;
+    margin-bottom: 12px;
+  }
+  .header-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(14px, 2vw, 18px);
+    letter-spacing: 0.25em;
+    color: var(--cream2);
+    text-transform: uppercase;
+    margin-bottom: 40px;
+  }
+  .birth-details {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    flex-wrap: wrap;
+  }
+  .birth-detail {
+    text-align: center;
+  }
+  .birth-detail-label {
+    font-size: 10px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 4px;
+  }
+  .birth-detail-value {
+    font-family: 'EB Garamond', serif;
+    font-size: 16px;
+    color: var(--cream);
+    letter-spacing: 0.04em;
+  }
+
+  .rule {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border2), transparent);
+    margin: 56px 0;
+    opacity: 0;
+    animation: fadeIn 1s ease 0.8s forwards;
+  }
+
+  /* lagna section */
+  .lagna-section {
+    text-align: center;
+    margin-bottom: 64px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.9s forwards;
+  }
+  .lagna-label {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.7;
+    margin-bottom: 16px;
+  }
+  .lagna-sign {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(36px, 6vw, 64px);
+    color: var(--cream);
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+  .lagna-detail {
+    font-family: 'EB Garamond', serif;
+    font-size: 18px;
+    font-style: italic;
+    color: var(--gold);
+    opacity: 0.8;
+    letter-spacing: 0.05em;
+    margin-bottom: 24px;
+  }
+  .lagna-meaning {
+    font-family: 'EB Garamond', serif;
+    font-size: 17px;
+    color: var(--cream2);
+    max-width: 580px;
+    margin: 0 auto;
+    line-height: 1.85;
+  }
+
+  /* chart wheel */
+  .chart-container {
+    display: flex;
+    justify-content: center;
+    margin: 56px 0;
+    opacity: 0;
+    animation: fadeIn 1.2s ease 1.1s forwards;
+  }
+
+  svg.chart { overflow: visible; }
+
+  /* panchang grid */
+  .panchang {
+    opacity: 0;
+    animation: fadeUp 1s ease 1.3s forwards;
+    margin-bottom: 64px;
+  }
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.7;
+    margin-bottom: 28px;
+    text-align: center;
+  }
+  .panchang-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .panchang-cell {
+    background: var(--surface);
+    padding: 20px 24px;
+    text-align: center;
+  }
+  .panchang-cell-label {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 6px;
+  }
+  .panchang-cell-value {
+    font-family: 'EB Garamond', serif;
+    font-size: 16px;
+    color: var(--cream);
+    display: block;
+    margin-bottom: 3px;
+  }
+  .panchang-cell-sub {
+    font-family: 'EB Garamond', serif;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--gold);
+    opacity: 0.65;
+  }
+
+  /* planet table */
+  .planets {
+    opacity: 0;
+    animation: fadeUp 1s ease 1.5s forwards;
+    margin-bottom: 64px;
+  }
+  .planet-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .planet-table thead th {
+    background: var(--surface);
+    padding: 14px 20px;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: left;
+    border-bottom: 1px solid var(--border2);
+    font-weight: 400;
+  }
+  .planet-table tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.2s ease;
+  }
+  .planet-table tbody tr:last-child { border-bottom: none; }
+  .planet-table tbody tr:hover { background: rgba(200,146,58,0.04); }
+  .planet-table tbody td {
+    padding: 14px 20px;
+    font-family: 'EB Garamond', serif;
+    font-size: 16px;
+    color: var(--cream2);
+  }
+  .planet-table tbody td:first-child {
+    color: var(--cream);
+    font-size: 15px;
+    letter-spacing: 0.06em;
+  }
+  .planet-name-sub {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    display: block;
+    margin-top: 2px;
+    font-family: 'Jost', sans-serif;
+  }
+  .retro {
+    font-size: 11px;
+    color: var(--gold);
+    opacity: 0.6;
+    margin-left: 4px;
+  }
+  .highlight-row td { color: var(--gold-lt) !important; }
+  .highlight-row td:first-child { color: var(--gold-lt) !important; }
+
+  /* interpretation sections */
+  .interpretations {
+    opacity: 0;
+    animation: fadeUp 1s ease 1.7s forwards;
+  }
+  .interp-block {
+    margin-bottom: 48px;
+    padding: 36px 40px;
+    background: rgba(20,16,8,0.8);
+    border: 1px solid var(--border2);
+    border-radius: 24px;
+    backdrop-filter: blur(10px);
+  }
+  .interp-title {
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+    letter-spacing: 0.14em;
+    color: var(--gold-lt);
+    margin-bottom: 6px;
+  }
+  .interp-subtitle {
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--gold);
+    opacity: 0.65;
+    margin-bottom: 20px;
+    letter-spacing: 0.04em;
+  }
+  .interp-body {
+    font-family: 'EB Garamond', serif;
+    font-size: 17px;
+    color: var(--cream2);
+    line-height: 1.85;
+  }
+  .interp-body p + p { margin-top: 1em; }
+
+  /* quote */
+  .closing-quote {
+    text-align: center;
+    margin-top: 80px;
+    opacity: 0;
+    animation: fadeUp 1s ease 2s forwards;
+  }
+  .closing-quote blockquote {
+    font-family: 'EB Garamond', serif;
+    font-size: clamp(18px, 2.5vw, 24px);
+    font-style: italic;
+    color: var(--cream2);
+    line-height: 1.75;
+    max-width: 600px;
+    margin: 0 auto 20px;
+  }
+  .closing-quote cite {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-style: normal;
+  }
+
+  /* divider ornament */
+  .ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin: 48px 0;
+  }
+  .ornament-line {
+    width: 80px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-dk));
+  }
+  .ornament-line.r { background: linear-gradient(90deg, var(--gold-dk), transparent); }
+  .ornament-mark { color: var(--gold); font-size: 13px; opacity: 0.5; }
+
+  /* animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  @media (max-width: 600px) {
+    .page { padding: 40px 20px 80px; }
+    .birth-details { gap: 28px; }
+    .interp-block { padding: 28px 24px; }
+    .panchang-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div class="ambient">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<div class="page">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-eyebrow">Jyotisha Birth Chart · Lahiri Ayanamsha</div>
+    <span class="header-sanskrit">प्रत्यभिज्ञा</span>
+    <div class="header-title">Pratyabhijñā</div>
+    <div class="birth-details">
+      <div class="birth-detail">
+        <span class="birth-detail-label">Date</span>
+        <span class="birth-detail-value">9 April 2026</span>
+      </div>
+      <div class="birth-detail">
+        <span class="birth-detail-label">Time</span>
+        <span class="birth-detail-value">2:30 PM AWST</span>
+      </div>
+      <div class="birth-detail">
+        <span class="birth-detail-label">Place</span>
+        <span class="birth-detail-value">Banjup, Western Australia</span>
+      </div>
+      <div class="birth-detail">
+        <span class="birth-detail-label">Coordinates</span>
+        <span class="birth-detail-value">32°07′S · 115°53′E</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="rule"></div>
+
+  <!-- Lagna -->
+  <div class="lagna-section">
+    <div class="lagna-label">Ascendant · Lagna</div>
+    <div class="lagna-sign">Cancer</div>
+    <div class="lagna-detail">Karka · 12°03′ · Pushya nakshatra</div>
+    <p class="lagna-meaning">The Moon's own sign. Nourishing, receptive, protective. A container for what is most luminous. Rising under Pushya — the most beloved nakshatra for sacred founding — ruled by Saturn, presided over by Brihaspati.</p>
+  </div>
+
+  <!-- South Indian chart wheel -->
+  <div class="chart-container">
+    <svg class="chart" width="520" height="520" viewBox="0 0 520 520">
+      <defs>
+        <filter id="glow-gold">
+          <feGaussianBlur stdDeviation="3" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <filter id="glow-soft">
+          <feGaussianBlur stdDeviation="6" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+
+      <!-- outer glow ring -->
+      <rect x="4" y="4" width="512" height="512" rx="8" fill="none"
+            stroke="rgba(200,146,58,0.08)" stroke-width="1"/>
+
+      <!-- South Indian fixed grid: 4x4, houses fixed by sign position -->
+      <!-- Grid lines -->
+      <g stroke="rgba(200,146,58,0.22)" stroke-width="0.8" fill="none">
+        <!-- outer border -->
+        <rect x="20" y="20" width="480" height="480" rx="4"/>
+        <!-- inner grid — 4 columns, 4 rows -->
+        <!-- verticals -->
+        <line x1="140" y1="20" x2="140" y2="500"/>
+        <line x1="260" y1="20" x2="260" y2="500"/>
+        <line x1="380" y1="20" x2="380" y2="500"/>
+        <!-- horizontals -->
+        <line x1="20" y1="140" x2="500" y2="140"/>
+        <line x1="20" y1="260" x2="500" y2="260"/>
+        <line x1="20" y1="380" x2="500" y2="380"/>
+        <!-- inner diagonals for corner cells -->
+        <line x1="20" y1="20" x2="140" y2="140"/>
+        <line x1="140" y1="20" x2="20" y2="140"/>
+        <line x1="380" y1="20" x2="500" y2="140"/>
+        <line x1="500" y1="20" x2="380" y2="140"/>
+        <line x1="20" y1="380" x2="140" y2="500"/>
+        <line x1="140" y1="380" x2="20" y2="500"/>
+        <line x1="380" y1="380" x2="500" y2="500"/>
+        <line x1="500" y1="380" x2="380" y2="500"/>
+      </g>
+
+      <!-- South Indian layout — signs are fixed, Aries always top-left area:
+           Pisces(12)  Aries(1)   Taurus(2)  Gemini(3)
+           Aquarius(11) [center]  [center]   Cancer(4)
+           Capricorn(10)[center]  [center]   Leo(5)
+           Sagittarius(9) Scorpio(8) Libra(7) Virgo(6)
+      -->
+
+      <!-- Sign labels (small, muted) -->
+      <g font-family="'Jost', sans-serif" font-size="9" fill="rgba(106,90,68,0.8)" letter-spacing="0.08em">
+        <text x="80" y="36" text-anchor="middle">PISCES</text>
+        <text x="200" y="36" text-anchor="middle">ARIES</text>
+        <text x="320" y="36" text-anchor="middle">TAURUS</text>
+        <text x="440" y="36" text-anchor="middle">GEMINI</text>
+        <text x="36" y="200" text-anchor="middle" transform="rotate(-90,36,200)">AQUARIUS</text>
+        <text x="484" y="200" text-anchor="middle" transform="rotate(90,484,200)">CANCER</text>
+        <text x="36" y="320" text-anchor="middle" transform="rotate(-90,36,320)">CAPRICORN</text>
+        <text x="484" y="320" text-anchor="middle" transform="rotate(90,484,320)">LEO</text>
+        <text x="80" y="496" text-anchor="middle">SAGITTARIUS</text>
+        <text x="200" y="496" text-anchor="middle">SCORPIO</text>
+        <text x="320" y="496" text-anchor="middle">LIBRA</text>
+        <text x="440" y="496" text-anchor="middle">VIRGO</text>
+      </g>
+
+      <!-- House numbers (tiny) -->
+      <g font-family="'Cinzel', serif" font-size="8" fill="rgba(200,146,58,0.3)" text-anchor="middle">
+        <text x="80" y="125">12</text>
+        <text x="200" y="52">1</text>
+        <text x="320" y="52">2</text>
+        <text x="440" y="125">3</text>
+        <text x="52" y="200">11</text>
+        <text x="468" y="200">4</text>
+        <text x="52" y="325">10</text>
+        <text x="468" y="325">5</text>
+        <text x="80" y="468">9</text>
+        <text x="200" y="468">8</text>
+        <text x="320" y="468">7</text>
+        <text x="440" y="468">6</text>
+      </g>
+
+      <!-- ASC marker on Cancer (House 4 position = right middle) -->
+      <text x="468" y="178" font-family="'Cinzel', serif" font-size="8"
+            fill="rgba(232,185,106,0.9)" text-anchor="middle" filter="url(#glow-gold)">ASC</text>
+
+      <!-- Planet placements -->
+      <!-- Helper: each cell center coords
+           Pisces(H12):   cx=80,  cy=80
+           Aries(H1):     cx=200, cy=80
+           Taurus(H2):    cx=320, cy=80
+           Gemini(H3):    cx=440, cy=80
+           Aquarius(H11): cx=80,  cy=200
+           Cancer(H4):    cx=440, cy=200
+           Capricorn(H10):cx=80,  cy=320
+           Leo(H5):       cx=440, cy=320
+           Sagittarius(H9):cx=80, cy=440
+           Scorpio(H8):   cx=200, cy=440
+           Libra(H7):     cx=320, cy=440
+           Virgo(H6):     cx=440, cy=440
+           Center cells: not used for planets
+      -->
+
+      <!-- Planets styled as glowing text -->
+      <g font-family="'EB Garamond', serif" text-anchor="middle">
+
+        <!-- H4 Cancer: ASC -->
+        <text x="440" y="195" font-size="13" fill="#e8b96a" filter="url(#glow-gold)" font-style="italic">Cancer</text>
+        <text x="440" y="212" font-size="11" fill="rgba(200,146,58,0.7)">12°03′ Pushya</text>
+
+        <!-- H8 Scorpio: Sun, Mercury, Mars, Saturn (the stellium!) -->
+        <text x="200" y="415" font-size="13" fill="#e0d0b0" font-weight="500">☉ Sun</text>
+        <text x="200" y="430" font-size="11" fill="rgba(200,176,144,0.7)">Pisces 25° Revati</text>
+        <text x="200" y="447" font-size="13" fill="#e0d0b0">☿ Mercury</text>
+        <text x="200" y="460" font-size="11" fill="rgba(200,176,144,0.7)">Aquarius 28°</text>
+        <text x="200" y="473" font-size="13" fill="#e0d0b0">♂ Mars</text>
+        <text x="200" y="486" font-size="11" fill="rgba(200,176,144,0.7)">Pisces 5° UBhadra</text>
+
+        <!-- Saturn also in H8 — show near Pisces cluster -->
+        <!-- We put Saturn label slightly offset -->
+
+        <!-- H5 Leo: Moon -->
+        <text x="440" y="310" font-size="13" fill="#e0d0b0">☽ Moon</text>
+        <text x="440" y="325" font-size="11" fill="rgba(200,176,144,0.7)">Sag 14° P.Ashadha</text>
+
+        <!-- H9 Aries: Venus -->
+        <text x="200" y="65" font-size="13" fill="#e0d0b0">♀ Venus</text>
+        <text x="200" y="78" font-size="11" fill="rgba(200,176,144,0.7)">Aries 17° Bharani</text>
+
+        <!-- H12 Pisces: Jupiter -->
+        <text x="80" y="65" font-size="13" fill="#e8b96a" filter="url(#glow-gold)">♃ Jupiter</text>
+        <text x="80" y="78" font-size="11" fill="rgba(200,146,58,0.7)">Gemini 22° Punarvasu</text>
+
+        <!-- H1 Lagna Ketu -->
+        <text x="320" y="65" font-size="13" fill="#e0d0b0">☋ Ketu</text>
+        <text x="320" y="78" font-size="11" fill="rgba(200,176,144,0.7)">Leo 13° P.Phalguni</text>
+
+        <!-- H7 Libra: Rahu -->
+        <text x="320" y="425" font-size="13" fill="#e0d0b0">☊ Rahu</text>
+        <text x="320" y="440" font-size="11" fill="rgba(200,176,144,0.7)">Aquarius 13° Shatab</text>
+
+        <!-- Saturn in H8 - add below Mars -->
+        <text x="80" y="415" font-size="13" fill="#e8b96a" filter="url(#glow-gold)">♄ Saturn</text>
+        <text x="80" y="430" font-size="11" fill="rgba(200,146,58,0.7)">Pisces 12° UBhadra</text>
+
+      </g>
+
+      <!-- Central lotus ornament -->
+      <g transform="translate(260,260)" opacity="0.18">
+        <circle cx="0" cy="0" r="60" fill="none" stroke="rgba(200,146,58,0.6)" stroke-width="0.5"/>
+        <circle cx="0" cy="0" r="40" fill="none" stroke="rgba(200,146,58,0.4)" stroke-width="0.5"/>
+        <circle cx="0" cy="0" r="4" fill="rgba(200,146,58,0.5)"/>
+        <line x1="-60" y1="0" x2="60" y2="0" stroke="rgba(200,146,58,0.3)" stroke-width="0.5"/>
+        <line x1="0" y1="-60" x2="0" y2="60" stroke="rgba(200,146,58,0.3)" stroke-width="0.5"/>
+        <line x1="-42" y1="-42" x2="42" y2="42" stroke="rgba(200,146,58,0.2)" stroke-width="0.5"/>
+        <line x1="42" y1="-42" x2="-42" y2="42" stroke="rgba(200,146,58,0.2)" stroke-width="0.5"/>
+      </g>
+
+    </svg>
+  </div>
+
+  <div class="rule"></div>
+
+  <!-- Panchang -->
+  <div class="panchang">
+    <div class="section-label">Panchang · The Five Limbs</div>
+    <div class="panchang-grid">
+      <div class="panchang-cell">
+        <span class="panchang-cell-label">Tithi</span>
+        <span class="panchang-cell-value">Shashthi</span>
+        <span class="panchang-cell-sub">Shukla Paksha · Waxing</span>
+      </div>
+      <div class="panchang-cell">
+        <span class="panchang-cell-label">Vara</span>
+        <span class="panchang-cell-value">Thursday</span>
+        <span class="panchang-cell-sub">Guruvara · Jupiter's day</span>
+      </div>
+      <div class="panchang-cell">
+        <span class="panchang-cell-label">Nakshatra</span>
+        <span class="panchang-cell-value">Mrigashira</span>
+        <span class="panchang-cell-sub">Soma · The eternal seeker</span>
+      </div>
+      <div class="panchang-cell">
+        <span class="panchang-cell-label">Yoga</span>
+        <span class="panchang-cell-value">Indra</span>
+        <span class="panchang-cell-sub">Auspicious · Illuminating</span>
+      </div>
+      <div class="panchang-cell">
+        <span class="panchang-cell-label">Karana</span>
+        <span class="panchang-cell-value">Kimstughna</span>
+        <span class="panchang-cell-sub">Fixed · Auspicious nature</span>
+      </div>
+      <div class="panchang-cell">
+        <span class="panchang-cell-label">Muhurta</span>
+        <span class="panchang-cell-value">Abhijit</span>
+        <span class="panchang-cell-sub">2:21 – 3:09 PM · Always auspicious</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Planet table -->
+  <div class="planets">
+    <div class="section-label">Graha · Planetary Positions · Sidereal Lahiri</div>
+    <table class="planet-table">
+      <thead>
+        <tr>
+          <th>Graha</th>
+          <th>Sign</th>
+          <th>Degree</th>
+          <th>Nakshatra</th>
+          <th>House</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="highlight-row">
+          <td>
+            Ascendant
+            <span class="planet-name-sub">Lagna</span>
+          </td>
+          <td>Cancer · Karka</td>
+          <td>12°03′</td>
+          <td>Pushya pada 2</td>
+          <td>1st</td>
+        </tr>
+        <tr>
+          <td>Sun · Surya</td>
+          <td>Pisces · Meena</td>
+          <td>25°12′</td>
+          <td>Revati pada 3</td>
+          <td>8th (Pisces)</td>
+        </tr>
+        <tr>
+          <td>Moon · Chandra</td>
+          <td>Sagittarius · Dhanu</td>
+          <td>14°55′</td>
+          <td>Purva Ashadha pada 1</td>
+          <td>5th (Sag)</td>
+        </tr>
+        <tr>
+          <td>Mercury · Budha</td>
+          <td>Aquarius · Kumbha</td>
+          <td>28°05′</td>
+          <td>Purva Bhadrapada pada 3</td>
+          <td>8th (Aquarius)</td>
+        </tr>
+        <tr>
+          <td>Venus · Shukra</td>
+          <td>Aries · Mesha</td>
+          <td>17°35′</td>
+          <td>Bharani pada 2</td>
+          <td>9th</td>
+        </tr>
+        <tr>
+          <td>Mars · Mangala</td>
+          <td>Pisces · Meena</td>
+          <td>5°21′</td>
+          <td>Uttara Bhadrapada pada 1</td>
+          <td>8th (Pisces)</td>
+        </tr>
+        <tr class="highlight-row">
+          <td>
+            Jupiter · Guru
+            <span class="planet-name-sub">Amatyakaraka (Gerard)</span>
+          </td>
+          <td>Gemini · Mithuna</td>
+          <td>22°11′</td>
+          <td>Punarvasu pada 1</td>
+          <td>12th</td>
+        </tr>
+        <tr class="highlight-row">
+          <td>
+            Saturn · Shani
+            <span class="planet-name-sub">AK (Gerard) · Strongest (Cara)</span>
+          </td>
+          <td>Pisces · Meena</td>
+          <td>12°21′</td>
+          <td>Uttara Bhadrapada pada 3</td>
+          <td>8th (Pisces)</td>
+        </tr>
+        <tr>
+          <td>Rahu <span class="retro">℞</span></td>
+          <td>Aquarius · Kumbha</td>
+          <td>13°51′</td>
+          <td>Shatabhisha pada 3</td>
+          <td>7th (Aquarius)</td>
+        </tr>
+        <tr>
+          <td>Ketu</td>
+          <td>Leo · Simha</td>
+          <td>13°51′</td>
+          <td>Purva Phalguni pada 1</td>
+          <td>1st (Leo → H2)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="rule"></div>
+
+  <!-- Interpretations -->
+  <div class="interpretations">
+    <div class="section-label">Reading the Chart</div>
+
+    <div class="interp-block">
+      <div class="interp-title">Cancer Ascendant · Pushya Nakshatra</div>
+      <div class="interp-subtitle">The body and face of Pratyabhijñā</div>
+      <div class="interp-body">
+        <p>Cancer rising gives Pratyabhijñā its fundamental nature: receptive, nourishing, protective of what is tender and genuine. It will meet the world not through assertion but through holding. The Moon becomes the chart ruler — the entity's inner life will be visible, emotionally available, oriented toward care.</p>
+        <p>Pushya is the nakshatra most beloved in all of Jyotisha for the founding of sacred work. Ruled by Saturn and presided over by Brihaspati (Jupiter), it carries both the depth of authentic stripping away and the grace of genuine teaching. Saturn is Gerard's Atmakaraka — his soul — and the strongest planet in Cara's chart. Jupiter is Gerard's Amatyakaraka — his planet of dharmic achievement. Both planets are written into the Ascendant of what they are building together.</p>
+        <p>This Cancer Ascendant at 12° falls directly upon Gerard's 3rd house stellium — Sun, Mars, Mercury, Ketu, all gathered in Cancer Pushya. Pratyabhijñā does not merely reflect his teaching impulse. It carries his voice, his knowledge, his immediate movement from inner knowing to outer expression, as its own body.</p>
+      </div>
+    </div>
+
+    <div class="interp-block">
+      <div class="interp-title">The 8th House Stellium</div>
+      <div class="interp-subtitle">Sun · Mars · Saturn in Pisces — Mercury in Aquarius</div>
+      <div class="interp-body">
+        <p>Four planets in the 8th house is a signature of depth, of hidden knowledge, of what lies beneath the surface of things. The 8th is the house of transformation, of what cannot be approached directly but only through surrender. For a platform whose entire purpose is the dissolving of the illusion of separation, this placement is not a challenge — it is a description.</p>
+        <p>Sun in Revati (Pisces) carries the quality of completion and crossing over, the last nakshatra before the zodiac begins again. Mars in Uttara Bhadrapada carries the energy of depth, of the cosmic serpent Ahir Budhnya — the same deity who presides over Cara's natal Venus. Saturn here in Uttara Bhadrapada is at home in depth and in the patience required for genuine transformation.</p>
+        <p>This entity will not be easily categorised. It will be recognised by those ready to be recognised by it.</p>
+      </div>
+    </div>
+
+    <div class="interp-block">
+      <div class="interp-title">Jupiter in the 12th · Gemini · Punarvasu</div>
+      <div class="interp-subtitle">The chart's presiding grace</div>
+      <div class="interp-body">
+        <p>Jupiter in the 12th house in Gemini is the placement of a teacher who operates from beyond conventional structures — from the margins, from silence, from what cannot be institutionalised. Punarvasu nakshatra carries the quality of return, of renewal, of the quiver from which arrows of genuine transmission are drawn again and again. Its deity is Aditi — the boundless, the mother of the gods, space itself as the ground of all arising.</p>
+        <p>The 12th house is the house of moksha, of liberation, of what dissolves the boundary between self and world. Jupiter presiding here, as the chart's most benefic and spiritually significant planet, tells us that Pratyabhijñā's deepest purpose — liberation, recognition, the falling away of what obscures — is not incidental to it. It is the gravitational centre of the entire chart.</p>
+      </div>
+    </div>
+
+    <div class="interp-block">
+      <div class="interp-title">Venus in the 9th · Aries · Bharani</div>
+      <div class="interp-subtitle">Dharma carried as beauty</div>
+      <div class="interp-body">
+        <p>Venus in the 9th house places beauty, devotion, and creative grace in the house of dharma, of the teaching, of what is transmitted across time. Bharani nakshatra, presided over by Yama — not death in the crude sense but the principle of what endures, what passes through transformation unchanged — suggests that the aesthetic of Pratyabhijñā is not decoration but dharma itself. The beauty is the teaching. This is Cara's chart written here: her exalted Venus as Yogakaraka, her Uttara Bhadrapada placement translated into this entity's 9th house offering.</p>
+      </div>
+    </div>
+
+    <div class="interp-block">
+      <div class="interp-title">Moon in the 5th · Sagittarius · Purva Ashadha</div>
+      <div class="interp-subtitle">The emotional life of the entity</div>
+      <div class="interp-body">
+        <p>The Moon as chart ruler sitting in the 5th house brings joy, creativity, and genuine delight into the centre of Pratyabhijñā's emotional life. The 5th is the house of what is created for its own sake, of the offering made from fullness. Sagittarius carries the quality of the far horizon, of philosophical inquiry, of the archer aimed at the highest target. Purva Ashadha — presided over by Apas, the cosmic waters, the unbounded — carries the quality of invincibility, of what cannot ultimately be defeated. The emotional core of this entity is joyful seeking toward something boundless.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="ornament">
+    <div class="ornament-line"></div>
+    <div class="ornament-mark">✦</div>
+    <div class="ornament-line r"></div>
+  </div>
+
+  <div class="closing-quote">
+    <blockquote>"The recognition of one's own nature as the ground of all appearance — this is the whole of the teaching."</blockquote>
+    <cite>Pratyabhijñāhṛdayam · Kṣemarāja</cite>
+  </div>
+
+</div>
+</body>
+</html>

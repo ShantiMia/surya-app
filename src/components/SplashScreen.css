@@ -1,580 +1,270 @@
 /* ===================================
-   Splash Screen - Sun Rising Animation
-   13 Second Sequence
+   Splash Screen — Dissolution Sequence
+   Total: ~9.5 seconds
+   0–1.4s : fade in DrJi + SURYA
+   1.4–3s : held, still
+   3–5s   : dissolution — DrJi fades, logo ignites
+   5–9s   : logo + credit held
+   9.5s   : onComplete fires
    =================================== */
 
-/* CSS Variables */
+@import url('https://fonts.googleapis.com/css2?family=Philosopher:wght@400;700&family=Crimson+Pro:ital,wght@0,300;1,300&display=swap');
+
 :root {
-  --splash-bg-dark: #1a1410;
-  --splash-bg-medium: #2d2416;
-  --sun-orange-light: rgba(255, 140, 50, 1);
-  --sun-orange-dark: rgba(200, 80, 20, 1);
-  --glow-orange: rgba(255, 140, 50, 0.8);
-  --gold-rich: #d4af37;
-  --gold-light: #f0c869;
-  --text-medium: #8b7355;
+  --splash-dark: #0a0500;
+  --gold-rich:   #d4af37;
+  --gold-light:  #f0c869;
+  --gold-pale:   #f5e6c8;
+  --text-cream:  #e8d5a3;
 }
 
-/* ===================================
-   Container
-   =================================== */
-
+/* ── Container ── */
 .splash-screen {
   position: fixed;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100vw;
   height: 100vh;
-  background: linear-gradient(180deg, var(--splash-bg-dark) 0%, var(--splash-bg-medium) 100%);
+  background: var(--splash-dark);
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
   z-index: 9999;
-  animation: backgroundToWhite 1.2s ease-in 7s forwards;
 }
 
 /* ===================================
-   Phase 1-2: Sun + Glow Rising (0-5s)
-   Then Pulsing (5-8s)
-   Then Obliteration (8-10s)
+   PHASE ONE — DrJi + SURYA
    =================================== */
 
-.sun-glow-container {
+.splash-phase-one {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 200px;
-  height: 200px;
-  z-index: 1;
-  animation: riseUp 4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
-}
-
-/* Orange/Red Glow - starts at bottom, rises to center */
-.sun-glow {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 200px;
-  height: 200px;
-  background: radial-gradient(
-    circle,
-    rgba(255, 200, 100, 0.4) 0%,
-    rgba(255, 140, 50, 0.5) 15%,
-    rgba(255, 140, 50, 0.4) 30%,
-    rgba(200, 80, 20, 0.3) 50%,
-    rgba(200, 80, 20, 0.2) 70%,
-    transparent 100%
-  );
-  border-radius: 50%;
-  box-shadow:
-    0 0 80px var(--glow-orange),
-    0 0 120px rgba(255, 140, 50, 0.7),
-    0 0 160px rgba(255, 140, 50, 0.5);
-  animation:
-    glowPulse 1.5s ease-in-out 4s 2,
-    obliterate 2s cubic-bezier(0.4, 0.0, 0.2, 1) 7s forwards,
-    fadeGlow 0.5s ease-out 8.5s forwards;
-}
-
-/* Sun Logo - perfectly centered inside the glow */
-.sun-logo-wrapper {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 120px;
-  height: 120px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 2;
-  animation:
-    glowPulse 1.5s ease-in-out 4s 2,
-    logoFadeOut 0.5s ease-in 7.5s forwards;
-}
-
-.sun-logo {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  filter: drop-shadow(0 4px 12px rgba(255, 140, 50, 0.6));
-}
-
-/* Fallback sun if image doesn't exist */
-.sun-logo-fallback {
-  width: 120px;
-  height: 120px;
-  background: radial-gradient(circle, var(--gold-light) 0%, var(--gold-rich) 50%, #b8860b 100%);
-  border-radius: 50%;
-  box-shadow:
-    0 0 20px rgba(212, 175, 55, 0.8),
-    0 0 40px rgba(212, 175, 55, 0.6),
-    inset 0 0 20px rgba(255, 255, 255, 0.3);
-}
-
-/* Animation: Rise from bottom to center (0-5s) */
-@keyframes riseUp {
-  0% {
-    transform: translate(-50%, calc(50vh + 150px));
-    opacity: 0;
-  }
-  20% {
-    opacity: 1;
-  }
-  100% {
-    transform: translate(-50%, -50%);
-    opacity: 1;
-  }
-}
-
-/* Animation: Pulsing glow (5-8s) */
-@keyframes glowPulse {
-  0%, 100% {
-    filter: drop-shadow(0 4px 12px rgba(255, 140, 50, 0.6));
-    transform: translate(-50%, -50%) scale(1);
-  }
-  50% {
-    filter: drop-shadow(0 8px 24px rgba(255, 140, 50, 1));
-    transform: translate(-50%, -50%) scale(1.05);
-  }
-}
-
-/* Animation: Obliteration - glow fills entire screen (8-10s) */
-@keyframes obliterate {
-  0% {
-    width: 200px;
-    height: 200px;
-    opacity: 1;
-    transform: translate(-50%, -50%);
-  }
-  100% {
-    width: 300vw;
-    height: 300vh;
-    opacity: 1;
-    transform: translate(-50%, -50%);
-    background: radial-gradient(circle, var(--gold-light) 0%, var(--gold-rich) 30%, var(--splash-bg-medium) 70%);
-  }
-}
-
-/* Animation: Logo fade out before obliteration completes */
-@keyframes logoFadeOut {
-  from {
-    opacity: 1;
-    transform: translate(-50%, -50%);
-  }
-  to {
-    opacity: 0;
-    transform: translate(-50%, -50%);
-  }
-}
-
-/* Animation: Fade glow to semi-transparent after obliteration (10-11s) */
-@keyframes fadeGlow {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0.15;
-  }
-}
-
-/* ===================================
-   Phase 3: Revelation (10-13s)
-   Logo, Title, Credit
-   =================================== */
-
-/* White overlay - covers dark background cleanly */
-.white-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: #fbf3de;
-  z-index: 9;
-  opacity: 0;
-  animation: revealFade 1s ease-in 7s forwards;
-  pointer-events: none;
-}
-
-.reveal-container {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: max-content;
-  max-width: 90vw;
+  inset: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
-  z-index: 10;
-  opacity: 0;
-  animation: revealFade 1s ease-in 5.5s forwards;
+  gap: 1.5rem;
+  animation: phaseOneCycle 5s ease forwards;
 }
 
-/* Title Image */
-.splash-title-img {
-  max-width: 400px;
-  height: auto;
-  object-fit: contain;
-  filter: drop-shadow(0 4px 16px rgba(212, 175, 55, 0.6));
+@keyframes phaseOneCycle {
+  0%   { opacity: 0; }
+  15%  { opacity: 1; }   /* fully visible ~0.75s */
+  60%  { opacity: 1; }   /* hold until 3s */
+  100% { opacity: 0; }   /* dissolved by 5s */
 }
 
-/* Fallback text title if image doesn't exist */
-.splash-title {
-  font-family: 'Philosopher', sans-serif;
-  font-size: 3.5rem;
-  font-weight: 700;
-  letter-spacing: 0.3em;
-  color: #b8860b;
-  text-shadow:
-    2px 2px 4px rgba(255, 255, 255, 0.8),
-    -1px -1px 2px rgba(184, 134, 11, 0.4),
-    0 0 30px rgba(212, 175, 55, 0.6),
-    0 0 50px rgba(212, 175, 55, 0.4);
-  margin: 0;
-  text-align: center;
-}
-
-/* Logo */
-.logo-container {
-  margin: 0.5rem 0;
-  width: 140px;
-  height: 140px;
-  border-radius: 50%;
-  overflow: hidden;
-  flex-shrink: 0;
-}
-
-.logo-container img {
-  width: 140px;
-  height: 140px;
-  object-fit: cover;
-  display: block;
-}
-
-.logo-placeholder {
-  width: 180px;
-  height: 180px;
+/* DrJi figure */
+.drji-wrap {
+  width: min(55vw, 320px);
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.drji-image {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 32px rgba(212, 175, 55, 0.25));
+}
+
+/* SURYA text */
+.splash-surya-text {
   font-family: 'Philosopher', sans-serif;
-  font-size: 4rem;
-  font-weight: 700;
-  color: var(--gold-rich);
-  text-shadow:
-    2px 2px 4px rgba(255, 255, 255, 0.8),
-    -1px -1px 2px rgba(184, 134, 11, 0.4);
-  background: radial-gradient(circle, rgba(212, 175, 55, 0.2) 0%, transparent 70%);
-  border-radius: 50%;
-}
-
-/* Credit */
-.splash-credit {
-  font-family: 'Crimson Pro', serif;
-  font-size: 1.3rem;
+  font-size: clamp(3rem, 12vw, 6rem);
   font-weight: 400;
-  color: var(--text-medium);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.3em;
+  color: var(--gold-rich);
   margin: 0;
-  text-align: center;
-}
-
-.splash-credit .company-name {
-  font-weight: 600;
-  color: var(--gold-deep);
-}
-
-.splash-tagline {
-  font-family: 'Crimson Pro', serif;
-  font-size: 0.9rem;
-  color: var(--text-medium);
-  font-style: italic;
-  text-align: center;
-  margin: 0;
-  opacity: 0.8;
-  letter-spacing: 0.03em;
-}
-
-.splash-website {
-  font-family: 'Crimson Pro', serif;
-  font-size: 0.85rem;
-  color: var(--gold-deep);
-  text-align: center;
-  margin: 0;
-  text-decoration: none;
-  border-bottom: 1px solid rgba(184, 134, 11, 0.3);
-  padding-bottom: 1px;
-  letter-spacing: 0.04em;
-}
-
-/* Animation: Fade in revelation content */
-@keyframes revealFade {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-/* Animation: Background transition to white for Phase 3 */
-@keyframes backgroundToWhite {
-  from {
-    background: linear-gradient(180deg, var(--splash-bg-dark) 0%, var(--splash-bg-medium) 100%);
-  }
-  to {
-    background: #fbf3de;
-  }
+  text-shadow:
+    0 0 40px rgba(212, 175, 55, 0.4),
+    2px 2px 4px rgba(0, 0, 0, 0.6);
 }
 
 /* ===================================
-   Skip Button
+   PHASE TWO — First Light Logo + Credit
+   =================================== */
+
+.splash-phase-two {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  opacity: 0;
+  animation: phaseTwoCycle 9.5s ease forwards;
+}
+
+@keyframes phaseTwoCycle {
+  0%    { opacity: 0; }
+  31%   { opacity: 0; }   /* invisible until 3s */
+  52%   { opacity: 1; }   /* fully visible by 5s */
+  90%   { opacity: 1; }   /* hold until ~8.5s */
+  100%  { opacity: 0; }   /* gentle fade at end */
+}
+
+/* First Light logo —
+   mix-blend-mode: screen makes the black background disappear,
+   leaving only the gold circle/star glowing over the dark background.
+   No margin offset needed — natural flex centering is correct. */
+.first-light-logo-wrap {
+  width: min(68vw, 300px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: logoGlow 2.5s ease-in-out 5s infinite alternate;
+}
+
+.first-light-logo {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  /* Removes the black background — only the gold light renders */
+  mix-blend-mode: screen;
+}
+
+/* Subtle breathing glow on logo after it appears */
+@keyframes logoGlow {
+  from { filter: drop-shadow(0 0 16px rgba(212, 175, 55, 0.3)); }
+  to   { filter: drop-shadow(0 0 40px rgba(212, 175, 55, 0.7)); }
+}
+
+/* Credit line */
+.splash-credit {
+  font-family: 'Crimson Pro', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(0.9rem, 3vw, 1.2rem);
+  letter-spacing: 0.1em;
+  color: var(--text-cream);
+  margin: 0;
+  text-align: center;
+  opacity: 0.75;
+}
+
+/* ===================================
+   SKIP BUTTON
+   Mobile: centred bottom
+   Desktop: bottom-right
    =================================== */
 
 .skip-button {
   position: absolute;
-  bottom: 40px;
-  right: 40px;
-  background: rgba(255, 255, 255, 0.9);
-  border: 2px solid rgba(212, 175, 55, 0.8);
-  color: #8b7355;
-  padding: 0.75rem 1.5rem;
-  border-radius: 25px;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: transparent;
+  border: 0.5px solid rgba(212, 175, 55, 0.35);
+  color: rgba(212, 175, 55, 0.5);
+  padding: 0.5rem 1.75rem;
+  border-radius: 20px;
   font-family: 'Crimson Pro', serif;
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
   cursor: pointer;
-  backdrop-filter: blur(10px);
   transition: all 0.3s ease;
   z-index: 100;
-  animation: skipButtonFadeIn 0.5s ease-in 1s forwards;
   opacity: 0;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  animation: skipFadeIn 0.5s ease 1.5s forwards;
+  white-space: nowrap;
 }
 
 .skip-button:hover {
-  background: rgba(255, 255, 255, 1);
-  border-color: var(--gold-rich);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(212, 175, 55, 0.4);
+  border-color: rgba(212, 175, 55, 0.7);
+  color: rgba(212, 175, 55, 0.9);
 }
 
-.skip-button:active {
-  transform: translateY(0);
-}
-
-@keyframes skipButtonFadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+@keyframes skipFadeIn {
+  to { opacity: 1; }
 }
 
 /* ===================================
-   Responsive Design
+   RESPONSIVE
    =================================== */
 
-/* Tablet */
-@media (max-width: 768px) {
-  .splash-title {
-    font-size: 2.5rem;
+/* Small mobile */
+@media (max-width: 480px) {
+  /* Shift the whole phase-one group into the upper third of the screen
+     so the halo sits higher — matching where the logo will appear in phase two */
+  .splash-phase-one {
+    justify-content: flex-start;
+    padding-top: 12vh;
+  }
+
+  .drji-wrap {
+    width: min(68vw, 240px);
+  }
+
+  .splash-surya-text {
     letter-spacing: 0.2em;
   }
 
-  .splash-title-img {
-    max-width: 300px;
+  .skip-button {
+    bottom: 1.5rem;
   }
 
-  .logo-container img,
-  .logo-placeholder {
-    width: 140px;
-    height: 140px;
-    font-size: 3rem;
+  /* Logo appears where the halo was — upper third */
+  .splash-phase-two {
+    justify-content: flex-start;
+    padding-top: 12vh;
+    gap: 1rem;
   }
 
-  .splash-credit {
-    font-size: 1.1rem;
-  }
-
-  .sun-glow-container {
-    width: 160px;
-    height: 160px;
-  }
-
-  .sun-glow {
-    width: 160px;
-    height: 160px;
-  }
-
-  .sun-logo-wrapper {
-    width: 100px;
-    height: 100px;
-  }
-
-  .sun-logo-fallback {
-    width: 100px;
-    height: 100px;
+  .first-light-logo-wrap {
+    width: min(60vw, 200px);
+    margin-top: 0;
   }
 }
 
-/* Mobile */
-@media (max-width: 480px) {
-  .reveal-container {
-    width: 85vw;
-    max-width: 85vw;
-    gap: 0.5rem;
-  }
-
-  .splash-title {
-    font-size: 2rem;
-    letter-spacing: 0.15em;
-  }
-
-  .splash-title-img {
-    max-width: 220px;
-  }
-
-  .logo-container {
-    width: 100px;
-    height: 100px;
-  }
-
-  .logo-container img,
-  .logo-placeholder {
-    width: 100px;
-    height: 100px;
-    font-size: 2.5rem;
-  }
-
-  .splash-credit {
-    font-size: 1rem;
-  }
-
-  .sun-glow-container {
-    width: 140px;
-    height: 140px;
-  }
-
-  .sun-glow {
-    width: 140px;
-    height: 140px;
-  }
-
-  .sun-logo-wrapper {
-    width: 85px;
-    height: 85px;
-  }
-
-  .sun-logo-fallback {
-    width: 85px;
-    height: 85px;
-  }
-
+/* Desktop — move skip to bottom-right */
+@media (min-width: 1024px) {
   .skip-button {
-    bottom: 20px;
-    right: 20px;
-    padding: 0.6rem 1.2rem;
-    font-size: 0.9rem;
+    left: auto;
+    right: 2.5rem;
+    bottom: 2.5rem;
+    transform: none;
   }
 
-  .reveal-container {
+  .first-light-logo-wrap {
+    width: min(50vw, 300px);
+    margin-top: -236px;
+  }
+}
+
+/* Landscape mobile */
+@media (max-height: 600px) and (orientation: landscape) {
+  .drji-wrap {
+    width: min(35vh, 200px);
+  }
+
+  .first-light-logo-wrap {
+    width: min(32vh, 180px);
+  }
+
+  .splash-surya-text {
+    font-size: clamp(2rem, 8vw, 3.5rem);
+  }
+
+  .splash-phase-one,
+  .splash-phase-two {
     gap: 0.75rem;
   }
-}
-
-/* Extra small devices */
-@media (max-width: 360px) {
-  .splash-title {
-    font-size: 1.6rem;
-  }
-
-  .splash-title-img {
-    max-width: 200px;
-  }
-
-  .logo-container img,
-  .logo-placeholder {
-    width: 100px;
-    height: 100px;
-    font-size: 2rem;
-  }
-
-  .splash-credit {
-    font-size: 0.9rem;
-  }
-
-  .sun-glow-container {
-    width: 120px;
-    height: 120px;
-  }
-
-  .sun-glow {
-    width: 120px;
-    height: 120px;
-  }
-
-  .sun-logo-wrapper {
-    width: 70px;
-    height: 70px;
-  }
-
-  .sun-logo-fallback {
-    width: 70px;
-    height: 70px;
-  }
-}
-
-/* Landscape orientation on mobile */
-@media (max-height: 600px) and (orientation: landscape) {
-  .splash-title {
-    font-size: 1.8rem;
-  }
-
-  .splash-title-img {
-    max-width: 220px;
-  }
-
-  .logo-container img,
-  .logo-placeholder {
-    width: 100px;
-    height: 100px;
-  }
-
-  .splash-credit {
-    font-size: 0.9rem;
-  }
-
-  .reveal-container {
-    gap: 0.5rem;
-  }
 
   .skip-button {
-    bottom: 15px;
-    right: 15px;
-    padding: 0.5rem 1rem;
-    font-size: 0.85rem;
+    bottom: 1rem;
+    right: 1.5rem;
+    left: auto;
+    transform: none;
   }
 }
 
-/* Reduce motion for accessibility */
+/* Reduce motion */
 @media (prefers-reduced-motion: reduce) {
-  .sun-glow-container,
-  .sun-glow,
-  .sun-logo,
-  .sun-logo-fallback,
-  .reveal-container,
-  .skip-button {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-  }
-
-  .reveal-container {
-    opacity: 1;
-    animation: none;
-  }
+  .splash-phase-one      { animation: none; opacity: 0; }
+  .splash-phase-two      { animation: none; opacity: 1; }
+  .skip-button           { animation: none; opacity: 1; }
+  .first-light-logo-wrap { animation: none; }
 }

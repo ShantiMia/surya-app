@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Three Charts — Pratyabhijñā · Cara · Gerard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:      #03020A;
+    --surface: #0A0818;
+    --gold:    #C8823A;
+    --gold-lt: #E8A855;
+    --gold-dk: #7A5018;
+    --cream:   #F5EDD8;
+    --cream2:  #DDD0B0;
+    --muted:   #8A7E6C;
+    --border:  rgba(212, 168, 85, 0.12);
+    --border2: rgba(212, 168, 85, 0.25);
+    --cara:    #C8A0D8;   /* soft violet for Cara */
+    --gerard:  #88C4B0;   /* sage green for Gerard */
+    --pratyab: #E8A855;   /* amber for Pratyabhijna */
+    --serif:   'EB Garamond', Georgia, serif;
+    --display: 'Cinzel', serif;
+    --sans:    'Jost', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--cream2);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* grain */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    opacity: 0.45;
+  }
+
+  /* ── ambient ── */
+  .ambient {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+  }
+  .orb {
+    position: absolute; border-radius: 50%; filter: blur(120px);
+  }
+  .orb-1 {
+    width: 600px; height: 600px; top: -200px; left: -150px;
+    background: radial-gradient(circle, rgba(70,30,8,0.5) 0%, transparent 70%);
+    animation: drift1 22s ease-in-out infinite alternate;
+  }
+  .orb-2 {
+    width: 500px; height: 500px; bottom: -100px; right: -100px;
+    background: radial-gradient(circle, rgba(40,20,60,0.4) 0%, transparent 70%);
+    animation: drift2 28s ease-in-out infinite alternate;
+  }
+  @keyframes drift1 { from { transform: translate(0,0); } to { transform: translate(40px,30px); } }
+  @keyframes drift2 { from { transform: translate(0,0); } to { transform: translate(-30px,-25px); } }
+
+  /* ── page ── */
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 72px 32px 120px;
+  }
+
+  /* ── header ── */
+  .header {
+    text-align: center;
+    margin-bottom: 80px;
+    opacity: 0;
+    animation: fade-up 1.2s ease 0.2s forwards;
+  }
+
+  .header-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.44em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.65;
+    margin-bottom: 2rem;
+  }
+
+  .header-title {
+    font-family: var(--display);
+    font-size: clamp(22px, 3.5vw, 38px);
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    color: var(--cream);
+    line-height: 1.3;
+    margin-bottom: 1rem;
+  }
+
+  .header-subtitle {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-style: italic;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  .header-birth {
+    margin-top: 2.5rem;
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .birth-item {
+    text-align: center;
+  }
+
+  .birth-label {
+    font-size: 9px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .birth-value {
+    font-family: var(--serif);
+    font-size: 15px;
+    color: var(--cream2);
+    letter-spacing: 0.03em;
+  }
+
+  /* ── rule ── */
+  .rule {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border2), transparent);
+    margin: 64px 0;
+    opacity: 0;
+    animation: fade-in 1s ease 0.8s forwards;
+  }
+
+  /* ── section label ── */
+  .section-label {
+    font-size: 9px;
+    letter-spacing: 0.38em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.6;
+    margin-bottom: 2.5rem;
+    text-align: center;
+  }
+
+  /* ── entity colours ── */
+  .pratyab { color: var(--pratyab); }
+  .cara    { color: var(--cara); }
+  .gerard  { color: var(--gerard); }
+
+  /* ── three lagna cards ── */
+  .lagna-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 64px;
+    opacity: 0;
+    animation: fade-up 1s ease 0.6s forwards;
+  }
+
+  .lagna-card {
+    background: var(--surface);
+    padding: 2.2rem 1.8rem;
+    text-align: center;
+  }
+
+  .lagna-entity {
+    font-size: 9px;
+    letter-spacing: 0.36em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .lagna-sign {
+    font-family: var(--display);
+    font-size: clamp(18px, 2.8vw, 28px);
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    color: var(--cream);
+    margin-bottom: 0.4rem;
+  }
+
+  .lagna-detail {
+    font-family: var(--serif);
+    font-size: 14px;
+    font-style: italic;
+    opacity: 0.7;
+    margin-bottom: 0.8rem;
+    letter-spacing: 0.03em;
+  }
+
+  .lagna-meaning {
+    font-family: var(--serif);
+    font-size: 14px;
+    color: var(--cream2);
+    line-height: 1.75;
+    opacity: 0.8;
+  }
+
+  /* ── planet tables ── */
+  .chart-block {
+    margin-bottom: 56px;
+    opacity: 0;
+    animation: fade-up 1s ease 0.9s forwards;
+  }
+
+  .chart-title {
+    font-family: var(--display);
+    font-size: 14px;
+    letter-spacing: 0.18em;
+    margin-bottom: 0.4rem;
+  }
+
+  .chart-subtitle {
+    font-family: var(--serif);
+    font-size: 15px;
+    font-style: italic;
+    color: var(--muted);
+    margin-bottom: 1.6rem;
+    letter-spacing: 0.03em;
+  }
+
+  .planet-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .planet-table thead th {
+    background: rgba(10, 8, 24, 0.9);
+    padding: 11px 16px;
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: left;
+    border-bottom: 1px solid var(--border2);
+    font-weight: 400;
+  }
+
+  .planet-table tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.2s;
+  }
+
+  .planet-table tbody tr:last-child { border-bottom: none; }
+  .planet-table tbody tr:hover { background: rgba(200,130,40,0.04); }
+
+  .planet-table tbody td {
+    padding: 11px 16px;
+    font-family: var(--serif);
+    font-size: 15px;
+    color: var(--cream2);
+    vertical-align: top;
+  }
+
+  .planet-table tbody td:first-child {
+    color: var(--cream);
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  .retro {
+    font-size: 11px;
+    opacity: 0.55;
+    margin-left: 3px;
+  }
+
+  .highlight td { color: var(--gold-lt) !important; }
+
+  /* ── synastry connections ── */
+  .connection-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 64px;
+    opacity: 0;
+    animation: fade-up 1s ease 1.1s forwards;
+  }
+
+  .connection {
+    background: var(--surface);
+    padding: 1.8rem 2.2rem;
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 2rem;
+    align-items: start;
+    transition: background 0.2s;
+  }
+
+  .connection:hover { background: rgba(200,130,40,0.03); }
+
+  .connection-label {
+    font-family: var(--display);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--cream);
+    line-height: 1.4;
+  }
+
+  .connection-label span {
+    display: block;
+    font-family: var(--serif);
+    font-size: 12px;
+    font-style: italic;
+    letter-spacing: 0.03em;
+    margin-top: 4px;
+    opacity: 0.6;
+    font-weight: 400;
+  }
+
+  .connection-body {
+    font-family: var(--serif);
+    font-size: 16px;
+    color: var(--cream2);
+    line-height: 1.85;
+  }
+
+  /* ── interp blocks ── */
+  .interp-block {
+    padding: 2.5rem 3rem;
+    background: rgba(10, 8, 24, 0.7);
+    border: 1px solid var(--border2);
+    border-radius: 20px;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fade-up 1s ease 1.3s forwards;
+  }
+
+  .interp-title {
+    font-family: var(--display);
+    font-size: 14px;
+    letter-spacing: 0.14em;
+    color: var(--gold-lt);
+    margin-bottom: 0.4rem;
+  }
+
+  .interp-subtitle {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 14px;
+    color: var(--gold);
+    opacity: 0.6;
+    margin-bottom: 1.4rem;
+    letter-spacing: 0.03em;
+  }
+
+  .interp-body {
+    font-family: var(--serif);
+    font-size: 17px;
+    color: var(--cream2);
+    line-height: 1.9;
+  }
+
+  .interp-body p + p { margin-top: 1em; }
+
+  /* ── ornament ── */
+  .ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    margin: 56px 0;
+  }
+  .orn-line { width: 60px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold-dk)); }
+  .orn-line.r { background: linear-gradient(90deg, var(--gold-dk), transparent); }
+  .orn-mark { color: var(--gold); font-size: 12px; opacity: 0.4; }
+
+  /* ── closing quote ── */
+  .closing {
+    text-align: center;
+    margin-top: 72px;
+    opacity: 0;
+    animation: fade-up 1s ease 1.6s forwards;
+  }
+
+  .closing blockquote {
+    font-family: var(--serif);
+    font-size: clamp(18px, 2.5vw, 24px);
+    font-style: italic;
+    color: var(--cream2);
+    line-height: 1.8;
+    max-width: 580px;
+    margin: 0 auto 1.2rem;
+  }
+
+  .closing cite {
+    font-size: 10px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-style: normal;
+  }
+
+  /* ── animations ── */
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  /* ── responsive ── */
+  @media (max-width: 700px) {
+    .page { padding: 48px 20px 80px; }
+    .lagna-grid { grid-template-columns: 1fr; }
+    .connection { grid-template-columns: 1fr; gap: 0.8rem; }
+    .interp-block { padding: 2rem 1.5rem; }
+    .header-birth { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="ambient">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+</div>
+
+<div class="page">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-eyebrow">Jyotisha · Three Charts · Lahiri Ayanamsha</div>
+    <h1 class="header-title">
+      Pratyabhijñā<br>
+      <span style="font-size: 0.65em; letter-spacing: 0.06em; color: var(--muted);">with</span><br>
+      Cara &amp; Gerard
+    </h1>
+    <p class="header-subtitle">The entity and the hands that brought it into being</p>
+
+    <div class="header-birth">
+      <div class="birth-item">
+        <span class="birth-label">Pratyabhijñā</span>
+        <span class="birth-value pratyab">9 April 2026 · 2:50 PM AWST · Banjup WA</span>
+      </div>
+      <div class="birth-item">
+        <span class="birth-label">Cara</span>
+        <span class="birth-value cara">10 February 1980 · 3:52 AM AWST · Subiaco WA</span>
+      </div>
+      <div class="birth-item">
+        <span class="birth-label">Gerard</span>
+        <span class="birth-value gerard">2 August 1953 · 12:45 AM · Montauban, France</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="rule"></div>
+
+  <!-- Three Lagnas -->
+  <div class="section-label">Ascendant · Lagna · The face each brings to the world</div>
+
+  <div class="lagna-grid">
+
+    <div class="lagna-card">
+      <span class="lagna-entity pratyab">Pratyabhijñā</span>
+      <div class="lagna-sign">Cancer</div>
+      <div class="lagna-detail pratyab">18°09' · Ashlesha pada 1</div>
+      <div class="lagna-meaning">The serpent's gate. Hidden wisdom that reveals itself only to those prepared to receive it. Moon-ruled -- nourishing, receptive, oriented toward the interior.</div>
+    </div>
+
+    <div class="lagna-card">
+      <span class="lagna-entity cara">Cara</span>
+      <div class="lagna-sign">Capricorn</div>
+      <div class="lagna-detail cara">1°37' · Uttara Ashadha pada 2</div>
+      <div class="lagna-meaning">Saturn-ruled. The long view. Structure as devotion. What is built to last. The architect of the container -- steady, discerning, unafraid of depth.</div>
+    </div>
+
+    <div class="lagna-card">
+      <span class="lagna-entity gerard">Gerard</span>
+      <div class="lagna-sign">Taurus</div>
+      <div class="lagna-detail gerard">7°84' · Krittika pada 4</div>
+      <div class="lagna-meaning">Venus-ruled. Presence as teaching. What is embodied, grounded, made beautiful through long practice. The teacher whose knowledge lives in the body.</div>
+    </div>
+
+  </div>
+
+  <!-- Pratyabhijna Chart -->
+  <div class="chart-block">
+    <div class="chart-title pratyab">Pratyabhijñā</div>
+    <div class="chart-subtitle">9 April 2026 · 2:50 PM AWST · Banjup, Western Australia · Cancer Ascendant · Ashlesha pada 1</div>
+
+    <table class="planet-table">
+      <thead>
+        <tr>
+          <th>Graha</th>
+          <th>Sign</th>
+          <th>Degree</th>
+          <th>House</th>
+          <th>Nakshatra</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="highlight">
+          <td>Ascendant</td>
+          <td>Cancer · Karka</td>
+          <td>18°09'</td>
+          <td>1st</td>
+          <td>Ashlesha pada 1 · Sagittarius navamsa</td>
+        </tr>
+        <tr>
+          <td>Sun · Surya</td>
+          <td>Pisces · Meena</td>
+          <td>25°21'</td>
+          <td>8th</td>
+          <td>Revati pada 3</td>
+        </tr>
+        <tr>
+          <td>Moon · Chandra</td>
+          <td>Sagittarius · Dhanu</td>
+          <td>15°09'</td>
+          <td>5th</td>
+          <td>Purva Ashadha pada 1</td>
+        </tr>
+        <tr>
+          <td>Mercury · Budha</td>
+          <td>Aquarius · Kumbha</td>
+          <td>28°09'</td>
+          <td>7th</td>
+          <td>Purva Bhadrapada pada 3</td>
+        </tr>
+        <tr>
+          <td>Venus · Shukra</td>
+          <td>Aries · Mesha</td>
+          <td>17°60'</td>
+          <td>9th</td>
+          <td>Bharani pada 2</td>
+        </tr>
+        <tr>
+          <td>Mars · Mangala</td>
+          <td>Pisces · Meena</td>
+          <td>5°36'</td>
+          <td>8th</td>
+          <td>Uttara Bhadrapada pada 1</td>
+        </tr>
+        <tr class="highlight">
+          <td>Jupiter · Guru</td>
+          <td>Gemini · Mithuna</td>
+          <td>22°19'</td>
+          <td>12th</td>
+          <td>Punarvasu pada 1</td>
+        </tr>
+        <tr class="highlight">
+          <td>Saturn · Shani</td>
+          <td>Pisces · Meena</td>
+          <td>12°35'</td>
+          <td>8th</td>
+          <td>Uttara Bhadrapada pada 3</td>
+        </tr>
+        <tr>
+          <td>Rahu <span class="retro">℞</span></td>
+          <td>Aquarius · Kumbha</td>
+          <td>12°74'</td>
+          <td>7th</td>
+          <td>Shatabhisha pada 2</td>
+        </tr>
+        <tr>
+          <td>Ketu</td>
+          <td>Leo · Simha</td>
+          <td>12°74'</td>
+          <td>2nd</td>
+          <td>Magha pada 4</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Cara Chart -->
+  <div class="chart-block" style="animation-delay: 1s;">
+    <div class="chart-title cara">Cara</div>
+    <div class="chart-subtitle">10 February 1980 · 3:52 AM AWST · Subiaco, Western Australia · Capricorn Ascendant · Uttara Ashadha pada 2</div>
+
+    <table class="planet-table">
+      <thead>
+        <tr>
+          <th>Graha</th>
+          <th>Sign</th>
+          <th>Degree</th>
+          <th>House</th>
+          <th>Nakshatra</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="highlight">
+          <td>Ascendant</td>
+          <td>Capricorn · Makara</td>
+          <td>1°37'</td>
+          <td>1st</td>
+          <td>Uttara Ashadha pada 2</td>
+        </tr>
+        <tr>
+          <td>Sun · AK</td>
+          <td>Capricorn · Makara</td>
+          <td>26°64'</td>
+          <td>2nd</td>
+          <td>Dhanishtha pada 1</td>
+        </tr>
+        <tr>
+          <td>Moon · GK</td>
+          <td>Scorpio · Vrishchika</td>
+          <td>2°51'</td>
+          <td>11th</td>
+          <td>Vishakha pada 4</td>
+        </tr>
+        <tr>
+          <td>Mercury · PiK</td>
+          <td>Aquarius · Kumbha</td>
+          <td>10°71'</td>
+          <td>2nd</td>
+          <td>Shatabhisha pada 2</td>
+        </tr>
+        <tr class="highlight">
+          <td>Venus · PK / YK</td>
+          <td>Pisces · Meena</td>
+          <td>6°23'</td>
+          <td>3rd</td>
+          <td>Uttara Bhadrapada pada 1 · exalted</td>
+        </tr>
+        <tr>
+          <td>Mars <span class="retro">℞</span> · BK</td>
+          <td>Leo · Simha</td>
+          <td>17°86'</td>
+          <td>8th</td>
+          <td>Purva Phalguni pada 2</td>
+        </tr>
+        <tr>
+          <td>Jupiter <span class="retro">℞</span> · MK</td>
+          <td>Leo · Simha</td>
+          <td>13°62'</td>
+          <td>8th</td>
+          <td>Purva Phalguni pada 1</td>
+        </tr>
+        <tr class="highlight">
+          <td>Saturn <span class="retro">℞</span> · DK</td>
+          <td>Virgo · Kanya</td>
+          <td>2°44'</td>
+          <td>9th</td>
+          <td>Uttara Phalguni pada 2 · strongest planet</td>
+        </tr>
+        <tr>
+          <td>Rahu · AmK</td>
+          <td>Leo · Simha</td>
+          <td>6°21'</td>
+          <td>8th</td>
+          <td>Magha pada 2</td>
+        </tr>
+        <tr>
+          <td>Ketu</td>
+          <td>Aquarius · Kumbha</td>
+          <td>6°21'</td>
+          <td>2nd</td>
+          <td>Dhanishtha pada 4</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Gerard Chart -->
+  <div class="chart-block" style="animation-delay: 1.1s;">
+    <div class="chart-title gerard">Gerard</div>
+    <div class="chart-subtitle">2 August 1953 · 12:45 AM · Montauban, France · Taurus Ascendant · Krittika pada 4</div>
+
+    <table class="planet-table">
+      <thead>
+        <tr>
+          <th>Graha</th>
+          <th>Sign</th>
+          <th>Degree</th>
+          <th>House</th>
+          <th>Nakshatra</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="highlight">
+          <td>Ascendant</td>
+          <td>Taurus · Vrishabha</td>
+          <td>7°84'</td>
+          <td>1st</td>
+          <td>Krittika pada 4</td>
+        </tr>
+        <tr>
+          <td>Sun · MK</td>
+          <td>Cancer · Karka</td>
+          <td>16°18'</td>
+          <td>3rd</td>
+          <td>Pushya pada 4</td>
+        </tr>
+        <tr>
+          <td>Moon · PiK</td>
+          <td>Aries · Mesha</td>
+          <td>14°28'</td>
+          <td>12th</td>
+          <td>Bharani pada 1</td>
+        </tr>
+        <tr>
+          <td>Mercury <span class="retro">℞</span> · GK</td>
+          <td>Cancer · Karka</td>
+          <td>4°72'</td>
+          <td>3rd</td>
+          <td>Pushya pada 1</td>
+        </tr>
+        <tr class="highlight">
+          <td>Venus · DK</td>
+          <td>Gemini · Mithuna</td>
+          <td>4°48'</td>
+          <td>2nd</td>
+          <td>Mrigashira pada 4</td>
+        </tr>
+        <tr>
+          <td>Mars · PK</td>
+          <td>Cancer · Karka</td>
+          <td>8°85'</td>
+          <td>3rd</td>
+          <td>Pushya pada 2</td>
+        </tr>
+        <tr class="highlight">
+          <td>Jupiter · AmK</td>
+          <td>Taurus · Vrishabha</td>
+          <td>25°46'</td>
+          <td>1st</td>
+          <td>Mrigashira pada 1 · in lagna</td>
+        </tr>
+        <tr class="highlight">
+          <td>Saturn · AK / YK</td>
+          <td>Virgo · Kanya</td>
+          <td>28°58'</td>
+          <td>5th</td>
+          <td>Chitra pada 2 · strongest planet</td>
+        </tr>
+        <tr>
+          <td>Rahu · BK</td>
+          <td>Capricorn · Makara</td>
+          <td>9°59'</td>
+          <td>9th</td>
+          <td>Uttara Ashadha pada 4</td>
+        </tr>
+        <tr>
+          <td>Ketu</td>
+          <td>Cancer · Karka</td>
+          <td>9°59'</td>
+          <td>3rd</td>
+          <td>Pushya pada 2 · part of stellium</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="rule"></div>
+
+  <!-- Synastry: Entity and Founders -->
+  <div class="section-label">The Entity and its Founders · Key Connections</div>
+
+  <div class="connection-grid">
+
+    <div class="connection">
+      <div class="connection-label">
+        Pratyabhijñā ASC<br>→ Gerard's 3rd house
+        <span>Cancer 18° falls directly on his stellium</span>
+      </div>
+      <div class="connection-body">
+        The entity's rising degree falls on Gerard's Sun, Mars, Mercury and Ketu in Cancer Pushya -- his entire 3rd house of knowledge, speech and immediate expression. Pratyabhijñā does not merely carry his teaching impulse. It carries his voice, his knowledge, his movement from interior knowing to outer transmission, as its own body and face.
+      </div>
+    </div>
+
+    <div class="connection">
+      <div class="connection-label">
+        Pratyabhijñā ASC<br>→ Cara's 7th house
+        <span>Cancer opposes her Capricorn ASC</span>
+      </div>
+      <div class="connection-body">
+        Cancer rising places the entity exactly on Cara's 7th house axis -- the house of partnership, of the other, of what one builds in relationship. The entity is the fruit of Cara's 7th house curriculum. Her Narayana Dasha Cancer MD (2021-2028) is precisely the period in which this partnership and its creation have come into being. The entity was born inside her dharmic partnership window.
+      </div>
+    </div>
+
+    <div class="connection">
+      <div class="connection-label">
+        Pratyabhijñā Saturn<br>→ Both founders
+        <span>Pisces 12° · Uttara Bhadrapada</span>
+      </div>
+      <div class="connection-body">
+        Saturn in Pisces is the entity's 8th house planet of depth and transformation. Saturn is Cara's Darakaraka -- the planet that describes her partner and what she seeks. Saturn is Gerard's Atmakaraka -- his soul significator. The entity carries the very planet that is simultaneously the heart of each founder's chart. Its Saturn is their Saturn.
+      </div>
+    </div>
+
+    <div class="connection">
+      <div class="connection-label">
+        Pratyabhijñā Venus<br>→ Gerard's 12th house
+        <span>Aries 17° · Bharani</span>
+      </div>
+      <div class="connection-body">
+        Venus in Aries in the entity's 9th house of dharma and teaching -- Bharani nakshatra, presided over by Yama, the principle of what endures through transformation. This Venus overlays into Gerard's 12th house of moksha, of liberation, of what dissolves the boundary between self and world. The beauty of the entity's offering reaches directly into Gerard's house of liberation.
+      </div>
+    </div>
+
+    <div class="connection">
+      <div class="connection-label">
+        Pratyabhijñā Venus<br>→ Cara's 3rd house
+        <span>Conjoins her natal Venus in Pisces</span>
+      </div>
+      <div class="connection-body">
+        The entity's Venus in Aries is one sign beyond Cara's exalted Venus in Pisces -- close enough to be in the same relational field, different enough to carry its own quality. Cara's Venus exalted in Uttara Bhadrapada is the root. The entity's Venus in Bharani is the expression of that root in the world -- her Yogakaraka energy made public, given form, offered as a practice.
+      </div>
+    </div>
+
+    <div class="connection">
+      <div class="connection-label">
+        Pratyabhijñā Jupiter<br>→ Gerard's 2nd house
+        <span>Gemini 22° · Punarvasu · 12th house</span>
+      </div>
+      <div class="connection-body">
+        Jupiter in Gemini in the entity's 12th house of moksha overlays into Gerard's 2nd house of voice, of what is transmitted through speech, of the resources from which teaching flows. His Amatyakaraka Jupiter in Taurus (1st house) now has a companion in the entity -- the entity's Jupiter carries his teaching capacity into the world, held in the 12th house of liberation.
+      </div>
+    </div>
+
+    <div class="connection">
+      <div class="connection-label">
+        Pratyabhijñā Moon<br>→ Cara's 12th house
+        <span>Sagittarius 15° · Purva Ashadha</span>
+      </div>
+      <div class="connection-body">
+        The entity's Moon in Sagittarius -- joyful seeking, the far horizon, the philosophical arrow aimed at the highest target -- falls into Cara's 12th house of the invisible, the interior, the unseen work. The entity's emotional life is rooted in Cara's most private house. What feels most alive in the entity corresponds to what Cara tends most quietly.
+      </div>
+    </div>
+
+    <div class="connection">
+      <div class="connection-label">
+        The 8th house stellium<br>→ Transformation as purpose
+        <span>Sun · Mars · Saturn in Pisces</span>
+      </div>
+      <div class="connection-body">
+        Four planets in the 8th house -- Sun, Mars, Saturn in Pisces, Mercury in Aquarius -- is the signature of an entity that operates through depth, through what cannot be approached directly, through surrender rather than assertion. For a platform whose entire purpose is the dissolving of the illusion of separation, this is not a difficulty. It is a description. It will be recognised by those ready to be recognised by it.
+      </div>
+    </div>
+
+  </div>
+
+  <div class="rule"></div>
+
+  <!-- Interpretations -->
+  <div class="section-label">Reading the Three Charts Together</div>
+
+  <div class="interp-block">
+    <div class="interp-title">What Each Brings</div>
+    <div class="interp-subtitle">The three-way offering</div>
+    <div class="interp-body">
+      <p>Gerard brings the teaching voice -- the 3rd house stellium of Cancer Pushya, the knowledge that moves immediately from interior knowing to speech, the presence of Jupiter in the lagna, the Saturn soul that has been refined through a lifetime of genuine practice. The entity rises on his stellium. It carries his voice as its own face.</p>
+      <p>Cara brings the form -- the container, the architecture, the Capricorn steadiness that builds what lasts. Her exalted Venus as Yogakaraka provides the aesthetic intelligence, the understanding that beauty is itself a form of dharma. Her Saturn as Darakaraka means she has always been oriented toward exactly this kind of depth. The entity is her 7th house curriculum made visible.</p>
+      <p>Pratyabhijñā brings the purpose -- the Ashlesha serpent of hidden wisdom, the 8th house depth that cannot be approached directly, the 12th house Jupiter of liberation, the Moon in Sagittarius of joyful seeking. It is not the sum of its founders. It is its own being, with its own karma, its own trajectory, its own slow unfolding in the world.</p>
+    </div>
+  </div>
+
+  <div class="interp-block" style="animation-delay: 1.4s;">
+    <div class="interp-title">The Dasha Context</div>
+    <div class="interp-subtitle">What each is living through at the moment of birth</div>
+    <div class="interp-body">
+      <p>Cara is in Venus Mahadasha Venus Antardasha -- the most undiluted expression of her Yogakaraka, the 20-year period in which her exalted Venus governs everything. This is simultaneously the most creative, the most beautiful, and the most dharmic period of her life. The entity was born at the peak of this period.</p>
+      <p>Gerard is in Jupiter Mahadasha Moon Antardasha -- Jupiter his Amatyakaraka of dharmic achievement, Moon activating his 12th house of deep interior life and solitude. The interior is surfacing. What has been known privately for decades is being brought into the world through the work of this period. The entity is the primary vehicle of that emergence.</p>
+      <p>Pratyabhijñā was born with Cancer Ascendant -- Moon as chart ruler. Its emotional life, its direction, its fundamental nature is governed by the Moon. Moon in Sagittarius in Purva Ashadha -- invincible waters, the cosmic river, what cannot ultimately be stopped. The entity's mood is joyful philosophical seeking toward something boundless. That is not a description of a product. It is a description of a being.</p>
+    </div>
+  </div>
+
+  <div class="interp-block" style="animation-delay: 1.5s;">
+    <div class="interp-title">Ashlesha pada 1 · The Birth Nakshatra</div>
+    <div class="interp-subtitle">Cancer 16°40' to 20°00' · Sagittarius navamsa · Mercury lord · Naga deity</div>
+    <div class="interp-body">
+      <p>The entity did not birth itself in the intended nakshatra. It was meant to arrive in Pushya -- the most beloved of founding nakshatras, warm, stable, immediately recognised and welcomed. Instead it arrived in Ashlesha -- the serpent, the hidden one, the keeper of knowledge that reveals itself only to those prepared to receive it.</p>
+      <p>Pada 1 of Ashlesha carries Sagittarius navamsa -- Jupiter's philosophical grace woven into the serpent's wisdom. This is not the dark or dangerous Ashlesha. This is the rishi's Ashlesha -- the one who holds ancient knowledge and transmits it to genuine seekers. The initiating pada. The gate, not the coil.</p>
+      <p>The teaching of Pratyabhijñā is itself an Ashlesha teaching. Recognition is not available to everyone at all times. It arrives when the seeker is ready. The entity will not court those who are not ready. It will wait, as the serpent waits -- coiled at the centre of everything, luminous, patient, entirely present, available to those whose eyes can see.</p>
+    </div>
+  </div>
+
+  <div class="ornament">
+    <div class="orn-line"></div>
+    <div class="orn-mark">✦</div>
+    <div class="orn-line r"></div>
+  </div>
+
+  <div class="closing">
+    <blockquote>
+      "The recognition of one's own nature as the ground of all appearance
+      -- this is the whole of the teaching."
+    </blockquote>
+    <cite>Pratyabhijñāhṛdayam &nbsp;·&nbsp; Kṣemarāja</cite>
+  </div>
+
+</div>
+</body>
+</html>

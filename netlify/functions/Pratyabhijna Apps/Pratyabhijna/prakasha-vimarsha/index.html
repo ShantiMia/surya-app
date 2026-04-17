@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prakasha Vimarsha · Jyotisha as a Path of Self-Recognition</title>
+<meta name="description" content="A 60-card Vedic oracle deck exploring Jyotisha through the lens of Kashmir Shaivism and Advaita Vedanta.">
+<meta property="og:title" content="Prakasha Vimarsha">
+<meta property="og:description" content="Jyotisha as a Path of Self-Recognition · A 60-card Vedic oracle deck">
+<link rel="stylesheet" href="css/styles.css">
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#06080f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Prakasha Vimarsha">
+</head>
+<body>
+
+<div id="stars"></div>
+
+<div class="app">
+
+  <!-- ── HEADER ── -->
+  <header>
+    <div class="logo-wrap" style="cursor:pointer" onclick="showView('deck')">
+      <span class="logo-main">PRAKASHA VIMARSHA</span>
+      <span class="logo-sub">Jyotisha as a Path of Self-Recognition</span>
+    </div>
+    <div class="header-btns">
+      <button class="hbtn active" id="btn-deck" onclick="showView('deck')">All Cards</button>
+      <button class="hbtn" id="btn-card" onclick="showView('card')">Card</button>
+      <button class="hbtn" id="btn-spread" onclick="showView('spread')">Spread</button>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════
+       DECK VIEW
+  ══════════════════════════════════════ -->
+  <div class="view active" id="view-deck">
+    <div style="text-align:center;padding:44px 36px 32px;animation:fadeUp .8s ease forwards;opacity:0">
+      <p style="font-family:'Cinzel',serif;font-size:11px;letter-spacing:5px;color:var(--gold);text-transform:uppercase;margin-bottom:8px">60 Cards · Four Categories</p>
+      <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:var(--text-dim)">Click any card to study it · Right-click to select for a spread</p>
+    </div>
+    <div id="deck-grid" style="width:100%;max-width:1200px;margin:0 auto;padding:0 36px 100px"></div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       CARD VIEW
+  ══════════════════════════════════════ -->
+  <div class="view" id="view-card">
+    <div class="card-stage">
+
+      <!-- Left: prev arrow -->
+      <div class="col-left">
+        <button class="arrow-btn" onclick="navigate(-1)" title="Previous (←)">‹</button>
+      </div>
+
+      <!-- Centre: card -->
+      <div class="col-centre">
+        <div class="card-scene" id="card-scene" onclick="flipCard()">
+          <div class="card-inner">
+
+            <!-- FRONT -->
+            <div class="card-face card-front">
+              <img id="front-img" src="" alt="" style="width:100%;height:100%;object-fit:cover;display:block">
+              <div class="front-strip">
+                <span class="fs-cat" id="front-cat"></span>
+                <span class="fs-sanskrit" id="front-sanskrit"></span>
+                <span class="fs-name" id="front-name"></span>
+                <span class="fs-title" id="front-title"></span>
+              </div>
+              <div class="card-num" id="front-num"></div>
+              <span class="tap-hint">tap to reveal</span>
+            </div>
+
+            <!-- BACK -->
+            <div class="card-face card-back" id="card-back-face">
+              <div class="back-header">
+                <span class="bh-cat" id="back-cat"></span>
+                <span class="bh-name" id="back-name"></span>
+                <span class="bh-sub" id="back-sub"></span>
+              </div>
+              <div class="glyphs" id="back-glyphs"></div>
+              <div class="divider"></div>
+              <div class="keywords" id="back-keywords"></div>
+              <div class="back-desc" id="back-desc"></div>
+              <div class="attrs" id="back-attrs"></div>
+              <div class="essence" id="back-essence"></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: controls -->
+      <div class="col-right">
+        <select class="nav-select" id="card-select" onchange="selectCard(this.value)"></select>
+
+        <div class="col-divider"></div>
+
+        <button class="btn-illuminate-main" onclick="openIlluminate()">
+          ✦ Illuminate
+        </button>
+
+        <button class="action-btn" onclick="flipCard()">
+          ↩ Reveal
+        </button>
+
+        <button class="action-btn" onclick="randomCard()">
+          ✦ Random Card
+        </button>
+
+        <button class="action-btn" onclick="showView('deck')">
+          ⊞ All Cards
+        </button>
+
+        <div class="col-divider"></div>
+        <span class="card-counter" id="card-counter"></span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       SPREAD VIEW
+  ══════════════════════════════════════ -->
+  <div class="view" id="view-spread">
+    <div class="spread-top">
+      <div>
+        <h2>Reading</h2>
+        <p>Click cards to flip · Scroll to see all positions</p>
+      </div>
+      <div style="display:flex;gap:12px">
+        <button class="hbtn" onclick="clearSelection();showView('deck')">Choose Cards</button>
+        <button class="hbtn" onclick="showView('deck')">← Back</button>
+      </div>
+    </div>
+    <div class="spread-scroll">
+      <div class="spread-track" id="spread-track"></div>
+    </div>
+  </div>
+
+</div><!-- /app -->
+
+<!-- ══════════════════════════════════════
+     ILLUMINATE OVERLAY
+══════════════════════════════════════ -->
+<div class="il-overlay" id="il-overlay">
+  <div class="il-header">
+    <div class="il-title">
+      <span class="il-cat" id="il-cat"></span>
+      <span class="il-name" id="il-name"></span>
+      <span class="il-sub" id="il-sub"></span>
+    </div>
+    <button class="btn-close" onclick="closeIlluminate()">✕ Close</button>
+  </div>
+  <div class="il-body" id="il-body"></div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SPREAD SELECTION BAR
+══════════════════════════════════════ -->
+<div class="spread-bar" id="spread-bar">
+  <div class="sb-info">
+    <span id="spread-count"></span>
+    <span id="spread-hint"></span>
+  </div>
+  <div class="sb-actions">
+    <button class="btn-clear" onclick="clearSelection()" title="Clear selection">✕ Clear</button>
+    <button class="btn-open-spread" onclick="openSpread()">Open Spread →</button>
+  </div>
+</div>
+
+<!-- ── Data files ── -->
+<script src="data/planets.js"></script>
+<script src="data/signs.js"></script>
+<script src="data/houses.js"></script>
+<script src="data/nakshatras.js"></script>
+
+<!-- ── App engine ── -->
+<script src="js/app.js"></script>
+
+</body>
+</html>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  });
+}
+</script>

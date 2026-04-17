@@ -174,6 +174,6 @@ All text uses proper British English:
 
 **Inspired by:** DrG's deep love for the twelve names of Surya and the timeless wisdom of Vedanta
 
----
+--
 
 **Om Tat Sat** 🙏

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pratyabhijna — Community (Mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Cinzel:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Cormorant Garamond', Georgia, serif; background: #fbf3de; }
+  .sans { font-family: 'Cinzel', sans-serif; }
+  .page { background: #fbf3de; min-height: 100vh; padding: 0 0 4rem; }
+
+  .topbar { background: #fbf3de; border-bottom: 0.5px solid rgba(184,146,42,0.25); padding: 0.9rem 2rem; display: flex; align-items: center; justify-content: space-between; }
+  .topbar-brand { font-family: 'Cinzel', sans-serif; font-size: 11px; letter-spacing: 0.22em; color: #b8922a; text-transform: uppercase; }
+  .topbar-nav { display: flex; gap: 1.5rem; }
+  .topbar-nav a { font-family: 'Cinzel', sans-serif; font-size: 11px; letter-spacing: 0.12em; color: #7a6040; text-decoration: none; text-transform: uppercase; }
+  .topbar-nav a.active { color: #b8922a; border-bottom: 1px solid #b8922a; padding-bottom: 1px; }
+
+  .hero { text-align: center; padding: 3rem 2rem 2rem; border-bottom: 0.5px solid rgba(184,146,42,0.2); }
+  .hero-eyebrow { font-family: 'Cinzel', sans-serif; font-size: 10px; letter-spacing: 0.28em; color: #b8922a; text-transform: uppercase; margin-bottom: 0.8rem; }
+  .hero-title { font-size: 2rem; font-weight: 400; color: #3a2712; letter-spacing: 0.04em; margin-bottom: 0.6rem; line-height: 1.2; }
+  .hero-sub { font-size: 1rem; font-style: italic; color: #7a6040; max-width: 460px; margin: 0 auto; line-height: 1.8; }
+
+  .layout { display: grid; grid-template-columns: 220px 1fr; gap: 0; max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+  .sidebar { padding-right: 2rem; border-right: 0.5px solid rgba(184,146,42,0.2); }
+  .sidebar-section { margin-bottom: 2rem; }
+  .sidebar-label { font-family: 'Cinzel', sans-serif; font-size: 9px; letter-spacing: 0.28em; color: #b8922a; text-transform: uppercase; margin-bottom: 0.75rem; display: block; }
+  .topic-item { display: flex; align-items: center; justify-content: space-between; padding: 0.5rem 0.6rem; border-radius: 4px; cursor: pointer; margin-bottom: 2px; }
+  .topic-item:hover { background: rgba(184,146,42,0.07); }
+  .topic-item.active { background: rgba(184,146,42,0.12); }
+  .topic-name { font-family: 'Cinzel', sans-serif; font-size: 11px; color: #4a3520; letter-spacing: 0.05em; }
+  .topic-item.active .topic-name { color: #b8922a; }
+  .topic-count { font-family: 'Cinzel', sans-serif; font-size: 10px; color: #9a8060; background: rgba(184,146,42,0.1); padding: 1px 6px; border-radius: 8px; }
+  .sidebar-note { font-family: 'Cinzel', sans-serif; font-size: 11px; color: #9a8060; line-height: 1.7; margin-bottom: 0.75rem; letter-spacing: 0.03em; }
+  .ask-btn { width: 100%; padding: 0.65rem 1rem; background: linear-gradient(135deg, #c9a84c, #9a7a2e); border: none; color: #fbf3de; font-family: 'Cinzel', sans-serif; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer; border-radius: 2px; margin-top: 0.5rem; }
+
+  .main { padding-left: 2rem; }
+  .section-header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 1.5rem; }
+  .section-title { font-size: 1.1rem; color: #3a2712; font-weight: 400; letter-spacing: 0.02em; }
+  .sort-label { font-family: 'Cinzel', sans-serif; font-size: 10px; color: #9a8060; letter-spacing: 0.1em; }
+
+  .ask-panel { background: #fffdf5; border: 0.5px solid rgba(184,146,42,0.3); border-radius: 4px; padding: 1.25rem; margin-bottom: 1.5rem; }
+  .ask-panel-title { font-size: 1rem; color: #3a2712; margin-bottom: 0.4rem; }
+  .ask-panel-sub { font-family: 'Cinzel', sans-serif; font-size: 11px; color: #9a8060; margin-bottom: 1rem; line-height: 1.7; letter-spacing: 0.03em; }
+  .field-row { margin-bottom: 0.75rem; }
+  .field-label { font-family: 'Cinzel', sans-serif; font-size: 10px; color: #7a6040; letter-spacing: 0.12em; text-transform: uppercase; display: block; margin-bottom: 0.3rem; }
+  .field-input { width: 100%; padding: 0.5rem 0.7rem; background: #fbf3de; border: 0.5px solid rgba(184,146,42,0.35); border-radius: 2px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 0.95rem; color: #3a2712; outline: none; }
+  .field-select { width: 100%; padding: 0.5rem 0.7rem; background: #fbf3de; border: 0.5px solid rgba(184,146,42,0.35); border-radius: 2px; font-family: 'Cinzel', sans-serif; font-size: 11px; color: #3a2712; outline: none; letter-spacing: 0.06em; }
+  .field-textarea { width: 100%; padding: 0.5rem 0.7rem; background: #fbf3de; border: 0.5px solid rgba(184,146,42,0.35); border-radius: 2px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 0.95rem; color: #3a2712; outline: none; resize: vertical; min-height: 90px; }
+  .submit-row { display: flex; align-items: center; justify-content: space-between; margin-top: 0.75rem; }
+  .submit-note { font-family: 'Cinzel', sans-serif; font-size: 10px; color: #9a8060; font-style: normal; letter-spacing: 0.05em; }
+  .submit-btn { padding: 0.55rem 1.4rem; background: linear-gradient(135deg, #c9a84c, #9a7a2e); border: none; color: #fbf3de; font-family: 'Cinzel', sans-serif; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer; border-radius: 2px; }
+
+  .divider-line { height: 0.5px; background: rgba(184,146,42,0.2); margin: 1.5rem 0; }
+
+  .thread { background: #fffdf5; border: 0.5px solid rgba(184,146,42,0.22); border-radius: 4px; padding: 1.1rem 1.25rem; margin-bottom: 1rem; }
+  .thread.dimmed { opacity: 0.55; }
+  .thread-top { display: flex; align-items: flex-start; gap: 0.75rem; margin-bottom: 0.8rem; }
+  .avatar { width: 32px; height: 32px; border-radius: 50%; background: rgba(184,146,42,0.15); border: 0.5px solid rgba(184,146,42,0.3); display: flex; align-items: center; justify-content: center; font-family: 'Cinzel', sans-serif; font-size: 10px; color: #b8922a; flex-shrink: 0; }
+  .thread-meta { flex: 1; }
+  .thread-asker { font-family: 'Cinzel', sans-serif; font-size: 11px; color: #9a8060; margin-bottom: 0.3rem; letter-spacing: 0.05em; }
+  .thread-question { font-size: 1rem; color: #3a2712; line-height: 1.7; font-style: italic; }
+  .thread-topic-tag { font-family: 'Cinzel', sans-serif; font-size: 9px; letter-spacing: 0.14em; color: #b8922a; background: rgba(184,146,42,0.1); padding: 2px 7px; border-radius: 8px; text-transform: uppercase; display: inline-block; margin-top: 0.5rem; }
+
+  .answer { border-top: 0.5px solid rgba(184,146,42,0.2); margin-top: 0.9rem; padding-top: 0.9rem; }
+  .answer-header { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.6rem; }
+  .answer-avatar { width: 28px; height: 28px; border-radius: 50%; background: rgba(184,146,42,0.25); border: 1px solid rgba(184,146,42,0.45); display: flex; align-items: center; justify-content: center; font-family: 'Cinzel', sans-serif; font-size: 10px; color: #8a6010; flex-shrink: 0; }
+  .answer-name { font-family: 'Cinzel', sans-serif; font-size: 12px; color: #b8922a; letter-spacing: 0.08em; }
+  .answer-role { font-family: 'Cinzel', sans-serif; font-size: 10px; color: #9a8060; letter-spacing: 0.08em; }
+  .answer-body { font-size: 0.97rem; color: #4a3520; line-height: 1.85; }
+
+  .unanswered-tag { font-family: 'Cinzel', sans-serif; font-size: 10px; color: #9a8060; border: 0.5px solid rgba(154,128,96,0.35); padding: 2px 8px; border-radius: 8px; display: inline-block; margin-top: 0.75rem; letter-spacing: 0.08em; }
+
+  @media (max-width: 640px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { border-right: none; border-bottom: 0.5px solid rgba(184,146,42,0.2); padding-right: 0; padding-bottom: 1.5rem; margin-bottom: 1.5rem; }
+    .main { padding-left: 0; }
+    .submit-row { flex-direction: column; gap: 0.75rem; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="topbar">
+    <span class="topbar-brand sans">Pratyabhijna</span>
+    <nav class="topbar-nav">
+      <a href="#">Surya</a>
+      <a href="#" class="active">Community</a>
+      <a href="#">About</a>
+    </nav>
+  </div>
+
+  <div class="hero">
+    <p class="hero-eyebrow">Pratyabhijna Community</p>
+    <h1 class="hero-title">Satsang</h1>
+    <p class="hero-sub">A space to ask, reflect, and listen. Questions are answered by G. All are welcome.</p>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <span class="sidebar-label">Topics</span>
+        <div class="topic-item active">
+          <span class="topic-name">All discussions</span>
+          <span class="topic-count">24</span>
+        </div>
+        <div class="topic-item">
+          <span class="topic-name">The practice</span>
+          <span class="topic-count">8</span>
+        </div>
+        <div class="topic-item">
+          <span class="topic-name">The names</span>
+          <span class="topic-count">6</span>
+        </div>
+        <div class="topic-item">
+          <span class="topic-name">Philosophy</span>
+          <span class="topic-count">5</span>
+        </div>
+        <div class="topic-item">
+          <span class="topic-name">Vedanta</span>
+          <span class="topic-count">3</span>
+        </div>
+        <div class="topic-item">
+          <span class="topic-name">General</span>
+          <span class="topic-count">2</span>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <span class="sidebar-label">Your question</span>
+        <p class="sidebar-note">Post a question and G will respond when he is able.</p>
+        <button class="ask-btn" onclick="document.getElementById('ask-form').scrollIntoView({behavior:'smooth'})">Ask a question</button>
+      </div>
+    </aside>
+
+    <main class="main">
+
+      <div id="ask-form" class="ask-panel">
+        <p class="ask-panel-title">Ask a question</p>
+        <p class="ask-panel-sub">G reads every question and answers in his own time. Your name and question will be visible to the community.</p>
+        <div class="field-row">
+          <label class="field-label">Your name</label>
+          <input class="field-input" type="text" placeholder="How you'd like to be known here" />
+        </div>
+        <div class="field-row">
+          <label class="field-label">Topic</label>
+          <select class="field-select">
+            <option>The practice</option>
+            <option>The names</option>
+            <option>Philosophy</option>
+            <option>Vedanta</option>
+            <option>General</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <label class="field-label">Your question</label>
+          <textarea class="field-textarea" placeholder="Ask openly — there are no wrong questions here."></textarea>
+        </div>
+        <div class="submit-row">
+          <span class="submit-note">Answered questions appear below for all to read.</span>
+          <button class="submit-btn">Submit</button>
+        </div>
+      </div>
+
+      <div class="divider-line"></div>
+
+      <div class="section-header">
+        <span class="section-title">Recent discussions</span>
+        <span class="sort-label">Newest first</span>
+      </div>
+
+      <div class="thread">
+        <div class="thread-top">
+          <div class="avatar">SR</div>
+          <div class="thread-meta">
+            <p class="thread-asker">Sunita R. &nbsp;·&nbsp; 2 days ago</p>
+            <p class="thread-question">"I find that when I chant Mitrāya, something softens in me — almost involuntarily. Is there a reason certain names land more deeply than others?"</p>
+            <span class="thread-topic-tag">The names</span>
+          </div>
+        </div>
+        <div class="answer">
+          <div class="answer-header">
+            <div class="answer-avatar">G</div>
+            <div>
+              <p class="answer-name">G</p>
+              <p class="answer-role">Teacher · Pratyabhijna</p>
+            </div>
+          </div>
+          <p class="answer-body">Yes — and notice that you already know the reason. The name Mitra means friend, the one who sees you fully and remains. When a name lands, it is because something in you recognises itself. That recognition is the whole teaching. The practice is simply creating conditions for it to happen more often.</p>
+        </div>
+      </div>
+
+      <div class="thread">
+        <div class="thread-top">
+          <div class="avatar">AK</div>
+          <div class="thread-meta">
+            <p class="thread-asker">Arjun K. &nbsp;·&nbsp; 4 days ago</p>
+            <p class="thread-question">"Is there a correct pace for the Namaskar, or does it vary? I have been moving slowly and wondering if that changes what the practice does."</p>
+            <span class="thread-topic-tag">The practice</span>
+          </div>
+        </div>
+        <div class="answer">
+          <div class="answer-header">
+            <div class="answer-avatar">G</div>
+            <div>
+              <p class="answer-name">G</p>
+              <p class="answer-role">Teacher · Pratyabhijna</p>
+            </div>
+          </div>
+          <p class="answer-body">The pace is not what you set — it is what the breath sets. When you move slowly enough that the name and the movement arrive together, that is the right pace. Faster is not wrong; it is a different practice. What you are describing — the slowness — sounds like it is working. Stay with it.</p>
+        </div>
+      </div>
+
+      <div class="thread dimmed">
+        <div class="thread-top">
+          <div class="avatar">PM</div>
+          <div class="thread-meta">
+            <p class="thread-asker">Priya M. &nbsp;·&nbsp; 6 days ago</p>
+            <p class="thread-question">"I struggle to understand the difference between Pratyabhijna as recognition and simply remembering something I once knew. They feel the same to me."</p>
+            <span class="thread-topic-tag">Philosophy</span>
+          </div>
+        </div>
+        <span class="unanswered-tag">Awaiting G's response</span>
+      </div>
+
+    </main>
+  </div>
+</div>
+</body>
+</html>

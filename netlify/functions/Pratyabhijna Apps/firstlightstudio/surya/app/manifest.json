@@ -1,0 +1,27 @@
+{
+  "short_name": "Surya",
+  "name": "Surya - The Twelve Names of the Sun",
+  "icons": [
+    {
+      "src": "sun_logo_128.png",
+      "type": "image/png",
+      "sizes": "128x128"
+    },
+    {
+      "src": "sun_logo_256.png",
+      "type": "image/png",
+      "sizes": "256x256"
+    },
+    {
+      "src": "sun_logo_512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#faf8f3",
+  "background_color": "#faf8f3",
+  "orientation": "portrait"
+}

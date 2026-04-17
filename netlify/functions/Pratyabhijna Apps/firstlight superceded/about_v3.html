@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Tradition · The First Light</title>
+  <meta name="description" content="Pratyabhijñā — the recognition of what you have always already been. The tradition behind The First Light.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --void:     #03020A;
+      --amber:    #C8823A;
+      --amber-lt: #E8A855;
+      --cream:    #F5EDD8;
+      --cream2:   #DDD0B0;
+      --muted:    #8A7E6C;
+      --muted-lt: #A09080;
+      --border:   rgba(212, 168, 85, 0.12);
+      --border2:  rgba(212, 168, 85, 0.25);
+      --serif:    'EB Garamond', Georgia, serif;
+      --display:  'Cinzel', serif;
+      --sans:     'Jost', sans-serif;
+    }
+
+    html { scroll-behavior: auto; }
+
+    body {
+      background: var(--void);
+      color: var(--cream2);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.75;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* grain */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      opacity: 0.55;
+    }
+
+    /* ====================================================
+       NAV
+    ==================================================== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      padding: 2rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.5s ease;
+      pointer-events: none;
+    }
+
+    nav.scrolled {
+      background: rgba(3, 2, 10, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 1.25rem 3rem;
+      border-bottom: 1px solid var(--border);
+      pointer-events: all;
+    }
+
+    .nav-back, .nav-logo {
+      pointer-events: all;
+      opacity: 0;
+      animation: fade-in 1.2s ease 0.8s forwards;
+    }
+
+    .nav-back {
+      font-family: var(--serif);
+      font-size: 15px;
+      font-style: italic;
+      color: var(--muted-lt);
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      transition: color 0.25s;
+    }
+    .nav-back:hover { color: var(--amber-lt); }
+
+    .nav-logo {
+      font-family: var(--display);
+      font-size: 13px;
+      letter-spacing: 0.22em;
+      color: var(--amber-lt);
+      text-decoration: none;
+    }
+
+    /* ====================================================
+       CANVAS -- fixed, full viewport, always behind
+    ==================================================== */
+    #canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      display: block;
+    }
+
+    /* ====================================================
+       SCROLL DRIVER
+       Tall enough to give us scroll range.
+       6 moments x 120vh each = 720vh total
+    ==================================================== */
+    #scroll-driver {
+      position: relative;
+      z-index: 10;
+      height: 720vh;
+      pointer-events: none;
+    }
+
+    /* ====================================================
+       MOMENT PANELS
+       Fixed overlays. Left or right, never centre.
+       Fade in and out at their scroll position.
+    ==================================================== */
+    .moment {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 50;
+      width: 28vw;
+      max-width: 380px;
+      min-width: 240px;
+      padding: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 1.4s ease, transform 1.4s ease;
+    }
+
+    /* Alternate left and right */
+    .moment-left  { left: 5vw; }
+    .moment-right { right: 5vw; }
+
+    /* Text floats up slightly as it appears */
+    .moment {
+      transform: translateY(calc(-50% + 20px));
+    }
+    .moment.visible {
+      opacity: 1;
+      transform: translateY(-50%);
+    }
+
+    .moment-eyebrow {
+      font-family: var(--sans);
+      font-size: 9px;
+      letter-spacing: 0.42em;
+      text-transform: uppercase;
+      color: var(--amber);
+      opacity: 0.6;
+      margin-bottom: 1.2rem;
+      display: block;
+    }
+
+    .moment-heading {
+      font-family: var(--display);
+      font-size: clamp(16px, 2vw, 24px);
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: var(--cream);
+      line-height: 1.25;
+      margin-bottom: 1.2rem;
+    }
+
+    .moment-body {
+      font-family: var(--serif);
+      font-size: clamp(15px, 1.6vw, 18px);
+      font-style: italic;
+      color: var(--cream2);
+      line-height: 1.85;
+      letter-spacing: 0.02em;
+    }
+
+    .moment-body p + p { margin-top: 0.9em; }
+
+    /* thin amber rule above each moment */
+    .moment::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1px;
+      background: var(--amber);
+      opacity: 0.4;
+      margin-bottom: 1.4rem;
+    }
+
+    /* ====================================================
+       ARRIVAL PANEL -- centre bottom, final words
+    ==================================================== */
+    .moment-arrival {
+      position: fixed;
+      bottom: 8vh;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 50;
+      text-align: center;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 1.4s ease, transform 1.4s ease;
+      width: 90vw;
+      max-width: 560px;
+    }
+
+    .moment-arrival.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: all;
+    }
+
+    .arrival-quote {
+      font-family: var(--serif);
+      font-size: clamp(17px, 2vw, 22px);
+      font-style: italic;
+      color: var(--cream);
+      line-height: 1.8;
+      margin-bottom: 1rem;
+      letter-spacing: 0.03em;
+    }
+
+    .arrival-cite {
+      font-size: 10px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 2.5rem;
+    }
+
+    .arrival-link {
+      display: inline-block;
+      font-family: var(--serif);
+      font-size: 16px;
+      font-style: italic;
+      color: var(--muted-lt);
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      transition: color 0.3s;
+      border-bottom: 1px solid transparent;
+    }
+    .arrival-link:hover {
+      color: var(--amber-lt);
+      border-bottom-color: rgba(200, 130, 40, 0.3);
+    }
+
+    /* ====================================================
+       SCROLL HINT
+    ==================================================== */
+    .scroll-hint {
+      position: fixed;
+      bottom: 3rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      animation: fade-in 1s ease 2.5s forwards;
+      transition: opacity 0.8s ease;
+      pointer-events: none;
+    }
+
+    .scroll-hint.hidden { opacity: 0 !important; animation: none; }
+
+    .scroll-hint-line {
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, transparent, rgba(200, 130, 40, 0.5));
+      animation: line-flow 2.2s ease-in-out infinite;
+    }
+
+    .scroll-hint-text {
+      font-size: 9px;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ====================================================
+       PROGRESS LINE
+    ==================================================== */
+    .progress-line {
+      position: fixed;
+      left: 0; top: 0;
+      width: 1px;
+      height: 0%;
+      background: linear-gradient(to bottom,
+        transparent,
+        rgba(200, 130, 40, 0.35),
+        rgba(200, 130, 40, 0.55));
+      z-index: 150;
+    }
+
+    /* ====================================================
+       SEMANTIC FALLBACK LAYER
+       Always in DOM. Real HTML for search engines.
+       Hidden visually when JS loads.
+    ==================================================== */
+    #fallback {
+      position: relative;
+      z-index: 5;
+    }
+
+    .js-ready #fallback {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      overflow: hidden;
+    }
+
+    .fallback-inner {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 10rem 2.5rem 8rem;
+    }
+
+    .fallback-inner h1 {
+      font-family: var(--display);
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: var(--cream);
+      line-height: 1.1;
+      margin-bottom: 2rem;
+    }
+
+    .fallback-inner h2 {
+      font-family: var(--display);
+      font-size: clamp(18px, 2.5vw, 26px);
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      color: var(--cream);
+      line-height: 1.3;
+      margin: 4rem 0 1.5rem;
+    }
+
+    .fallback-inner p {
+      font-family: var(--serif);
+      font-size: 19px;
+      line-height: 1.9;
+      color: var(--cream2);
+      margin-bottom: 1.4em;
+    }
+
+    .fallback-inner .pull {
+      font-style: italic;
+      font-size: 22px;
+      color: var(--cream);
+      border-left: 1px solid var(--amber);
+      padding-left: 1.5rem;
+      margin: 2.5rem 0;
+      line-height: 1.7;
+    }
+
+    .fallback-rule {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border2), transparent);
+      margin: 4rem 0;
+    }
+
+    .fallback-quote {
+      font-family: var(--serif);
+      font-size: clamp(18px, 2.5vw, 24px);
+      font-style: italic;
+      color: var(--cream);
+      line-height: 1.75;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .fallback-cite {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: center;
+      display: block;
+      margin-bottom: 3rem;
+    }
+
+    .fallback-back {
+      display: inline-block;
+      font-family: var(--serif);
+      font-size: 17px;
+      font-style: italic;
+      color: var(--muted-lt);
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      transition: color 0.25s;
+      border-bottom: 1px solid transparent;
+    }
+    .fallback-back:hover {
+      color: var(--amber-lt);
+      border-bottom-color: rgba(200, 130, 40, 0.3);
+    }
+
+    /* ====================================================
+       ANIMATIONS
+    ==================================================== */
+    @keyframes fade-in {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes line-flow {
+      0%   { transform: scaleY(0); transform-origin: top;    opacity: 0; }
+      45%  { transform: scaleY(1); transform-origin: top;    opacity: 1; }
+      55%  { transform: scaleY(1); transform-origin: bottom; opacity: 1; }
+      100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
+    }
+
+    /* ====================================================
+       RESPONSIVE
+    ==================================================== */
+    @media (max-width: 800px) {
+      nav { padding: 1.5rem; }
+      nav.scrolled { padding: 1rem 1.5rem; }
+
+      /* On mobile stack moments at bottom, small */
+      .moment {
+        width: 80vw;
+        max-width: none;
+        left: 50% !important;
+        right: auto !important;
+        transform: translateX(-50%) translateY(20px);
+        top: auto;
+        bottom: 20vh;
+      }
+      .moment.visible {
+        transform: translateX(-50%) translateY(0);
+      }
+      .moment::before { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <a href="index.html" class="nav-back">&larr; The First Light</a>
+    <a href="index.html" class="nav-logo">Pratyabhijñā</a>
+  </nav>
+
+  <!-- CANVAS -->
+  <canvas id="canvas"></canvas>
+
+  <!-- PROGRESS -->
+  <div class="progress-line" id="progress"></div>
+
+  <!-- SCROLL HINT -->
+  <div class="scroll-hint" id="scroll-hint">
+    <div class="scroll-hint-line"></div>
+    <span class="scroll-hint-text">Scroll</span>
+  </div>
+
+  <!-- SCROLL DRIVER -->
+  <div id="scroll-driver">
+
+    <!-- MOMENT 0: The opening -- centre, before anything else -->
+    <!-- This one sits at centre top, the only centred moment -->
+    <div class="moment moment-left" id="moment-0"
+         style="top: 38%; left: 50%; transform: translateX(-50%) translateY(-50%) translateY(20px); width: 90vw; max-width: 500px; text-align: center;">
+      <span class="moment-eyebrow" style="text-align:center; display:block;">Pratyabhijñā</span>
+      <h1 class="moment-heading" style="font-size: clamp(28px, 4vw, 48px); letter-spacing: 0.1em;">Recognition</h1>
+      <div class="moment-body">
+        <p>The sudden seeing of what was always already there.</p>
+      </div>
+    </div>
+
+    <!-- MOMENT 1: Left -->
+    <div class="moment moment-left" id="moment-1">
+      <span class="moment-eyebrow">The teaching</span>
+      <h2 class="moment-heading">Not improvement.<br>Not arrival.</h2>
+      <div class="moment-body">
+        <p>This is not a teaching about becoming something you are not.</p>
+        <p>It is a teaching about seeing what you already are.</p>
+        <p>The self you are seeking is the self that is seeking.</p>
+      </div>
+    </div>
+
+    <!-- MOMENT 2: Right -->
+    <div class="moment moment-right" id="moment-2">
+      <span class="moment-eyebrow">The recognition</span>
+      <h2 class="moment-heading">The light you are<br>moving toward</h2>
+      <div class="moment-body">
+        <p>Is the light you are moving with.</p>
+        <p>Awareness does not need to be cultivated.<br>It needs only to be recognised.</p>
+      </div>
+    </div>
+
+    <!-- MOMENT 3: Left -->
+    <div class="moment moment-left" id="moment-3">
+      <span class="moment-eyebrow">The roots</span>
+      <h2 class="moment-heading">Kashmir Shaivism.<br>Advaita Vedanta.<br>Jyotisha.</h2>
+      <div class="moment-body">
+        <p>Three traditions. One pointing.</p>
+        <p>The world as the play of consciousness recognising itself through every form it takes.</p>
+      </div>
+    </div>
+
+    <!-- MOMENT 4: Right -->
+    <div class="moment moment-right" id="moment-4">
+      <span class="moment-eyebrow">The practices</span>
+      <h2 class="moment-heading">Not steps on a path.</h2>
+      <div class="moment-body">
+        <p>Invitations to pause. To look. To recognise.</p>
+        <p>Each practice a different facet of the same light. Each one pointing back toward what you have never left.</p>
+      </div>
+    </div>
+
+    <!-- MOMENT 5: Arrival -- centre bottom -->
+    <div class="moment-arrival" id="moment-5">
+      <p class="arrival-quote">
+        "The recognition of one's own nature as the ground of all appearance
+        -- this is the whole of the teaching."
+      </p>
+      <span class="arrival-cite">Pratyabhijñāhṛdayam &nbsp;·&nbsp; Kṣemarāja</span>
+      <a href="index.html" class="arrival-link">&larr; Return to The First Light</a>
+    </div>
+
+  </div><!-- end scroll-driver -->
+
+  <!-- ====================================================
+       SEMANTIC FALLBACK
+       Always in DOM for search engines.
+       Hidden visually when JS loads.
+  ==================================================== -->
+  <div id="fallback">
+    <div class="fallback-inner">
+
+      <h1>Pratyabhijñā<br>Recognition</h1>
+
+      <p>Pratyabhijñā is a Sanskrit word. It means recognition. Not the recognition of something new, but the sudden seeing of what was always already there -- of what has never not been present.</p>
+
+      <h2>Not improvement. Not arrival.</h2>
+
+      <p>This is not a teaching about becoming something you are not. It is a teaching about seeing what you already are. The self you are seeking is the self that is seeking. The awareness you are trying to cultivate is the awareness doing the trying.</p>
+
+      <p class="pull">The light you are moving toward is the light you are moving with.</p>
+
+      <h2>Kashmir Shaivism. Advaita Vedanta. Jyotisha.</h2>
+
+      <p>Three traditions. One pointing. Kashmir Shaivism offers the direct path of recognition -- the understanding that consciousness is the ground of all appearance, and that what obscures this recognition is not something to be destroyed but seen through. Advaita Vedanta refines this further: non-dual awareness, not as a state to be achieved, but as what is already the case. Jyotisha offers the map of how this recognition moves through a particular life, in a particular body, at a particular time.</p>
+
+      <p>Together they point toward the same thing from different angles: the world as the play of consciousness recognising itself through every form it takes.</p>
+
+      <h2>Not steps on a path.</h2>
+
+      <p>The practices gathered here are not steps on a path toward something you do not yet have. They are invitations to pause, to look, to recognise. Each one a different facet of the same light. Each one pointing back toward what you have never left.</p>
+
+      <p>Surya -- the sun, the light that illuminates without effort. Viśrāma -- rest, the releasing of what is held. Sākṣī -- the witness, the one who is always already watching. Held -- the pause in the middle of the storm. Prakasha Vimarsha -- light and reflection, the cosmos as mirror.</p>
+
+      <div class="fallback-rule"></div>
+
+      <p class="fallback-quote">"The recognition of one's own nature as the ground of all appearance -- this is the whole of the teaching."</p>
+      <span class="fallback-cite">Pratyabhijñāhṛdayam &nbsp;·&nbsp; Kṣemarāja</span>
+
+      <a href="index.html" class="fallback-back">&larr; Return to The First Light</a>
+
+    </div>
+  </div>
+
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <script>
+  document.body.classList.add('js-ready');
+
+  (function() {
+    'use strict';
+
+    // ── Renderer ──────────────────────────────────────────
+    const canvas   = document.getElementById('canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setClearColor(0x03020A, 1);
+
+    const scene  = new THREE.Scene();
+
+    // Camera is FIXED. It never moves. The light expands toward it.
+    const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 3000);
+    camera.position.set(0, 0, 0);
+    camera.lookAt(0, 0, -1);
+
+    function resize() {
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+    }
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    // ── Stars: fixed in space, revealed by light ──────────
+    // Two layers:
+    // 1. A dim background field -- always faintly visible
+    // 2. A brighter field that becomes visible as light expands
+
+    function makeStarField(count, radiusMin, radiusMax, baseOpacity, color) {
+      const geom = new THREE.BufferGeometry();
+      const pos  = new Float32Array(count * 3);
+      const col  = new Float32Array(count * 3);
+
+      for (let i = 0; i < count; i++) {
+        const i3    = i * 3;
+        const theta = Math.random() * Math.PI * 2;
+        const phi   = Math.acos(2 * Math.random() - 1);
+        const r     = radiusMin + Math.random() * (radiusMax - radiusMin);
+
+        pos[i3]     = r * Math.sin(phi) * Math.cos(theta);
+        pos[i3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+        pos[i3 + 2] = -(r * Math.cos(phi)) - 80; // all behind camera
+
+        col[i3]     = color[0];
+        col[i3 + 1] = color[1];
+        col[i3 + 2] = color[2];
+      }
+
+      geom.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      geom.setAttribute('color',    new THREE.BufferAttribute(col, 3));
+
+      const mat = new THREE.PointsMaterial({
+        size: 0.8,
+        vertexColors: true,
+        transparent: true,
+        opacity: baseOpacity,
+        sizeAttenuation: true,
+      });
+
+      return new THREE.Points(geom, mat);
+    }
+
+    // Dim background stars -- always present, very faint
+    const bgStars = makeStarField(2000, 80, 800, 0.12, [0.85, 0.88, 1.0]);
+    scene.add(bgStars);
+
+    // Brighter stars -- revealed as light expands
+    const revealStars = makeStarField(1800, 60, 500, 0.0, [1.0, 0.94, 0.80]);
+    scene.add(revealStars);
+
+    // Warm amber stars close in -- appear last, near full expansion
+    const warmStars = makeStarField(600, 40, 200, 0.0, [1.0, 0.88, 0.60]);
+    scene.add(warmStars);
+
+    // ── The Logo: fixed at a point in space ahead of camera ──
+    // It starts small (far away in perspective) and
+    // its SCALE grows -- the light radiating outward
+
+    const loader = new THREE.TextureLoader();
+    let logoMesh = null;
+
+    // Logo starts at z=-600 (far) but we scale it to simulate expansion
+    // rather than moving the camera
+    const LOGO_Z = -300;
+
+    loader.load(
+      'icon-512-transparent-1.png',
+      function(texture) {
+        // Use a large plane -- we'll scale it down initially
+        const geom = new THREE.PlaneGeometry(80, 80);
+        const mat  = new THREE.MeshBasicMaterial({
+          map: texture,
+          transparent: true,
+          depthWrite: false,
+          alphaTest: 0.005,
+        });
+        logoMesh = new THREE.Mesh(geom, mat);
+        logoMesh.position.set(0, 0, LOGO_Z);
+        logoMesh.scale.set(0.08, 0.08, 1); // start tiny
+        scene.add(logoMesh);
+      }
+    );
+
+    // ── Expanding light ripples ───────────────────────────
+    // These are rings that expand outward from centre as progress grows.
+    // They represent the light radiating -- not the camera moving.
+
+    const ripples = [];
+    const RIPPLE_COUNT = 5;
+
+    for (let i = 0; i < RIPPLE_COUNT; i++) {
+      const geom = new THREE.RingGeometry(0.5, 0.52, 80);
+      const mat  = new THREE.MeshBasicMaterial({
+        color: 0xE8A855,
+        transparent: true,
+        opacity: 0.0,
+        side: THREE.DoubleSide,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      });
+      const mesh = new THREE.Mesh(geom, mat);
+      mesh.position.set(0, 0, LOGO_Z + 1);
+      mesh.scale.set(1, 1, 1);
+      scene.add(mesh);
+      ripples.push({ mesh, phase: i / RIPPLE_COUNT });
+    }
+
+    // ── Central glow plane (behind logo) ─────────────────
+    const glowMesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(200, 200),
+      new THREE.MeshBasicMaterial({
+        color: 0xC87010,
+        transparent: true,
+        opacity: 0.0,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+      })
+    );
+    glowMesh.position.set(0, 0, LOGO_Z - 2);
+    scene.add(glowMesh);
+
+    // ── Golden motes drifting toward camera ──────────────
+    // These are fixed particles that drift very slowly --
+    // they give a sense of the medium through which the light moves
+
+    const moteCount = 320;
+    const moteGeom  = new THREE.BufferGeometry();
+    const motePos   = new Float32Array(moteCount * 3);
+    const moteBase  = new Float32Array(moteCount * 3); // original positions
+
+    for (let i = 0; i < moteCount; i++) {
+      const i3 = i * 3;
+      const x  = (Math.random() - 0.5) * 120;
+      const y  = (Math.random() - 0.5) * 120;
+      const z  = -(Math.random() * 400 + 20);
+      motePos[i3]     = moteBase[i3]     = x;
+      motePos[i3 + 1] = moteBase[i3 + 1] = y;
+      motePos[i3 + 2] = moteBase[i3 + 2] = z;
+    }
+
+    moteGeom.setAttribute('position', new THREE.BufferAttribute(motePos, 3));
+
+    const moteMat = new THREE.PointsMaterial({
+      color: 0xF0C060,
+      size: 0.3,
+      transparent: true,
+      opacity: 0.0,
+      sizeAttenuation: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    });
+
+    const motes = new THREE.Points(moteGeom, moteMat);
+    scene.add(motes);
+
+    // ── Scroll state ──────────────────────────────────────
+    const scrollDriver = document.getElementById('scroll-driver');
+    const navEl        = document.getElementById('nav');
+    const progressEl   = document.getElementById('progress');
+    const scrollHint   = document.getElementById('scroll-hint');
+
+    // Moment panels: [element, scrollStart(0-1), scrollEnd(0-1), side]
+    const momentData = [
+      { el: document.getElementById('moment-0'), start: 0.0,  end: 0.14 },
+      { el: document.getElementById('moment-1'), start: 0.16, end: 0.32 },
+      { el: document.getElementById('moment-2'), start: 0.34, end: 0.50 },
+      { el: document.getElementById('moment-3'), start: 0.52, end: 0.68 },
+      { el: document.getElementById('moment-4'), start: 0.70, end: 0.86 },
+      { el: document.getElementById('moment-5'), start: 0.88, end: 1.00 },
+    ];
+
+    let progress = 0;
+
+    function getProgress() {
+      const maxScroll = scrollDriver.offsetHeight - window.innerHeight;
+      return maxScroll > 0 ? Math.max(0, Math.min(1, window.scrollY / maxScroll)) : 0;
+    }
+
+    function easeInOut(t) {
+      return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
+    }
+
+    function onScroll() {
+      progress = getProgress();
+
+      progressEl.style.height = (progress * 100) + '%';
+      navEl.classList.toggle('scrolled', window.scrollY > 80);
+
+      if (progress > 0.02) scrollHint.classList.add('hidden');
+      else scrollHint.classList.remove('hidden');
+
+      // Moment visibility
+      momentData.forEach(function(m) {
+        const inRange = progress >= m.start && progress <= m.end;
+        m.el.classList.toggle('visible', inRange);
+      });
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // Show first moment immediately
+    momentData[0].el.classList.add('visible');
+
+    // ── Render loop ────────────────────────────────────────
+    const clock = new THREE.Clock();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const t   = clock.getElapsedTime();
+      const p   = progress;
+      const ep  = easeInOut(p); // eased progress for visual
+
+      // Camera: truly fixed, only the gentlest breathing drift
+      camera.position.x = Math.sin(t * 0.07) * 0.8;
+      camera.position.y = Math.cos(t * 0.05) * 0.5;
+      camera.lookAt(0, 0, -1);
+
+      // ── Logo: scale grows from tiny to full as light expands ──
+      if (logoMesh) {
+        // Scale goes from 0.08 (tiny point) to 1.8 (fills and overflows screen)
+        const logoScale = 0.08 + ep * 1.72;
+        logoMesh.scale.set(logoScale, logoScale, 1);
+
+        // Very gentle pulse on top of the expansion
+        const pulse = 1 + Math.sin(t * 0.5) * 0.008;
+        logoMesh.scale.multiplyScalar(pulse);
+
+        // Bindu (centre) stays visible throughout -- the logo fades
+        // slightly at full expansion as light overwhelms it
+        logoMesh.material.opacity = p < 0.85
+          ? 1.0
+          : 1.0 - (p - 0.85) / 0.15 * 0.3;
+      }
+
+      // ── Glow: builds as expansion progresses ──
+      glowMesh.material.opacity = ep * 0.09;
+
+      // ── Stars revealed by expanding light ──
+      // revealStars appear from p=0.1 onward
+      revealStars.material.opacity = Math.max(0, (ep - 0.1) * 0.65);
+      // warmStars appear late -- the innermost light
+      warmStars.material.opacity   = Math.max(0, (ep - 0.5) * 0.55);
+
+      // ── Ripples expand outward from centre ──
+      ripples.forEach(function(r) {
+        // Each ripple has a phase offset -- they are concentric rings
+        // that expand at different rates
+        const rp = (ep + r.phase) % 1.0;
+        // Scale from 1 to 180 (from logo centre outward)
+        const rScale   = 1 + rp * 180;
+        // Opacity: peaks at 0.3 progress through its cycle, fades to 0
+        const rOpacity = rp < 0.3
+          ? rp / 0.3 * 0.18
+          : (1 - (rp - 0.3) / 0.7) * 0.18;
+
+        r.mesh.scale.set(rScale, rScale, 1);
+        r.mesh.material.opacity = ep > 0.05 ? rOpacity : 0;
+      });
+
+      // ── Motes: drift slowly, appear mid-journey ──
+      moteMat.opacity = Math.max(0, (ep - 0.2) * 0.35);
+
+      if (moteMat.opacity > 0) {
+        const pos = moteGeom.attributes.position.array;
+        const spd = 0.03 + ep * 0.06; // accelerate slightly as light expands
+        for (let i = 0; i < moteCount; i++) {
+          const i3 = i * 3;
+          // Drift very slowly inward toward the light source
+          pos[i3]     += (0 - pos[i3])     * 0.0002;
+          pos[i3 + 1] += (0 - pos[i3 + 1]) * 0.0002;
+          pos[i3 + 2] += spd; // drift forward (toward camera)
+          // Reset when they pass the camera
+          if (pos[i3 + 2] > 5) {
+            pos[i3]     = (Math.random() - 0.5) * 120;
+            pos[i3 + 1] = (Math.random() - 0.5) * 120;
+            pos[i3 + 2] = -400;
+          }
+        }
+        moteGeom.attributes.position.needsUpdate = true;
+      }
+
+      // Very slow background rotation -- the stars breathe
+      bgStars.rotation.y = t * 0.002;
+      bgStars.rotation.x = t * 0.001;
+
+      renderer.render(scene, camera);
+    }
+
+    animate();
+
+  })();
+  </script>
+
+  <noscript>
+    <style>
+      #scroll-driver { display: none; }
+      #canvas        { display: none; }
+      .progress-line { display: none; }
+      .scroll-hint   { display: none; }
+      #fallback {
+        position: static !important;
+        left: auto !important;
+        width: auto !important;
+        overflow: visible !important;
+      }
+    </style>
+  </noscript>
+
+</body>
+</html>

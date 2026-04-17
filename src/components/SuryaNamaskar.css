@@ -1,6 +1,6 @@
 /* ===================================
-   Surya Namaskar Practice Module - ENHANCED
-   With Auto-Play, Sun Names, Responsive Layouts
+   Surya Namaskar Practice Module
+   With Stepper Config Screen
    =================================== */
 
 /* CSS Variables */
@@ -12,6 +12,7 @@
   --cream: #f5f5dc;
   --off-white: #faf8f3;
   --text-dark: #4a3f35;
+  --text-medium: #6b5a4e;
 }
 
 /* Fonts */
@@ -30,12 +31,6 @@
   position: relative;
   display: flex;
   flex-direction: column;
-}
-
-/* Only the practice screen locks to viewport - config and complete can scroll */
-.surya-namaskar-container:has(.practice-screen-layout) {
-  height: 100vh;
-  overflow: hidden;
 }
 
 /* ===================================
@@ -68,7 +63,7 @@
 }
 
 /* ===================================
-   Embossed Effects (Reusable)
+   Embossed Effects
    =================================== */
 
 .embossed-text {
@@ -115,99 +110,271 @@
 }
 
 /* ===================================
-   Configuration Screen
+   Configuration Screen — Stepper
    =================================== */
 
 .config-screen {
-  max-width: 600px;
+  max-width: 480px;
   margin: 0 auto;
-  padding: 3rem 2rem;
+  padding: 3rem 1.5rem 2rem;
   text-align: center;
 }
 
 .config-title {
   font-family: 'Philosopher', sans-serif;
-  font-size: 2.5rem;
-  margin-bottom: 1.5rem;
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
   color: var(--gold-rich);
   text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+  margin-bottom: 0.4rem;
+}
+
+.config-subtitle {
+  font-family: 'Crimson Pro', serif;
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--text-dark);
+  opacity: 0.6;
+  margin-bottom: 2.5rem;
+  letter-spacing: 0.04em;
 }
 
 .config-section {
-  margin-bottom: 1.5rem;
+  margin-bottom: 2.5rem;
 }
 
 .config-label {
   font-family: 'Philosopher', sans-serif;
-  font-size: 1.5rem;
-  margin-bottom: 1.5rem;
+  font-size: 1rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: var(--text-dark);
+  opacity: 0.7;
+  margin-bottom: 1.25rem;
 }
 
-.config-options {
+/* ── Stepper ── */
+.stepper-row {
   display: flex;
-  gap: 1rem;
+  align-items: center;
   justify-content: center;
+  gap: 0;
+  margin-bottom: 1rem;
+}
+
+.stepper-btn {
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--gold-light);
+  background: linear-gradient(145deg, #faf8f3, #f0e6d8);
+  color: var(--gold-deep);
+  font-size: 1.6rem;
+  font-family: 'Crimson Pro', serif;
+  font-weight: 300;
+  cursor: pointer;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, box-shadow 0.15s;
+  line-height: 1;
+}
+
+.stepper-btn:hover {
+  background: linear-gradient(145deg, var(--gold-light), var(--gold-rich));
+  color: #fff;
+  box-shadow: 2px 2px 6px rgba(184, 134, 11, 0.3);
+}
+
+.stepper-value-wrap {
+  min-width: 110px;
+  text-align: center;
+  padding: 0 0.75rem;
+}
+
+.stepper-value {
+  display: block;
+  font-family: 'Philosopher', sans-serif;
+  font-size: 3rem;
+  font-weight: 400;
+  color: var(--gold-rich);
+  line-height: 1;
+}
+
+.stepper-unit {
+  display: block;
+  font-family: 'Crimson Pro', serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-top: 2px;
+}
+
+/* ── Preset pills ── */
+.preset-pills {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
   flex-wrap: wrap;
+  margin-top: 0.5rem;
 }
 
-.config-option {
-  min-width: 80px;
-  padding: 1rem 1.5rem;
-  font-size: 1.2rem;
-  transition: all 0.3s ease;
+.preset-pill {
+  padding: 4px 14px;
+  border: 0.5px solid var(--gold-light);
+  background: transparent;
+  color: var(--text-dark);
+  font-family: 'Crimson Pro', serif;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border-radius: 20px;
+  transition: all 0.15s;
+  opacity: 0.75;
 }
 
-.config-option.selected {
-  background: linear-gradient(145deg, var(--gold-rich), var(--gold-deep));
-  box-shadow:
-    inset 3px 3px 6px rgba(0, 0, 0, 0.2),
-    inset -3px -3px 6px rgba(255, 255, 255, 0.1);
-  transform: scale(0.95);
+.preset-pill:hover {
+  background: rgba(212, 175, 55, 0.1);
+  opacity: 1;
 }
 
-.custom-rounds-input {
-  margin-top: 1.5rem;
+.preset-pill.selected {
+  background: linear-gradient(145deg, var(--gold-light), var(--gold-rich));
+  border-color: var(--gold-rich);
+  color: #fff;
+  opacity: 1;
+}
+
+/* ── Name mode selector ── */
+/* ── Mantra toggles ── */
+.mantra-toggles {
   display: flex;
   flex-direction: column;
-  align-items: center;
   gap: 0.75rem;
 }
 
-.custom-rounds-input label {
-  font-family: 'Crimson Pro', serif;
-  font-size: 1rem;
-  color: var(--text-dark);
-  opacity: 0.9;
-}
-
-.custom-input {
-  width: 200px;
-  padding: 0.75rem 1rem;
-  font-family: 'Crimson Pro', serif;
-  font-size: 1.1rem;
-  color: var(--text-dark);
+.mantra-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.1rem;
+  border: 1px solid var(--gold-light);
   background: linear-gradient(145deg, #faf8f3, #f0e6d8);
-  border: 2px solid var(--gold-light);
-  border-radius: 15px;
-  box-shadow:
-    inset 2px 2px 4px rgba(184, 134, 11, 0.1),
-    inset -2px -2px 4px rgba(255, 255, 255, 0.5);
-  text-align: center;
+  border-radius: 12px;
+  gap: 1rem;
 }
 
-.custom-input:focus {
-  outline: none;
-  border-color: var(--gold-rich);
-  box-shadow:
-    inset 2px 2px 4px rgba(184, 134, 11, 0.2),
-    0 0 8px rgba(212, 175, 55, 0.3);
+.mantra-toggle-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1rem;
+  text-align: left;
 }
 
+.mantra-toggle-label {
+  font-family: 'Philosopher', sans-serif;
+  font-size: 0.95rem;
+  color: var(--text-dark);
+  font-weight: 700;
+}
+
+.mantra-toggle-desc {
+  font-family: 'Crimson Pro', serif;
+  font-size: 0.82rem;
+  color: var(--text-medium);
+  font-style: italic;
+  opacity: 0.85;
+}
+
+/* ── Toggle switch ── */
+.toggle-switch {
+  flex-shrink: 0;
+  width: 48px;
+  height: 26px;
+  border-radius: 13px;
+  border: none;
+  background: rgba(184, 134, 11, 0.2);
+  position: relative;
+  cursor: pointer;
+  transition: background 0.25s ease;
+  padding: 0;
+}
+
+.toggle-switch.toggle-on {
+  background: linear-gradient(145deg, var(--gold-light), var(--gold-rich));
+  box-shadow: 0 0 8px rgba(212, 175, 55, 0.4);
+}
+
+.toggle-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  transition: transform 0.25s ease;
+}
+
+.toggle-switch.toggle-on .toggle-thumb {
+  transform: translateX(22px);
+}
+
+/* ── Chanting mode selector ── */
+.name-mode-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.name-mode-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(184, 134, 11, 0.2);
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+.name-mode-btn:hover {
+  background: rgba(255, 255, 255, 0.55);
+  border-color: rgba(184, 134, 11, 0.45);
+}
+
+.name-mode-btn.selected {
+  background: rgba(212, 175, 55, 0.18);
+  border-color: rgba(184, 134, 11, 0.6);
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.name-mode-label {
+  font-family: 'Philosopher', serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #5a3e1b;
+  letter-spacing: 0.02em;
+}
+
+.name-mode-desc {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 0.82rem;
+  color: #8a6a3a;
+  font-style: italic;
+  margin-top: 0.15rem;
+}
+
+/* ── Begin button ── */
 .begin-button {
-  margin-top: 2rem;
-  padding: 1.25rem 3rem;
-  font-size: 1.3rem;
+  margin-top: 1.5rem;
+  padding: 1rem 3rem;
+  font-size: 1.2rem;
 }
 
 .begin-button:hover {
@@ -217,11 +384,35 @@
   transform: translateY(-3px);
 }
 
+/* Mobile config tweaks */
+@media (max-width: 480px) {
+  .config-screen {
+    padding: 2.5rem 1rem 2rem;
+  }
+
+  .stepper-value {
+    font-size: 2.5rem;
+  }
+
+  .stepper-btn {
+    width: 44px;
+    height: 44px;
+    font-size: 1.4rem;
+  }
+
+  .stepper-value-wrap {
+    min-width: 90px;
+  }
+
+  .config-title {
+    font-size: 2rem;
+  }
+}
+
 /* ===================================
-   PRACTICE SCREEN - Clean redesign
+   PRACTICE SCREEN
    =================================== */
 
-/* Root container - exactly viewport height */
 .practice-root {
   height: 100vh;
   display: flex;
@@ -308,7 +499,7 @@
   filter: brightness(0) invert(1) !important;
 }
 
-/* Image wrapper - takes all remaining space */
+/* Image wrapper */
 .practice-image-wrapper {
   flex: 1;
   min-height: 0;
@@ -318,7 +509,6 @@
   padding: 0.25rem 0;
 }
 
-/* Square image container - adapts to available height */
 .practice-image-square {
   width: min(calc(100vh - 10rem), 88vw, 620px);
   height: min(calc(100vh - 10rem), 88vw, 620px);
@@ -339,7 +529,7 @@
   animation: fadeIn 0.4s ease-in;
 }
 
-/* Status info in right column - hidden mobile, shown desktop */
+/* Status info — hidden mobile, shown desktop */
 .practice-status-info {
   display: none;
   font-family: 'Philosopher', sans-serif;
@@ -350,12 +540,12 @@
   flex-wrap: wrap;
 }
 
-/* Right column - passthrough on mobile, sidebar on desktop */
+/* Right column — passthrough on mobile, sidebar on desktop */
 .practice-right-column {
-  display: contents; /* children behave as direct children of practice-root on mobile */
+  display: contents;
 }
 
-/* Name meaning */
+/* ── Surya name display ── */
 .practice-name-meaning {
   font-family: 'Crimson Pro', serif;
   font-style: italic;
@@ -366,7 +556,6 @@
   flex-shrink: 0;
 }
 
-/* Surya name - below image */
 .practice-surya-name {
   display: flex;
   align-items: center;
@@ -398,14 +587,9 @@
   white-space: nowrap;
 }
 
-/* Timer - hidden (time is shown via natural breath awareness) */
-.practice-timer {
-  display: none;
-}
-
-.practice-timer.timer-warning {
-  display: none;
-}
+/* Timer — hidden */
+.practice-timer { display: none; }
+.practice-timer.timer-warning { display: none; }
 
 /* Controls */
 .practice-controls {
@@ -453,7 +637,7 @@
 }
 
 /* ===================================
-   DESKTOP / LANDSCAPE - side by side layout
+   DESKTOP / LANDSCAPE
    =================================== */
 
 @media (min-width: 1024px) {
@@ -466,12 +650,14 @@
     position: relative;
   }
 
-  /* Nudge image slightly left */
   .practice-image-wrapper {
     margin-left: -3rem;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
-  /* Top bar - absolute, back left, mute right */
   .practice-top-bar {
     position: absolute;
     top: 1rem;
@@ -481,24 +667,13 @@
     z-index: 10;
   }
 
-  .practice-top-info {
-    display: none;
-  }
-
-  /* Image centered vertically, as large as possible */
-  .practice-image-wrapper {
-    flex: 0 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
+  .practice-top-info { display: none; }
 
   .practice-image-square {
     width: min(calc(100vh - 8rem), 54vw, 760px);
     height: min(calc(100vh - 8rem), 54vw, 760px);
   }
 
-  /* Right column - centered vertically */
   .practice-right-column {
     display: flex;
     flex-direction: column;
@@ -509,9 +684,7 @@
     flex-shrink: 0;
   }
 
-  .practice-status-info {
-    display: flex;
-  }
+  .practice-status-info { display: flex; }
 
   .practice-surya-name {
     flex-direction: column;
@@ -522,21 +695,12 @@
 
   .practice-pipe { display: none; }
 
-  .practice-devanagari {
-    font-size: clamp(2.5rem, 4vw, 4rem);
-  }
-
-  .practice-iast {
-    font-size: clamp(1.8rem, 3vw, 3rem);
-  }
-
+  .practice-devanagari { font-size: clamp(2.5rem, 4vw, 4rem); }
+  .practice-iast        { font-size: clamp(1.8rem, 3vw, 3rem); }
   .practice-name-meaning {
     display: block;
     font-size: clamp(1rem, 1.5vw, 1.4rem);
-  }
-
-  .practice-timer {
-    display: none;
+    text-align: left;
   }
 
   .practice-controls {
@@ -596,10 +760,7 @@
   .practice-pipe { display: none; }
 }
 
-/* ===================================
-   MOBILE
-   =================================== */
-
+/* Mobile */
 @media (max-width: 480px) {
   .practice-root {
     padding: 0.4rem 0.75rem;
@@ -623,9 +784,7 @@
     font-size: 0.9rem;
   }
 
-  .practice-controls {
-    gap: 0.4rem;
-  }
+  .practice-controls { gap: 0.4rem; }
 }
 
 /* ===================================
@@ -641,11 +800,6 @@
   text-align: center;
   min-height: 80vh;
   justify-content: center;
-}
-
-.completion-stars {
-  font-size: 4rem;
-  animation: sparkle 2s ease-in-out infinite;
 }
 
 .completion-title {
@@ -686,139 +840,14 @@
    =================================== */
 
 @keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes flash {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.7;
-  }
-}
-
-@keyframes sparkle {
-  0%, 100% {
-    transform: scale(1) rotate(0deg);
-    opacity: 1;
-  }
-  25% {
-    transform: scale(1.1) rotate(5deg);
-    opacity: 0.8;
-  }
-  50% {
-    transform: scale(0.95) rotate(-5deg);
-    opacity: 1;
-  }
-  75% {
-    transform: scale(1.05) rotate(3deg);
-    opacity: 0.9;
-  }
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
 }
 
 /* ===================================
-   Responsive Adjustments
+   Reduce Motion
    =================================== */
 
-@media (max-width: 480px) {
-  .posture-display-section {
-    max-width: min(38vh, 280px);
-  }
-
-  .timer-display {
-    font-size: 1.8rem;
-    padding: 0.4rem 1rem;
-  }
-
-  .control-btn {
-    min-width: 40px;
-    padding: 0.5rem 0.75rem;
-    font-size: 1.1rem;
-  }
-
-  .mobile-foot-indicator {
-    font-size: 1rem;
-  }
-
-  .config-title {
-    font-size: 2rem;
-  }
-
-  .completion-title {
-    font-size: 2.2rem;
-  }
-}
-
-/* ===================================
-   MUTE BUTTON
-   =================================== */
-
-.mute-button {
-  position: fixed;
-  top: 1.5rem;
-  right: 1.5rem;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  font-size: 0.9rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 100;
-  padding: 0;
-  cursor: pointer;
-  background: rgba(74, 63, 53, 0.15) !important;
-  border: 1px solid rgba(74, 63, 53, 0.3) !important;
-  box-shadow: none !important;
-  color: var(--text-dark);
-  transition: all 0.3s ease;
-}
-
-.mute-button:hover {
-  background: rgba(74, 63, 53, 0.25) !important;
-}
-
-/* Completion screen - remove emoji, cleaner style */
-.completion-symbol {
-  font-size: 3rem;
-  margin-bottom: 1rem;
-}
-
-
-/* ===================================
-   CUSTOM INLINE INPUT
-   =================================== */
-
-.custom-input-inline {
-  width: 80px;
-  padding: 0.6rem 0.75rem;
-  font-family: 'Crimson Pro', serif;
-  font-size: 1rem;
-  color: var(--text-dark);
-  background: linear-gradient(145deg, #faf8f3, #f0e6d8);
-  border: 2px solid var(--gold-light);
-  border-radius: 20px;
-  box-shadow:
-    inset 2px 2px 4px rgba(184, 134, 11, 0.1),
-    inset -2px -2px 4px rgba(255, 255, 255, 0.5);
-  text-align: center;
-}
-
-.custom-input-inline:focus {
-  outline: none;
-  border-color: var(--gold-rich);
-}
-
-.custom-input-inline::placeholder {
-  font-style: italic;
-  opacity: 0.6;
-  font-size: 0.85rem;
+@media (prefers-reduced-motion: reduce) {
+  .practice-image-square img { animation: none; }
 }

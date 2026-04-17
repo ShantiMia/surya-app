@@ -1,12 +1,14 @@
 {
   "name": "surya-app",
   "version": "1.0.0",
+  "homepage": "/surya/app",
   "description": "Surya - The Twelve Names of the Sun",
   "private": true,
   "dependencies": {
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "react-scripts": "5.0.1"
+    "react-scripts": "5.0.1",
+    "stripe": "^22.0.1"
   },
   "scripts": {
     "start": "react-scripts start",

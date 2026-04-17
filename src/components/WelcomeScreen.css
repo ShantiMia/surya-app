@@ -1,57 +1,48 @@
 /* ===================================
-   WELCOME SCREEN - MATCHES YOUR JSX
-   Mobile-first, actually responsive
+   WELCOME SCREEN
+   Mobile-first, refined layout
    =================================== */
 
 .welcome-screen {
-  min-height: 100vh;
+  height: 100svh;
+  max-height: 100svh;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 1.5rem;
-  background: linear-gradient(180deg, #faf8f3 0%, #f5f5dc 100%);
+  justify-content: flex-end;
+  padding: 0 1.25rem 1.5rem;
   position: relative;
+  /* Mobile background - full screen mandala with logo baked in */
+  background-image: url('../assets/images/surya_mobile_background.png');
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-color: #f5edce;
 }
 
-/* Mandala background - only on larger screens */
-@media (min-width: 1024px) {
-  .welcome-screen::before {
-    content: '';
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-image: url('../assets/images/welcome_background_mandala.png');
-    background-size: cover;
-    background-position: center center;
-    background-repeat: no-repeat;
-    opacity: 0.35;
-    z-index: 0;
-    pointer-events: none;
-  }
-  
-  .welcome-screen > * {
-    position: relative;
-    z-index: 1;
-  }
-}
+/* ===================================
+   LOGO - hidden on mobile (in background)
+   =================================== */
 
-/* Logo - Small by default (mobile) */
 .logo-container {
-  margin-bottom: 0.25rem;
+  display: none;
 }
 
 .sun-logo {
-  width: 90px;
+  width: 110px;
   height: auto;
   filter: drop-shadow(0 8px 16px rgba(212, 175, 55, 0.3));
 }
 
-/* Title - Small by default */
+/* ===================================
+   TITLE
+   =================================== */
+
 .title-container {
-  margin: 0.25rem 0;
+  margin: 0 0 1.5rem 0;
+  display: flex;
+  justify-content: center;
 }
 
 .surya-title {
@@ -60,15 +51,18 @@
   filter: drop-shadow(0 4px 8px rgba(212, 175, 55, 0.2));
 }
 
-/* Navigation Buttons - Stacked vertically */
+/* ===================================
+   NAVIGATION BUTTONS
+   =================================== */
+
 .buttons-container {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.5rem;
   width: 100%;
-  max-width: 200px;
-  margin-top: 0.75rem;
+  max-width: 280px;
   align-items: center;
+  margin-bottom: 1.25rem;
 }
 
 .buttons-container .nav-button {
@@ -83,28 +77,32 @@
   width: 100%;
   height: auto;
   display: block;
-  filter: drop-shadow(0 6px 12px rgba(184, 134, 11, 0.3));
+  filter: drop-shadow(0 4px 8px rgba(184, 134, 11, 0.25));
   transition: all 0.3s ease;
 }
 
 .buttons-container .nav-button:hover img {
-  filter: drop-shadow(0 10px 20px rgba(184, 134, 11, 0.5));
+  filter: drop-shadow(0 8px 16px rgba(184, 134, 11, 0.45));
   transform: translateY(-2px);
 }
 
-/* Info Button - Small circle with image */
+/* ===================================
+   INFO BUTTON - centred below buttons
+   =================================== */
+
 .info-button-image {
-  position: fixed;
-  bottom: 1.5rem;
-  left: 1.5rem;
-  width: 50px;
-  height: 50px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   background: none;
   border: none;
   cursor: pointer;
   padding: 0;
   overflow: hidden;
+  /* In-flow, centred — not fixed on mobile */
+  position: relative;
+  bottom: auto;
+  left: auto;
 }
 
 .info-button-image img {
@@ -127,69 +125,98 @@
 }
 
 /* ===================================
-   TABLET - Slightly bigger
+   TABLET (600px - 1023px)
    =================================== */
 
-@media (min-width: 600px) {
-  .sun-logo {
-    width: 180px;
+@media (min-width: 600px) and (max-width: 1023px) {
+  .welcome-screen {
+    justify-content: flex-end;
+    padding-bottom: 2rem;
   }
 
   .surya-title {
-    width: 350px;
+    width: 300px;
   }
 
   .buttons-container {
-    max-width: 380px;
-    gap: 1.25rem;
+    max-width: 340px;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
   }
 
   .info-button-image {
-    width: 55px;
-    height: 55px;
+    width: 52px;
+    height: 52px;
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    left: auto;
   }
 }
 
 /* ===================================
-   LAPTOP - Comfortable size
+   DESKTOP (1024px+)
    =================================== */
 
 @media (min-width: 1024px) {
   .welcome-screen {
     padding: 2.5rem;
     justify-content: center;
+    background-image: none;
+    background: linear-gradient(180deg, #faf8f3 0%, #f5f5dc 100%);
   }
 
-  /* Title ABOVE logo */
-  .title-container {
-    order: -1;
-    margin-bottom: 0;
+  /* Mandala background for desktop */
+  .welcome-screen::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url('../assets/images/welcome_background_mandala.png');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    opacity: 0.35;
+    z-index: 0;
+    pointer-events: none;
   }
 
-  /* Logo in CENTER (sits in mandala sun) */
+  .welcome-screen > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Show logo on desktop */
   .logo-container {
-    margin: -1.3rem 0 1.5rem;
     display: flex;
     align-items: center;
     justify-content: center;
+    margin: 2.5rem 0 2rem;
+  }
+
+  .sun-logo {
+    width: 200px;
+  }
+
+  /* Title above logo on desktop */
+  .title-container {
+    order: -1;
+    margin-bottom: 2rem;
   }
 
   .surya-title {
     width: 450px;
   }
 
-
-
-  .sun-logo {
-    width: 200px;
-  }
-
-  /* Buttons BELOW in horizontal row - 4 buttons smaller */
+  /* Buttons in horizontal row on desktop */
   .buttons-container {
     flex-direction: row;
     max-width: 100%;
     gap: 1.5rem;
-    margin-top: 2.5rem;
+    margin-top: 5rem;
+    margin-bottom: 0;
     justify-content: center;
   }
 
@@ -202,16 +229,19 @@
     height: auto;
   }
 
+  /* Info button fixed bottom-left on desktop */
   .info-button-image {
     width: 60px;
     height: 60px;
+    position: fixed;
     bottom: 2rem;
     left: 2rem;
+    right: auto;
   }
 }
 
 /* ===================================
-   LARGE DESKTOP - Max comfortable
+   LARGE DESKTOP (1440px+)
    =================================== */
 
 @media (min-width: 1440px) {
@@ -234,5 +264,35 @@
   .info-button-image {
     width: 65px;
     height: 65px;
+  }
+}
+
+/* ===================================
+   SMALL MOBILE (max 380px)
+   =================================== */
+
+@media (max-width: 380px) {
+  .surya-title {
+    width: 170px;
+  }
+
+  .buttons-container {
+    max-width: 250px;
+    gap: 0.4rem;
+  }
+
+  .info-button-image {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+/* iOS Safari / PWA only: prevent white space at bottom */
+@supports (-webkit-touch-callout: none) {
+  @media (max-width: 599px) {
+    .welcome-screen {
+      height: -webkit-fill-available;
+      max-height: -webkit-fill-available;
+    }
   }
 }

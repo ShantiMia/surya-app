@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The First Light</title>
+  <meta name="description" content="Practices for the recognition of what you have always already been.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:wght@300;400;500&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --void:       #0C0A18;
+      --amber:      #C8823A;
+      --amber-lt:   #E8A855;
+      --amber-glow: #F0C070;
+      --cream:      #F5EDD8;
+      --cream2:     #DDD0B0;
+      --muted:      #8A7E6C;
+      --muted-lt:   #A09080;
+      --border:     rgba(212, 168, 85, 0.12);
+      --border2:    rgba(212, 168, 85, 0.25);
+      --serif:      'Cormorant Garamond', Georgia, serif;
+      --display:    'Cinzel', serif;
+      --sans:       'Jost', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--void);
+      color: var(--cream2);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.75;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* grain */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      opacity: 0.55;
+    }
+
+    /* ====================================================
+       NAV
+    ==================================================== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1.75rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.45s ease;
+    }
+
+    nav.scrolled {
+      background: rgba(5, 3, 14, 0.92);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      padding: 1.1rem 3rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--display);
+      font-size: 13px;
+      letter-spacing: 0.22em;
+      color: var(--amber-lt);
+      text-decoration: none;
+      opacity: 0;
+      animation: fade-in 1s ease 0.3s forwards;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+      opacity: 0;
+      animation: fade-in 1s ease 0.5s forwards;
+    }
+
+    .nav-links a {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted-lt);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--cream2); }
+
+    /* ====================================================
+       HERO
+       Everything must fit within 100vh.
+       Layout: text top-centre, logo bottom-centre.
+       Both scaled to coexist without overlap.
+    ==================================================== */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 580px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+    }
+
+    /* Sky */
+    .sky {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 100% 30% at 50% 102%, rgba(200, 110, 20, 0.28) 0%, rgba(140, 60, 5, 0.08) 40%, transparent 65%),
+        #0C0A18;
+    }
+
+    /* Stars */
+    .stars {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* ── HERO TEXT -- upper portion ── */
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding-top: clamp(5rem, 12vh, 9rem);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      will-change: transform;
+      flex-shrink: 0;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--sans);
+      font-size: 10px;
+      letter-spacing: 0.44em;
+      text-transform: uppercase;
+      color: var(--amber-lt);
+      opacity: 0;
+      margin-bottom: 1.6rem;
+      animation: fade-up 1s ease 0.4s forwards;
+    }
+
+    .hero-title {
+      font-family: var(--display);
+      font-size: clamp(24px, 3.8vw, 50px);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: 0.05em;
+      color: var(--cream);
+      margin-bottom: 1.1rem;
+      opacity: 0;
+      animation: fade-up 1.2s ease 0.6s forwards;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      font-family: var(--serif);
+      color: var(--amber-lt);
+      font-size: 1em;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-subtitle {
+      font-family: var(--serif);
+      font-size: clamp(15px, 1.6vw, 18px);
+      font-style: normal;
+      font-weight: 300;
+      color: var(--cream2);
+      letter-spacing: 0.04em;
+      line-height: 1.7;
+      max-width: 440px;
+      opacity: 0;
+      animation: fade-up 1s ease 0.9s forwards;
+    }
+
+    /* ── LOGO -- lower portion, sits at horizon ── */
+    .logo-wrap {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding-bottom: clamp(1.5rem, 4vh, 3.5rem);
+      will-change: transform;
+    }
+
+    .logo-img {
+      /* Smaller so it never overlaps the text */
+      width: clamp(160px, 22vw, 240px);
+      height: clamp(160px, 22vw, 240px);
+      object-fit: contain;
+      animation: logo-breathe 8s ease-in-out infinite;
+      filter: drop-shadow(0 0 40px rgba(210, 130, 20, 0.16))
+              drop-shadow(0 0 90px rgba(190, 90, 10, 0.09));
+    }
+
+    @keyframes logo-breathe {
+      0%, 100% {
+        filter: drop-shadow(0 0 40px rgba(210, 130, 20, 0.16))
+                drop-shadow(0 0 90px rgba(190, 90, 10, 0.09));
+        transform: scale(1);
+      }
+      50% {
+        filter: drop-shadow(0 0 55px rgba(220, 140, 30, 0.26))
+                drop-shadow(0 0 120px rgba(200, 100, 15, 0.14));
+        transform: scale(1.03);
+      }
+    }
+
+    /* Horizon line removed */
+    .horizon { display: none; }
+
+    /* Scroll cue */
+    .scroll-cue {
+      position: absolute;
+      bottom: 1.8rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      opacity: 0;
+      animation: fade-in 1s ease 2.2s forwards;
+    }
+
+    .scroll-cue-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, transparent, rgba(200, 130, 40, 0.5));
+      animation: line-flow 2.2s ease-in-out infinite;
+    }
+
+    .scroll-cue-text {
+      font-size: 8px;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ====================================================
+       RULE
+    ==================================================== */
+    .rule {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border2), transparent);
+    }
+
+    /* ====================================================
+       BRIDGE -- brief First Light context
+    ==================================================== */
+    .bridge {
+      padding: 5rem 2.5rem 0;
+      text-align: left;
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--void);
+    }
+
+    .bridge-text {
+      font-family: var(--serif);
+      font-size: clamp(17px, 1.9vw, 21px);
+      font-style: normal;
+      font-weight: 300;
+      color: var(--cream2);
+      line-height: 1.85;
+      letter-spacing: 0.02em;
+      opacity: 0;
+      animation: none;
+    }
+
+    .bridge-text.visible { opacity: 1; }
+
+    .bridge-link {
+      display: inline-block;
+      margin-top: 1.4rem;
+      font-family: var(--serif);
+      font-size: 15px;
+      font-style: italic;
+      color: var(--muted-lt);
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      transition: color 0.25s;
+      border-bottom: 1px solid transparent;
+    }
+    .bridge-link:hover {
+      color: var(--amber-lt);
+      border-bottom-color: rgba(200, 130, 40, 0.3);
+    }
+
+    /* ====================================================
+       SURYA SECTION
+    ==================================================== */
+    .surya-section {
+      position: relative;
+      padding: 6rem 0 8rem;
+      background: var(--void);
+    }
+
+    .surya-section::before {
+      display: none;
+    }
+
+    .surya-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 2.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.42em;
+      text-transform: uppercase;
+      color: var(--amber);
+      opacity: 0.65;
+      margin-bottom: 2.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .section-eyebrow::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, var(--border2), transparent);
+    }
+
+    /* entry buttons */
+    .surya-entry {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+
+    .btn-open {
+      font-family: var(--display);
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #08060E;
+      background: linear-gradient(145deg, var(--amber-glow), var(--amber-lt), var(--amber));
+      padding: 14px 36px;
+      border-radius: 2px;
+      text-decoration: none;
+      transition: all 0.3s;
+      display: inline-block;
+    }
+
+    .btn-open:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 36px rgba(200, 120, 30, 0.35);
+    }
+
+    .btn-more {
+      font-family: var(--serif);
+      font-size: 17px;
+      font-style: italic;
+      color: var(--muted-lt);
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .btn-more:hover { color: var(--cream2); }
+
+    /* Surya nameplate single line */
+    .surya-nameplate-line {
+      display: flex;
+      align-items: center;
+      gap: 1.8rem;
+      margin-bottom: 3rem;
+    }
+
+    .surya-devanagari-inline {
+      font-family: var(--serif);
+      font-size: clamp(28px, 4vw, 44px);
+      font-style: normal;
+      color: var(--amber-lt);
+      line-height: 1;
+      opacity: 0.9;
+    }
+
+    .surya-logo-inline {
+      width: clamp(40px, 5vw, 60px);
+      height: clamp(40px, 5vw, 60px);
+      object-fit: contain;
+      filter: drop-shadow(0 0 12px rgba(200, 160, 40, 0.25));
+      flex-shrink: 0;
+    }
+
+    .surya-iast {
+      font-family: var(--display);
+      font-size: clamp(18px, 2.5vw, 28px);
+      font-weight: 400;
+      letter-spacing: 0.28em;
+      color: var(--cream);
+      text-transform: uppercase;
+    }
+
+    /* Surya image pair */
+    .surya-images {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .surya-img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 3px;
+      display: block;
+    }
+
+    /* Tagline */
+    .surya-tagline {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .surya-tagline-main {
+      font-family: var(--serif);
+      font-size: clamp(20px, 2.4vw, 28px);
+      font-style: normal;
+      font-weight: 300;
+      color: var(--cream);
+      letter-spacing: 0.06em;
+      margin-bottom: 0.5rem;
+    }
+
+    .surya-tagline-sub {
+      font-family: var(--display);
+      font-size: clamp(10px, 1.2vw, 13px);
+      font-weight: 400;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--amber);
+      opacity: 0.75;
+    }
+
+    /* Swamiji note - remove italic */
+    .swamiji-text {
+      font-family: var(--serif);
+      font-size: 17px;
+      font-style: normal;
+      font-weight: 300;
+      line-height: 1.9;
+      color: var(--cream2);
+    }
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+      margin-bottom: 4.5rem;
+    }
+
+    .surya-logo-img {
+      width: clamp(80px, 10vw, 120px);
+      height: clamp(80px, 10vw, 120px);
+      object-fit: contain;
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 20px rgba(200, 160, 40, 0.18));
+    }
+
+    .surya-nameplate { flex: 1; }
+
+    .surya-devanagari {
+      font-family: var(--serif);
+      font-size: clamp(42px, 7vw, 88px);
+      font-style: italic;
+      color: var(--amber-lt);
+      line-height: 1;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.15em;
+      opacity: 0.88;
+    }
+
+    .surya-roman {
+      font-family: var(--display);
+      font-size: clamp(20px, 3vw, 34px);
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      color: var(--cream);
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .surya-meaning {
+      font-family: var(--serif);
+      font-size: 16px;
+      font-style: italic;
+      color: var(--muted-lt);
+      letter-spacing: 0.05em;
+    }
+
+    /* two-column body */
+    .surya-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+      margin-bottom: 5rem;
+    }
+
+    .surya-text p {
+      font-family: var(--serif);
+      font-size: 19px;
+      font-style: normal;
+      font-weight: 300;
+      line-height: 1.95;
+      color: var(--cream2);
+      margin-bottom: 1.6rem;
+    }
+
+    .pull-quote {
+      font-family: var(--serif);
+      font-size: 21px;
+      font-style: normal;
+      font-weight: 400;
+      color: var(--cream);
+      border-left: 1px solid var(--amber);
+      padding-left: 1.6rem;
+      margin: 2.5rem 0;
+      line-height: 1.7;
+    }
+
+    /* three pillars */
+    .surya-pillars {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .pillar {
+      padding: 1.8rem 2rem;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.25s ease;
+    }
+
+    .pillar:last-child { border-bottom: none; }
+    .pillar:hover { background: rgba(200, 130, 40, 0.06); }
+
+    .pillar-number {
+      font-size: 10px;
+      font-family: var(--sans);
+      color: var(--amber);
+      letter-spacing: 0.12em;
+      opacity: 0.6;
+      margin-bottom: 0.5rem;
+    }
+
+    .pillar-title {
+      font-family: var(--display);
+      font-size: 14px;
+      letter-spacing: 0.1em;
+      color: var(--cream);
+      margin-bottom: 0.65rem;
+    }
+
+    .pillar-desc {
+      font-family: var(--serif);
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--cream2);
+    }
+
+    /* Swamiji note */
+    .swamiji-note {
+      margin-top: 5rem;
+      padding: 2.5rem 3rem;
+      background: rgba(200, 130, 40, 0.04);
+      border: 1px solid var(--border2);
+      border-radius: 3px;
+      display: grid;
+      grid-template-columns: 2.8rem 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .swamiji-mark {
+      font-family: var(--serif);
+      font-size: 36px;
+      color: var(--amber);
+      opacity: 0.5;
+      line-height: 1;
+    }
+
+    .swamiji-text {
+      font-family: var(--serif);
+      font-size: 17px;
+      line-height: 1.9;
+      color: var(--cream2);
+    }
+
+    .swamiji-text strong {
+      color: var(--cream);
+      font-weight: 500;
+    }
+
+    /* ====================================================
+       ABOUT SECTION
+    ==================================================== */
+    .about-section {
+      padding: 9rem 0 10rem;
+      position: relative;
+      background: var(--void);
+    }
+
+    .about-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 0 2.5rem;
+      text-align: center;
+    }
+
+    .ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+
+    .orn-line {
+      width: 56px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border2));
+    }
+    .orn-line.r { background: linear-gradient(90deg, var(--border2), transparent); }
+    .orn-mark { color: var(--amber); font-size: 11px; opacity: 0.42; }
+
+    .about-title {
+      font-family: var(--display);
+      font-size: clamp(20px, 2.8vw, 28px);
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      color: var(--cream);
+      margin-bottom: 2.5rem;
+    }
+
+    .about-body p {
+      font-family: var(--serif);
+      font-size: 20px;
+      line-height: 1.95;
+      color: var(--cream2);
+      margin-bottom: 1.4em;
+    }
+
+    .about-body p:last-child { margin-bottom: 0; }
+
+    .recognition-line {
+      font-size: 24px;
+      font-style: italic;
+      color: var(--cream);
+      margin-bottom: 1.6em !important;
+    }
+
+    .tradition-link {
+      display: inline-block;
+      margin-top: 3rem;
+      font-family: var(--serif);
+      font-size: 17px;
+      font-style: italic;
+      color: var(--muted-lt);
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      transition: color 0.25s;
+      border-bottom: 1px solid transparent;
+    }
+    .tradition-link:hover {
+      color: var(--amber-lt);
+      border-bottom-color: rgba(200, 130, 40, 0.3);
+    }
+
+    /* ====================================================
+       FOOTER
+    ==================================================== */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 3rem 2.5rem;
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-name {
+      font-family: var(--display);
+      font-size: 13px;
+      letter-spacing: 0.2em;
+      color: var(--amber-lt);
+      opacity: 0.65;
+      margin-bottom: 0.3rem;
+    }
+
+    .footer-url {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+
+    .footer-pratyabhijna {
+      font-family: var(--serif);
+      font-size: 14px;
+      font-style: italic;
+      color: var(--muted);
+      opacity: 0.65;
+      letter-spacing: 0.04em;
+      text-align: right;
+      margin-bottom: 0.2rem;
+    }
+
+    .footer-tradition {
+      font-size: 11px;
+      color: var(--muted);
+      opacity: 0.38;
+      letter-spacing: 0.1em;
+      text-align: right;
+    }
+
+    /* ====================================================
+       ANIMATIONS
+    ==================================================== */
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fade-in {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes line-flow {
+      0%   { transform: scaleY(0); transform-origin: top;    opacity: 0; }
+      45%  { transform: scaleY(1); transform-origin: top;    opacity: 1; }
+      55%  { transform: scaleY(1); transform-origin: bottom; opacity: 1; }
+      100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-d1 { transition-delay: 0.12s; }
+    .reveal-d2 { transition-delay: 0.28s; }
+    .reveal-d3 { transition-delay: 0.44s; }
+
+    /* ====================================================
+       RESPONSIVE -- TABLET (max 900px)
+    ==================================================== */
+    @media (max-width: 900px) {
+      nav { padding: 1.5rem 2rem; }
+      nav.scrolled { padding: 1rem 2rem; }
+
+      .surya-header {
+        gap: 2rem;
+      }
+
+      .surya-body {
+        grid-template-columns: 1fr;
+        gap: 3.5rem;
+      }
+    }
+
+    /* ====================================================
+       RESPONSIVE -- MOBILE (max 600px)
+    ==================================================== */
+    @media (max-width: 600px) {
+      nav { padding: 1.25rem 1.5rem; }
+      nav.scrolled { padding: 0.9rem 1.5rem; }
+
+      /* Hero: stack text and logo more tightly */
+      .hero {
+        justify-content: center;
+        gap: 0;
+        padding: 0 1.5rem;
+      }
+
+      .hero-content {
+        padding-top: 5rem;
+        margin-bottom: 0;
+      }
+
+      .logo-wrap {
+        padding-bottom: 2rem;
+      }
+
+      .logo-img {
+        width: 140px;
+        height: 140px;
+      }
+
+      /* Surya header stacks on mobile */
+      .surya-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+        margin-bottom: 3rem;
+      }
+
+      .surya-logo-img {
+        width: 72px;
+        height: 72px;
+      }
+
+      .surya-inner { padding: 0 1.5rem; }
+
+      .swamiji-note {
+        grid-template-columns: 1fr;
+        padding: 2rem 1.5rem;
+      }
+
+      .surya-entry {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.2rem;
+      }
+
+      footer {
+        flex-direction: column;
+        gap: 1.5rem;
+        padding: 2.5rem 1.5rem;
+      }
+
+      .footer-pratyabhijna,
+      .footer-tradition { text-align: left; }
+
+      .about-inner { padding: 0 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <a href="/" class="nav-logo">The First Light</a>
+    <ul class="nav-links">
+      <li><a href="#surya">Surya</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+
+    <div class="sky"></div>
+    <canvas class="stars" id="stars"></canvas>
+    <div class="horizon"></div>
+
+    <!-- Text -- upper -->
+    <div class="hero-content" id="hero-content">
+      <p class="hero-eyebrow">The First Light</p>
+      <h1 class="hero-title">
+        Something in you<br>
+        is already <em>awake.</em>
+      </h1>
+      <p class="hero-subtitle">
+        A growing collection of practices for those who want to know themselves a little more truly.
+      </p>
+    </div>
+
+    <!-- Logo -- lower, at horizon -->
+    <div class="logo-wrap" id="logo">
+      <img
+        src="icon-512-transparent-1.png"
+        alt="Pratyabhijñā"
+        class="logo-img"
+        id="logo-img"
+      >
+    </div>
+
+    <!-- Scroll cue -->
+    <div class="scroll-cue">
+      <div class="scroll-cue-line"></div>
+      <span class="scroll-cue-text">Scroll</span>
+    </div>
+
+  </section>
+
+  <!-- ====================================================
+       BRIDGE -- brief First Light context
+       Three lines. Not a section. A breath between hero and Surya.
+  ==================================================== -->
+  <div class="bridge">
+    <p class="bridge-text reveal reveal-d1">
+      There is a quiet misconception at the heart of most seeking.<br><br>
+      That something is missing. That we need to learn more, become more, acquire something we do not yet have.<br><br>
+      What we offer here rests on a different understanding — one that is very old, and very simple.<br><br>
+      You are not on your way to something. You are already it. Every practice here is a doorway into what is already present. A moment of stillness. A quality of attention. A recognition that was always available, waiting only to be noticed.
+    </p>
+    <a href="about_v3.html" class="bridge-link reveal reveal-d2">
+      The tradition behind the work &rarr;
+    </a>
+  </div>
+
+  <div class="rule" style="margin-top: 4rem;"></div>
+
+  <!-- SURYA -->
+  <section id="surya" class="surya-section">
+    <div class="surya-inner">
+
+      <p class="section-eyebrow reveal">Begin here</p>
+
+      <!-- Nameplate: devanagari · logo · SURYA in single line -->
+      <div class="surya-nameplate-line reveal reveal-d1">
+        <span class="surya-devanagari-inline">सूर्य</span>
+        <img src="sun_logo.png" alt="Surya" class="surya-logo-inline">
+        <span class="surya-iast">Surya</span>
+      </div>
+
+      <!-- Two images side by side -->
+      <div class="surya-images reveal reveal-d1">
+        <img src="Untitled__1200_x_1600_px_.png" alt="Surya Namaskar" class="surya-img">
+        <img src="Untitled_design.png" alt="Surya Namaskar" class="surya-img" style="aspect-ratio: 16/9; object-position: center center;">
+      </div>
+
+      <!-- Tagline -->
+      <div class="surya-tagline reveal reveal-d2">
+        <div class="surya-tagline-main">Beyond the postures, towards the light</div>
+        <div class="surya-tagline-sub">Deepen your practice of Surya Namaskar</div>
+      </div>
+
+      <div class="surya-body">
+
+        <!-- Left: why this practice -->
+        <div class="surya-text reveal reveal-d1">
+          <p>
+            Surya Namaskar is one of the most complete practices in the yoga tradition.
+            Most people know it as twelve postures flowing with the breath. Surya
+            goes one layer deeper - into the twelve ancient names of the sun that
+            give each posture its meaning, its quality of light, its inner life.
+          </p>
+          <p class="pull-quote">
+            The names are not decoration.<br>
+            They are the practice itself.
+          </p>
+          <p>
+            When you know what you are saluting, the salutation changes. The body
+            opens differently. The breath carries something it did not carry before.
+            Surya is built to give you that knowing, gradually, at your own pace,
+            through study, through movement, and through the living voice of the tradition.
+          </p>
+        </div>
+
+        <!-- Right: three pillars -->
+        <div class="surya-pillars reveal reveal-d2">
+
+          <div class="pillar">
+            <div class="pillar-number">01</div>
+            <div class="pillar-title">Illuminating Surya</div>
+            <div class="pillar-desc">
+              An introduction to the practice and its roots. Why the twelve names
+              matter, what each one points to, and how to bring them from study
+              into movement. The orientation before the journey begins.
+            </div>
+          </div>
+
+          <div class="pillar">
+            <div class="pillar-number">02</div>
+            <div class="pillar-title">The Twelve Names</div>
+            <div class="pillar-desc">
+              Study cards for each of the twelve solar names - Sanskrit, meaning,
+              etymology, and a quiet contemplation to carry onto the mat. Learn
+              them one at a time, in your own time, until they are yours.
+            </div>
+          </div>
+
+          <div class="pillar">
+            <div class="pillar-number">03</div>
+            <div class="pillar-title">The Practice</div>
+            <div class="pillar-desc">
+              Surya Namaskar guided by the names, with the chanting of each
+              by Swami Prabodh Chaithanya. Move at your own pace. Let the
+              voice carry what words alone cannot.
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Swamiji note -->
+      <div class="swamiji-note reveal">
+        <div class="swamiji-mark">"</div>
+        <div class="swamiji-text">
+          The chanting of each of the twelve names in this practice is by
+          <strong>Swami Prabodh Chaithanya</strong>, a Vedanta teacher of rare depth
+          trained in an unbroken lineage through Swami Chinmayananda and
+          Swami Dayananda Saraswati of Arsha Vidya Gurukulam. His voice
+          brings the tradition into the room with you.
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="surya-entry reveal" style="margin-top: 4rem;">
+        <a href="#" class="btn-open">Open the practice</a>
+        <a href="#" class="btn-more">Learn more</a>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- ABOUT -->
+  <section id="about" class="about-section">
+    <div class="about-inner">
+
+      <div class="ornament">
+        <div class="orn-line"></div>
+        <div class="orn-mark">✦</div>
+        <div class="orn-line r"></div>
+      </div>
+
+      <h2 class="about-title reveal">What is The First Light?</h2>
+
+      <div class="about-body reveal reveal-d1">
+        <p class="recognition-line">
+          Recognition, not acquisition, is the path.
+        </p>
+        <p>
+          Each practice here is an invitation. A quiet pointing.
+          A doorway, and a way home.
+        </p>
+        <p>
+          More is coming.
+        </p>
+      </div>
+
+      <a href="about_v3.html" class="tradition-link reveal reveal-d2">
+        The tradition behind the work &rarr;
+      </a>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>
+      <div class="footer-name">The First Light</div>
+      <div class="footer-url">thefirstlight.studio</div>
+    </div>
+    <div>
+      <div class="footer-pratyabhijna">A project by Pratyabhijñā</div>
+      <div class="footer-tradition">Kashmir Shaivism &nbsp;·&nbsp; Jyotisha &nbsp;·&nbsp; Advaita Vedanta</div>
+    </div>
+  </footer>
+
+  <script>
+    // Nav scroll state
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          revealObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    reveals.forEach(el => revealObs.observe(el));
+
+    // Star field
+    (function drawStars() {
+      const canvas = document.getElementById('stars');
+      const ctx    = canvas.getContext('2d');
+
+      function resize() {
+        canvas.width  = window.innerWidth;
+        canvas.height = window.innerHeight;
+        render();
+      }
+
+      function render() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const count = Math.floor((canvas.width * canvas.height) / 5000);
+        for (let i = 0; i < count; i++) {
+          const x   = Math.random() * canvas.width;
+          const y   = Math.random() * canvas.height * 0.68;
+          const r   = Math.random() * 0.85 + 0.15;
+          const a   = Math.random() * 0.5 + 0.08;
+          const hue = Math.random() > 0.7 ? '200, 210, 255' : '255, 250, 240';
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${hue}, ${a})`;
+          ctx.fill();
+        }
+      }
+
+      window.addEventListener('resize', resize, { passive: true });
+      resize();
+    })();
+
+    // Parallax -- text fades upward, logo gently rises
+    (function parallax() {
+      const heroContent = document.getElementById('hero-content');
+      const logo        = document.getElementById('logo');
+      const heroEl      = document.querySelector('.hero');
+
+      function onScroll() {
+        const scrolled = window.scrollY;
+        const heroH    = heroEl.offsetHeight;
+        if (scrolled > heroH) return;
+
+        const progress = scrolled / heroH;
+
+        // Text drifts up slightly and fades
+        const textDrift = progress * heroH * 0.22;
+        heroContent.style.transform = `translateY(-${textDrift}px)`;
+        heroContent.style.opacity   = String(Math.max(0, 1 - progress * 2.2));
+
+        // Logo rises very gently -- stays at horizon
+        const logoRise  = progress * heroH * 0.08;
+        const logoScale = 1 + progress * 0.18;
+        logo.style.transform = `translateY(-${logoRise}px) scale(${logoScale})`;
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+    })();
+  </script>
+
+</body>
+</html>
